@@ -2880,6 +2880,9 @@ const sectionTabLabels = [
 ];
 
 function getSectionTabLabel(panel) {
+  const mentalLabels = [["labs", "LABS"], ["stroke", "STROKE"], ["mental-drugs", "DRUGS"], ["mental-critical", "CRITICAL"], ["mental-reversible", "CAUSES"]];
+  const mentalLabel = mentalLabels.find(([className]) => panel.classList.contains(className));
+  if (mentalLabel) return mentalLabel[1];
   if (panel.classList.contains("last-therapy")) return "LIPID";
   if (panel.classList.contains("last-dose-box")) return panel.classList.contains("adult") ? "ADULT" : "PEDS";
   const match = sectionTabLabels.find(([className]) => panel.classList.contains(className));
@@ -2945,23 +2948,28 @@ function addSectionTabs(root) {
     addAccessSectionTabs(root);
     return;
   }
-  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet");
+  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet");
   if (!sheet) return;
 
   const isVfvt = sheet.classList.contains("vfvt-sheet");
   const isLast = sheet.classList.contains("last-sheet");
-  const body = isVfvt ? sheet : sheet.querySelector(isLast ? ".last-layout" : ".anaphylaxis-grid");
-  const columns = isLast
+  const isMental = sheet.classList.contains("mental-sheet");
+  const body = isVfvt ? sheet : sheet.querySelector(isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
+  const columns = isMental
+    ? [sheet.querySelector(".mental-primary"), sheet.querySelector(".mental-center-stack"), sheet.querySelector(".mental-right-stack"), sheet.querySelector(".mental-reversible")]
+    : isLast
     ? [sheet.querySelector(".last-primary"), sheet.querySelector(".last-therapy"), sheet.querySelector(".last-dose-stack")]
     : isVfvt
     ? [sheet.querySelector(".vfvt-left"), sheet.querySelector(".vfvt-right")]
     : [sheet.querySelector(".anaphylaxis-main"), sheet.querySelector(".anaphylaxis-side")];
   if (!body || columns.some((column) => !column)) return;
 
-  const stepParts = isVfvt || isLast
+  const stepParts = isVfvt || isLast || isMental
     ? [columns[0]]
     : [...columns[0].children].filter((child) => child.matches(".anaphylaxis-start-badge, .anaphylaxis-main-box"));
-  const panels = isLast
+  const panels = isMental
+    ? [...columns[1].children, ...columns[2].children, columns[3]]
+    : isLast
     ? [columns[1], ...columns[2].children]
     : isVfvt
     ? [...columns[1].children]
