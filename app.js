@@ -1813,7 +1813,8 @@ function renderMhCase(protocol) {
         <aside class="mh-dose-box">
           <h3>DRUG DOSES <span>and treatments ADULT</span></h3>
           <div class="mh-dose-row"><b>Dantrolene:</b><span>Reconstitute 20mg vial in 60cc sterile water (shake until dilute)</span></div>
-          <div class="mh-dose-row"><b>--- or ---<br>Ryanodex:</b><span>Reconstitute 250mg vial with 5 cc sterile water (shake until orange and opaque)</span></div>
+          <div class="mh-dose-wide" style="text-align: center"><b>--- or ---</b></div>
+          <div class="mh-dose-row"><b>Ryanodex:</b><span>Reconstitute 250mg vial with 5 cc sterile water (shake until orange and opaque)</span></div>
           <div class="mh-dose-wide"><b>Give 2.5mg/kg, repeat up to 10mg/kg until symptoms subside</b><br>Rarely may require up to 30mg/kg</div>
           <div class="mh-dose-row mh-bicarbonate"><b>Bicarbonate</b><span>1-2mEq/kg, slow IV push max 50mEq</span></div>
           <h4>HYPERKALEMIA <span>treatment</span></h4>
