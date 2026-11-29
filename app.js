@@ -2880,6 +2880,8 @@ const sectionTabLabels = [
 ];
 
 function getSectionTabLabel(panel) {
+  if (panel.classList.contains("last-therapy")) return "LIPID";
+  if (panel.classList.contains("last-dose-box")) return panel.classList.contains("adult") ? "ADULT" : "PEDS";
   const match = sectionTabLabels.find(([className]) => panel.classList.contains(className));
   if (match) return match[1];
   const heading = panel.querySelector("h3, h4");
@@ -2887,20 +2889,25 @@ function getSectionTabLabel(panel) {
 }
 
 function addSectionTabs(root) {
-  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet");
+  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet");
   if (!sheet) return;
 
   const isVfvt = sheet.classList.contains("vfvt-sheet");
-  const body = isVfvt ? sheet : sheet.querySelector(".anaphylaxis-grid");
-  const columns = isVfvt
+  const isLast = sheet.classList.contains("last-sheet");
+  const body = isVfvt ? sheet : sheet.querySelector(isLast ? ".last-layout" : ".anaphylaxis-grid");
+  const columns = isLast
+    ? [sheet.querySelector(".last-primary"), sheet.querySelector(".last-therapy"), sheet.querySelector(".last-dose-stack")]
+    : isVfvt
     ? [sheet.querySelector(".vfvt-left"), sheet.querySelector(".vfvt-right")]
     : [sheet.querySelector(".anaphylaxis-main"), sheet.querySelector(".anaphylaxis-side")];
   if (!body || columns.some((column) => !column)) return;
 
-  const stepParts = isVfvt
+  const stepParts = isVfvt || isLast
     ? [columns[0]]
     : [...columns[0].children].filter((child) => child.matches(".anaphylaxis-start-badge, .anaphylaxis-main-box"));
-  const panels = isVfvt
+  const panels = isLast
+    ? [columns[1], ...columns[2].children]
+    : isVfvt
     ? [...columns[1].children]
     : [...columns[0].children, ...columns[1].children].filter((child) => !stepParts.includes(child));
 
@@ -2921,7 +2928,7 @@ function addSectionTabs(root) {
     allParts.forEach((part) => part.classList.add("section-tab-hidden"));
     tabs[index].parts.forEach((part) => part.classList.remove("section-tab-hidden"));
     columns.forEach((column) => {
-      if (isVfvt && tabs[index].parts.includes(column)) return column.classList.remove("section-tab-hidden");
+      if (tabs[index].parts.includes(column)) return column.classList.remove("section-tab-hidden");
       column.classList.toggle("section-tab-hidden", !tabs[index].parts.some((part) => column.contains(part)));
     });
     bar.querySelectorAll(".section-tab").forEach((button, buttonIndex) => {
