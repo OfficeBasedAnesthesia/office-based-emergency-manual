@@ -1819,7 +1819,8 @@ function renderMhCase(protocol) {
           <div class="mh-dose-row mh-bicarbonate"><b>Bicarbonate</b><span>1-2mEq/kg, slow IV push max 50mEq</span></div>
           <h4>HYPERKALEMIA <span>treatment</span></h4>
           <div class="mh-dose-row"><b>1. Ca gluconate</b><span>30mg/kg IV, max 3000mg</span></div>
-          <div class="mh-dose-row"><b>--- or ---<br>Ca chloride</b><span>10mg/kg IV, max 2000mg</span></div>
+          <div class="mh-dose-wide" style="text-align: center"><b>--- or ---</b></div>
+          <div class="mh-dose-row"><b>Ca chloride</b><span>10mg/kg IV, max 2000mg</span></div>
           <div class="mh-dose-row"><b>2. Insulin</b><span>10 units regular IV<br>1-2 amps D50W</span></div>
         </aside>
 
