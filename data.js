@@ -2975,7 +2975,7 @@ window.protocols = [
       "Hypotension, go to CHKLST 19-HYPOTENSION",
       "Acute blood loss, go to CHKLST 17-HEMORRHAGE",
       "Urinary retention",
-      "Infection, ie pneumonia, UTI",
+      "Infection, i.e. pneumonia, UTI",
       "Steroids",
       "Anticholinergics DKA"
     ],
@@ -3037,7 +3037,7 @@ window.protocols = [
           "Hypotension, go to CHKLST 19-HYPOTENSION",
           "Acute blood loss, go to CHKLST 17-HEMORRHAGE",
           "Urinary retention",
-          "Infection, ie pneumonia, UTI",
+          "Infection, i.e. pneumonia, UTI",
           "Steroids",
           "Anticholinergics DKA"
         ]
