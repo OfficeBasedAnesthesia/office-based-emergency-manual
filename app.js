@@ -2888,7 +2888,63 @@ function getSectionTabLabel(panel) {
   return (heading?.textContent.trim().split(/\s+/)[0] || "MORE").toUpperCase();
 }
 
+function addAccessSectionTabs(root) {
+  const sheet = root.querySelector(".anaphylaxis-sheet");
+  const checklist = sheet?.querySelector(".anaphylaxis-checklist");
+  const body = sheet?.querySelector(".anaphylaxis-grid");
+  if (!checklist || !body) return;
+  const definitions = [
+    { start: 1, label: "STEPS", name: "Call for help and communicate" },
+    { start: 3, label: "CHECK", name: "Check lines" },
+    { start: 4, label: "IV", name: "Re-establish access" },
+    { start: 5, label: "ALT", name: "If unable to establish access" },
+    { start: 6, label: "SECURE", name: "Secure IV" }
+  ];
+  const rows = [...checklist.children];
+  const panels = definitions.map(() => document.createElement("div"));
+  const badge = sheet.querySelector(".anaphylaxis-start-badge");
+  if (badge) panels[0].appendChild(badge);
+  let activePanel = 0;
+  rows.forEach((row) => {
+    if (row.classList.contains("primary")) {
+      const number = Number(row.textContent.trim().match(/^\\d+/)?.[0]);
+      const index = definitions.findIndex((definition) => definition.start === number);
+      if (index !== -1) activePanel = index;
+    }
+    panels[activePanel].appendChild(row);
+  });
+  panels.forEach((panel) => checklist.appendChild(panel));
+  const bar = document.createElement("nav");
+  bar.className = "section-tabs";
+  bar.setAttribute("aria-label", "Loss of access sections");
+  const buttons = definitions.map((definition, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "section-tab";
+    button.textContent = definition.label;
+    button.title = definition.name;
+    button.setAttribute("aria-label", definition.label + ": " + definition.name);
+    button.addEventListener("click", () => showTab(index));
+    bar.appendChild(button);
+    return button;
+  });
+  function showTab(index) {
+    panels.forEach((panel, panelIndex) => panel.classList.toggle("section-tab-hidden", panelIndex !== index));
+    buttons.forEach((button, buttonIndex) => {
+      button.classList.toggle("active", buttonIndex === index);
+      button.setAttribute("aria-pressed", String(buttonIndex === index));
+    });
+  }
+  body.parentElement.insertBefore(bar, body);
+  body.classList.add("has-section-tabs");
+  showTab(0);
+}
+
 function addSectionTabs(root) {
+  if (state.selectedProtocolId === "loss-of-access") {
+    addAccessSectionTabs(root);
+    return;
+  }
   const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet");
   if (!sheet) return;
 
