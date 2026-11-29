@@ -1702,7 +1702,7 @@ function renderMentalStatusCase(protocol) {
     "If Bradycardia, adult CHKLST 3- BRADYCARDIA; peds CHKLST 8- BRADYCARDIA"
   ];
   const reversibleLeft = ["Hypoglycemia", "Hyperglycemia", "Opioids", "Benzodiazepines", "Acid-base disturbance", "Electrolyte abnormalities", "Hypoxia, go to CHKLST 20-HYPOXIA", "Hypercapnia, go to CHKLST 18-HYPERCAPNIA", "Azotemia"];
-  const reversibleRight = ["Hypovolemia", "Hypotension, go to CHKLST 19-HYPOTENSION", "Acute blood loss, go to CHKLST 17-HEMORRHAGE", "Urinary retention", "Infection, ie pneumonia, UTI", "Steroids", "Anticholinergics", "DKA"];
+  const reversibleRight = ["Hypovolemia", "Hypotension, go to CHKLST 19-HYPOTENSION", "Acute blood loss, go to CHKLST 17-HEMORRHAGE", "Urinary retention", "Infection, i.e. pneumonia, UTI", "Steroids", "Anticholinergics", "DKA"];
 
   return `
     <section class="anaphylaxis-sheet mental-sheet">
