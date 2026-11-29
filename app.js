@@ -2880,6 +2880,9 @@ const sectionTabLabels = [
 ];
 
 function getSectionTabLabel(panel) {
+  const additionalLabels = [["mh-followup", "CARE"], ["mh-trigger-box", "TRIG"], ["mh-dose-box", "DRUGS"], ["mh-differential", "DDX"], ["spinal-treatment", "TREAT"], ["spinal-diff-box", "DDX"], ["spinal-dose-box", "DRUGS"]];
+  const additionalLabel = additionalLabels.find(([className]) => panel.classList.contains(className));
+  if (additionalLabel) return additionalLabel[1];
   const mentalLabels = [["labs", "LABS"], ["stroke", "STROKE"], ["mental-drugs", "DRUGS"], ["mental-critical", "CRITICAL"], ["mental-reversible", "CAUSES"]];
   const mentalLabel = mentalLabels.find(([className]) => panel.classList.contains(className));
   if (mentalLabel) return mentalLabel[1];
@@ -2948,14 +2951,20 @@ function addSectionTabs(root) {
     addAccessSectionTabs(root);
     return;
   }
-  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet");
+  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet");
   if (!sheet) return;
 
   const isVfvt = sheet.classList.contains("vfvt-sheet");
   const isLast = sheet.classList.contains("last-sheet");
   const isMental = sheet.classList.contains("mental-sheet");
-  const body = isVfvt ? sheet : sheet.querySelector(isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
-  const columns = isMental
+  const isMh = sheet.classList.contains("mh-sheet");
+  const isSpinal = sheet.classList.contains("spinal-sheet");
+  const body = isVfvt ? sheet : sheet.querySelector(isMh ? ".mh-layout" : isSpinal ? ".spinal-layout" : isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
+  const columns = isMh
+    ? [sheet.querySelector(".mh-primary"), sheet.querySelector(".mh-center-stack"), sheet.querySelector(".mh-dose-box"), sheet.querySelector(".mh-differential")]
+    : isSpinal
+    ? [sheet.querySelector(".spinal-primary"), sheet.querySelector(".spinal-center"), sheet.querySelector(".spinal-dose-box")]
+    : isMental
     ? [sheet.querySelector(".mental-primary"), sheet.querySelector(".mental-center-stack"), sheet.querySelector(".mental-right-stack"), sheet.querySelector(".mental-reversible")]
     : isLast
     ? [sheet.querySelector(".last-primary"), sheet.querySelector(".last-therapy"), sheet.querySelector(".last-dose-stack")]
@@ -2964,10 +2973,14 @@ function addSectionTabs(root) {
     : [sheet.querySelector(".anaphylaxis-main"), sheet.querySelector(".anaphylaxis-side")];
   if (!body || columns.some((column) => !column)) return;
 
-  const stepParts = isVfvt || isLast || isMental
+  const stepParts = isVfvt || isLast || isMental || isMh
     ? [columns[0]]
     : [...columns[0].children].filter((child) => child.matches(".anaphylaxis-start-badge, .anaphylaxis-main-box"));
-  const panels = isMental
+  const panels = isMh
+    ? [...columns[1].children, columns[2], columns[3]]
+    : isSpinal
+    ? [...columns[0].children].filter((child) => !stepParts.includes(child)).concat([...columns[1].children], columns[2])
+    : isMental
     ? [...columns[1].children, ...columns[2].children, columns[3]]
     : isLast
     ? [columns[1], ...columns[2].children]
