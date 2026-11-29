@@ -2910,7 +2910,7 @@ function addAccessSectionTabs(root) {
   let activePanel = 0;
   rows.forEach((row) => {
     if (row.classList.contains("primary")) {
-      const number = Number(row.textContent.trim().match(/^\\d+/)?.[0]);
+      const number = Number.parseInt(row.textContent.trim(), 10);
       const index = definitions.findIndex((definition) => definition.start === number);
       if (index !== -1) activePanel = index;
     }
