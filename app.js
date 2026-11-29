@@ -1784,7 +1784,7 @@ function renderMhCase(protocol) {
     ["Neurologic", ["Meningitis", "Intracranial bleed", "Hypoxic encephalopathy", "Traumatic brain injury"]],
     ["Toxins", ["Radiologic contrast", "Anticholinergic syndrome", "Cocaine, amphetamine, salicylate, alcohol withdrawal"]]
   ];
-  const diffColumn = (groups) => `<div>${groups.map((group, index) => index % 2 === 0 ? `<h4>${escapeHtml(group)}</h4>` : group.map((item) => `<div>${escapeHtml(item)}</div>`).join("")).join("")}</div>`;
+  const diffColumn = (groups) => `<div>${groups.map((group, index) => index % 2 === 0 ? `<h4>${escapeHtml(group)}</h4>` : groups[index - 1] === "Iatrogenic" ? `<ul>${group.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : group.map((item) => `<div>${escapeHtml(item)}</div>`).join("")).join("")}</div>`;
 
   return `
     <section class="anaphylaxis-sheet mh-sheet">
