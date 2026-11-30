@@ -2864,6 +2864,7 @@ function bindSectionLinks(root) {
 // App only: split the cardiac arrest, bradycardia and tachycardia checklists into
 // tabs (STEPS, DRUGS, ...) so each box gets its own screen instead of one long page.
 const sectionTabLabels = [
+  ["postop-diff-box", "DDX"],
   ["cied-support-table", "SUPPORT"],
   ["vfvt-drugs", "DRUGS"],
   ["section-drug", "DRUGS"],
@@ -2956,7 +2957,7 @@ function addSectionTabs(root) {
   }
   const sheet = state.selectedProtocolId === "failure-or-malfunction-of-cied"
     ? root.querySelector(".anaphylaxis-sheet")
-    : root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet");
+    : root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet, .postop-sheet");
   if (!sheet) return;
 
   const isVfvt = sheet.classList.contains("vfvt-sheet");
@@ -2965,8 +2966,11 @@ function addSectionTabs(root) {
   const isMh = sheet.classList.contains("mh-sheet");
   const isSpinal = sheet.classList.contains("spinal-sheet");
   const isAspiration = sheet.classList.contains("aspiration-sheet");
-  const body = isVfvt ? sheet : sheet.querySelector(isAspiration ? ".aspiration-layout" : isMh ? ".mh-layout" : isSpinal ? ".spinal-layout" : isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
-  const columns = isAspiration
+  const isPostop = sheet.classList.contains("postop-sheet");
+  const body = isVfvt ? sheet : sheet.querySelector(isPostop ? ".postop-layout" : isAspiration ? ".aspiration-layout" : isMh ? ".mh-layout" : isSpinal ? ".spinal-layout" : isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
+  const columns = isPostop
+    ? [sheet.querySelector(".postop-left"), sheet.querySelector(".postop-diff-box"), sheet.querySelector(".postop-side")]
+    : isAspiration
     ? [body]
     : isMh
     ? [sheet.querySelector(".mh-primary"), sheet.querySelector(".mh-center-stack"), sheet.querySelector(".mh-dose-box"), sheet.querySelector(".mh-differential")]
@@ -2981,10 +2985,12 @@ function addSectionTabs(root) {
     : [sheet.querySelector(".anaphylaxis-main"), sheet.querySelector(".anaphylaxis-side")];
   if (!body || columns.some((column) => !column)) return;
 
-  const stepParts = isVfvt || isLast || isMental || isMh
+  const stepParts = isVfvt || isLast || isMental || isMh || isPostop
     ? [columns[0]]
     : [...columns[0].children].filter((child) => child.matches(".anaphylaxis-start-badge, .anaphylaxis-main-box"));
-  const panels = isAspiration
+  const panels = isPostop
+    ? [columns[1], ...columns[2].children]
+    : isAspiration
     ? [sheet.querySelector(".aspiration-airway-box")]
     : isMh
     ? [...columns[1].children, columns[2], columns[3]]
