@@ -2864,6 +2864,7 @@ function bindSectionLinks(root) {
 // App only: split the cardiac arrest, bradycardia and tachycardia checklists into
 // tabs (STEPS, DRUGS, ...) so each box gets its own screen instead of one long page.
 const sectionTabLabels = [
+  ["cied-support-table", "SUPPORT"],
   ["vfvt-drugs", "DRUGS"],
   ["section-drug", "DRUGS"],
   ["pals-brady-drug-card", "DRUGS"],
@@ -2953,7 +2954,9 @@ function addSectionTabs(root) {
     addAccessSectionTabs(root);
     return;
   }
-  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet");
+  const sheet = state.selectedProtocolId === "failure-or-malfunction-of-cied"
+    ? root.querySelector(".anaphylaxis-sheet")
+    : root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet");
   if (!sheet) return;
 
   const isVfvt = sheet.classList.contains("vfvt-sheet");
@@ -2997,6 +3000,7 @@ function addSectionTabs(root) {
 
   const tabs = [{ label: "STEPS", parts: stepParts }, ...panels.map((panel) => ({ label: getSectionTabLabel(panel), parts: [panel] }))];
   if (tabs.length < 2) return;
+  if (isAspiration) panels[0].style.display = "block";
 
   const bar = document.createElement("nav");
   bar.className = `section-tabs${tabs.length > 5 ? " section-tabs-compact" : ""}`;
