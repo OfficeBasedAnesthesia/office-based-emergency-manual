@@ -1911,7 +1911,7 @@ function renderAspirationCase(protocol) {
       </header>
       <div class="aspiration-layout">
         <div class="anaphylaxis-start-badge">START</div>
-        <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist)}</div>
+        <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => escapeHtml(text.replace(/^(\d+)\s/, "$1. ")))}</div>
         <section class="aspiration-airway-box">
           <div>
             <h3>Airway management strategies:</h3>
