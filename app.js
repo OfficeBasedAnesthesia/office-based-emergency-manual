@@ -2953,7 +2953,7 @@ function addSectionTabs(root) {
     addAccessSectionTabs(root);
     return;
   }
-  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet");
+  const sheet = root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet");
   if (!sheet) return;
 
   const isVfvt = sheet.classList.contains("vfvt-sheet");
@@ -2961,8 +2961,11 @@ function addSectionTabs(root) {
   const isMental = sheet.classList.contains("mental-sheet");
   const isMh = sheet.classList.contains("mh-sheet");
   const isSpinal = sheet.classList.contains("spinal-sheet");
-  const body = isVfvt ? sheet : sheet.querySelector(isMh ? ".mh-layout" : isSpinal ? ".spinal-layout" : isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
-  const columns = isMh
+  const isAspiration = sheet.classList.contains("aspiration-sheet");
+  const body = isVfvt ? sheet : sheet.querySelector(isAspiration ? ".aspiration-layout" : isMh ? ".mh-layout" : isSpinal ? ".spinal-layout" : isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
+  const columns = isAspiration
+    ? [body]
+    : isMh
     ? [sheet.querySelector(".mh-primary"), sheet.querySelector(".mh-center-stack"), sheet.querySelector(".mh-dose-box"), sheet.querySelector(".mh-differential")]
     : isSpinal
     ? [sheet.querySelector(".spinal-primary"), sheet.querySelector(".spinal-center"), sheet.querySelector(".spinal-dose-box")]
@@ -2978,7 +2981,9 @@ function addSectionTabs(root) {
   const stepParts = isVfvt || isLast || isMental || isMh
     ? [columns[0]]
     : [...columns[0].children].filter((child) => child.matches(".anaphylaxis-start-badge, .anaphylaxis-main-box"));
-  const panels = isMh
+  const panels = isAspiration
+    ? [sheet.querySelector(".aspiration-airway-box")]
+    : isMh
     ? [...columns[1].children, columns[2], columns[3]]
     : isSpinal
     ? [...columns[0].children].filter((child) => !stepParts.includes(child)).concat([...columns[1].children], columns[2])
