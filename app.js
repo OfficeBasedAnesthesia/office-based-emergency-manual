@@ -2884,6 +2884,10 @@ const sectionTabLabels = [
 ];
 
 function getSectionTabLabel(panel) {
+  if (state.selectedProtocolId === "failure-or-malfunction-of-cied") {
+    if (panel.classList.contains("anaphylaxis-causes-card")) return "CAUSES";
+    if (panel.querySelector(".section-header")?.textContent.trim() === "Essential information for surgical team") return "INFO";
+  }
   const additionalLabels = [["mh-followup", "CARE"], ["mh-trigger-box", "TRIG"], ["mh-dose-box", "DRUGS"], ["mh-differential", "DDX"], ["spinal-treatment", "TREAT"], ["spinal-diff-box", "DDX"], ["spinal-dose-box", "DRUGS"]];
   const additionalLabel = additionalLabels.find(([className]) => panel.classList.contains(className));
   if (additionalLabel) return additionalLabel[1];
