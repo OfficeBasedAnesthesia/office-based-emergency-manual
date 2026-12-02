@@ -3772,3 +3772,37 @@ html.app-protocol-page .aspiration-step-text {
 
 html.app-protocol-page .aspiration-layout { gap: 4px; }
 html.app-protocol-page .aspiration-sheet .anaphylaxis-start-badge { padding: 4px 12px; margin: 4px 0; font-size: 18px; }
+
+/* Match the Aspiration airway reference to its compact checklist. */
+html.app-protocol-page .aspiration-sheet .aspiration-airway-box {
+  width: 100%;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+html.app-protocol-page .aspiration-sheet .aspiration-airway-box h3 {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #e7effb;
+  color: #164b9a;
+  font-size: 16px;
+  line-height: 1.3;
+}
+html.app-protocol-page .aspiration-sheet .aspiration-airway-box ul {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style-position: inside;
+}
+html.app-protocol-page .aspiration-sheet .aspiration-airway-box li {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid #dce5ef;
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 14px;
+  line-height: 1.35;
+}
