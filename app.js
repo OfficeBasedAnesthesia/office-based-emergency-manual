@@ -2887,6 +2887,12 @@ const sectionTabLabels = [
 ];
 
 function getSectionTabLabel(panel) {
+  if (panel.classList.contains("mh-transfer-step")) {
+    const heading = panel.querySelector("h3")?.textContent || "";
+    if (/Discontinue/.test(heading)) return "TREAT";
+    if (/Implement/.test(heading)) return "PLAN";
+    if (/Notify/.test(heading)) return "RHCF";
+  }
   if (state.selectedProtocolId === "failure-or-malfunction-of-cied") {
     if (panel.classList.contains("anaphylaxis-causes-card")) return "CAUSES";
     if (panel.querySelector(".section-header")?.textContent.trim() === "Essential information for surgical team") return "INFO";
@@ -2964,7 +2970,7 @@ function addSectionTabs(root) {
   }
   const sheet = state.selectedProtocolId === "failure-or-malfunction-of-cied"
     ? root.querySelector(".anaphylaxis-sheet")
-    : root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet, .postop-sheet");
+    : root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet, .postop-sheet, .mh-transfer-sheet");
   if (!sheet) return;
 
   const isVfvt = sheet.classList.contains("vfvt-sheet");
@@ -2974,8 +2980,11 @@ function addSectionTabs(root) {
   const isSpinal = sheet.classList.contains("spinal-sheet");
   const isAspiration = sheet.classList.contains("aspiration-sheet");
   const isPostop = sheet.classList.contains("postop-sheet");
-  const body = isVfvt ? sheet : sheet.querySelector(isPostop ? ".postop-layout" : isAspiration ? ".aspiration-layout" : isMh ? ".mh-layout" : isSpinal ? ".spinal-layout" : isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
-  const columns = isPostop
+  const isTransfer = sheet.classList.contains("mh-transfer-sheet");
+  const body = isVfvt ? sheet : sheet.querySelector(isTransfer ? ".mh-transfer-grid" : isPostop ? ".postop-layout" : isAspiration ? ".aspiration-layout" : isMh ? ".mh-layout" : isSpinal ? ".spinal-layout" : isMental ? ".mental-layout" : isLast ? ".last-layout" : ".anaphylaxis-grid");
+  const columns = isTransfer
+    ? [...sheet.querySelectorAll(".mh-transfer-column")]
+    : isPostop
     ? [sheet.querySelector(".postop-left"), sheet.querySelector(".postop-diff-box"), sheet.querySelector(".postop-side")]
     : isAspiration
     ? [body]
@@ -2992,10 +3001,14 @@ function addSectionTabs(root) {
     : [sheet.querySelector(".anaphylaxis-main"), sheet.querySelector(".anaphylaxis-side")];
   if (!body || columns.some((column) => !column)) return;
 
-  const stepParts = isVfvt || isLast || isMental || isMh || isPostop
+  const stepParts = isTransfer
+    ? [sheet.querySelector(".mh-transfer-start"), columns[0].querySelector(".mh-transfer-step")]
+    : isVfvt || isLast || isMental || isMh || isPostop
     ? [columns[0]]
     : [...columns[0].children].filter((child) => child.matches(".anaphylaxis-start-badge, .anaphylaxis-main-box"));
-  const panels = isPostop
+  const panels = isTransfer
+    ? [...sheet.querySelectorAll(".mh-transfer-step")].filter((panel) => !stepParts.includes(panel))
+    : isPostop
     ? [columns[1], ...columns[2].children]
     : isAspiration
     ? [sheet.querySelector(".aspiration-airway-box")]
