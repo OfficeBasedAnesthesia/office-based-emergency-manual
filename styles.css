@@ -3738,33 +3738,37 @@ html.app-protocol-page .aspiration-sheet .anaphylaxis-main-box {
 }
 html.app-protocol-page .aspiration-sheet .anaphylaxis-checklist {
   display: grid;
-  gap: 8px;
-  margin-top: 12px;
+  gap: 3px;
+  margin-top: 4px;
 }
 html.app-protocol-page .aspiration-sheet .anaphylaxis-line.primary {
   display: grid;
-  grid-template-columns: 2em minmax(0, 1fr);
+  grid-template-columns: 1.6em minmax(0, 1fr);
   align-items: start;
-  gap: 10px;
+  gap: 7px;
   margin: 0;
-  padding: 12px;
+  padding: 5px 7px;
   border: 1px solid #dce5ef;
   border-radius: 10px;
   background: #f8fafc;
-  line-height: 1.4;
+  font-size: 14px;
+  line-height: 1.25;
   font-weight: 600;
 }
 html.app-protocol-page .aspiration-step-number {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 2em;
-  border-radius: 7px;
+  min-height: 1.5em;
+  border-radius: 5px;
   background: #e7effb;
   color: #164b9a;
   font-weight: 700;
 }
 html.app-protocol-page .aspiration-step-text {
-  padding-top: .3em;
+  padding-top: .1em;
   min-width: 0;
 }
+
+html.app-protocol-page .aspiration-layout { gap: 4px; }
+html.app-protocol-page .aspiration-sheet .anaphylaxis-start-badge { padding: 4px 12px; margin: 4px 0; font-size: 18px; }
