@@ -4,6 +4,10 @@
   function enhance() {
     for (const flow of app.querySelectorAll('.hypoxia-flow:not([data-tabbed]), .last-layout:not([data-tabbed])')) {
       const isLast = flow.classList.contains('last-layout');
+      const sheet = flow.closest('.last-sheet, .hypoxia-sheet');
+      sheet?.querySelectorAll('.section-tabs').forEach(bar => bar.remove());
+      flow.classList.remove('has-section-tabs', 'section-tab-hidden');
+      flow.querySelectorAll('.section-tab-hidden').forEach(panel => panel.classList.remove('section-tab-hidden'));
       const prefix = isLast ? 'last' : 'hypoxia';
       if (isLast) {
         const stack = flow.querySelector('.last-dose-stack');
