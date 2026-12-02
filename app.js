@@ -1911,7 +1911,10 @@ function renderAspirationCase(protocol) {
       </header>
       <div class="aspiration-layout">
         <div class="anaphylaxis-start-badge">START</div>
-        <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => escapeHtml(text.replace(/^(\d+)\s/, "$1. ")))}</div>
+        <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => {
+          const step = text.match(/^(\d+)\s+(.+)$/);
+          return step ? `<span class="aspiration-step-number">${escapeHtml(step[1])}.</span> <span class="aspiration-step-text">${escapeHtml(step[2])}</span>` : escapeHtml(text);
+        })}</div>
         <section class="aspiration-airway-box">
           <div>
             <h3>Airway management strategies:</h3>

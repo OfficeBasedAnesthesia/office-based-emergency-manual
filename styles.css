@@ -3731,3 +3731,40 @@ html.app-protocol-page .spinal-treatment .spinal-labs {
   margin: 12px auto 0;
   text-align: center;
 }
+
+/* Give Aspiration steps aligned numbers and readable separation in the app. */
+html.app-protocol-page .aspiration-sheet .anaphylaxis-main-box {
+  padding: 0;
+}
+html.app-protocol-page .aspiration-sheet .anaphylaxis-checklist {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+html.app-protocol-page .aspiration-sheet .anaphylaxis-line.primary {
+  display: grid;
+  grid-template-columns: 2em minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  background: #f8fafc;
+  line-height: 1.4;
+  font-weight: 600;
+}
+html.app-protocol-page .aspiration-step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2em;
+  border-radius: 7px;
+  background: #e7effb;
+  color: #164b9a;
+  font-weight: 700;
+}
+html.app-protocol-page .aspiration-step-text {
+  padding-top: .3em;
+  min-width: 0;
+}
