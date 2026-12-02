@@ -3795,7 +3795,7 @@ html.app-protocol-page .aspiration-sheet .aspiration-airway-box ul {
   gap: 5px;
   margin: 0;
   padding: 0;
-  list-style-position: inside;
+  list-style: none;
 }
 html.app-protocol-page .aspiration-sheet .aspiration-airway-box li {
   margin: 0;
