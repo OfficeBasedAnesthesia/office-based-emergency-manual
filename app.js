@@ -1566,7 +1566,6 @@ function renderHypoxiaCase(protocol) {
 
       <div class="hypoxia-flow">
         <section class="hypoxia-actions">
-          <div class="anaphylaxis-start-badge">START</div>
           <div class="hypoxia-step"><b>1 Call for help and a code cart</b><span>Ask: “Who will be the crisis manager”?</span></div>
           <div class="hypoxia-step"><b>2 Turn FiO<sub>2</sub> to 100% and turn off volatile anesthetics</b><span>Confirm inspired FiO<sub>2</sub> = 100% on gas analyzer</span><span>Confirm ETCO<sub>2</sub> and changes in capnography morphology</span></div>
           <div class="hypoxia-step"><b>3 Hand ventilate to assess compliance</b></div>
@@ -1593,9 +1592,6 @@ function renderHypoxiaCase(protocol) {
 
         <section class="hypoxia-differential">
           <h3>Differential Diagnosis</h3>
-          <svg class="hypoxia-split-lines" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M50 2 L25 24"></path><path d="M50 2 L75 24"></path>
-          </svg>
           <div class="hypoxia-branch-grid">
             <div class="hypoxia-branch">
               <h4>YES <strong>AIRWAY</strong> issue suspected</h4>
@@ -1654,7 +1650,6 @@ function renderLastCase(protocol) {
 
       <div class="last-layout">
         <div class="last-primary">
-          <div class="anaphylaxis-start-badge">START</div>
           <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, linkifyLastChecklist)}</div>
         </div>
 

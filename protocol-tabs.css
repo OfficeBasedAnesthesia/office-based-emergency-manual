@@ -1,0 +1,35 @@
+.protocol-section-tabs { display: flex; gap: 5px; border-bottom: 1px solid #bfd0e4; padding-bottom: 8px; }
+.protocol-section-tabs button { flex: 1; min-width: 0; padding: 12px 4px; border: 1px solid #b8c8dc; border-radius: 9px; background: #fff; color: #0f47a1; font: inherit; font-weight: 700; font-size: .82rem; cursor: pointer; }
+.protocol-section-tabs button[aria-selected=true] { background: #0f47a1; color: white; border-color: #0f47a1; }
+.protocol-section-tabs button:focus-visible { outline: 3px solid #5b95d6; outline-offset: 2px; }
+.protocol-section-description { margin: 0; color: #4e5f79; font-weight: 700; font-size: .9rem; }
+.hypoxia-flow[data-tabbed] { display: block; }
+.hypoxia-flow[data-tabbed] > section { grid-column: auto; grid-row: auto; width: 100%; }
+.hypoxia-flow[data-tabbed] > section[hidden] { display: none !important; }
+@media print {
+  .protocol-section-tabs, .protocol-section-description { display: none; }
+  .hypoxia-flow[data-tabbed] > section[hidden] { display: block !important; }
+}
+
+.hypoxia-flow[data-tabbed] .hypoxia-check-chain h3,
+.hypoxia-flow[data-tabbed] .hypoxia-check-item,
+.hypoxia-flow[data-tabbed] .hypoxia-down-arrow { text-align: center; }
+
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia-check-item {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center !important;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hypoxia-flow[data-tabbed] .hypoxia-branch { display: flex; flex-direction: column; min-width: 0; }
+.hypoxia-flow[data-tabbed] .hypoxia-branch-box { height: auto; flex: 1; }
+.hypoxia-flow[data-tabbed] .hypoxia-branch-grid { row-gap: 24px; }
+.hypoxia-flow[data-tabbed] .hypoxia-branch h4 { margin: 0 0 12px; }
+
+.last-layout[data-tabbed] { display: block; }
+.last-layout[data-tabbed] > [role=tabpanel] { width: 100%; grid-column: auto; grid-row: auto; }
+.last-layout[data-tabbed] > [hidden] { display: none !important; }
+@media print { .last-layout[data-tabbed] > [hidden] { display: block !important; } }
