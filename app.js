@@ -2567,16 +2567,16 @@ function renderNonMhTransferCase(protocol) {
       <div class="mh-transfer-grid">
         <div class="mh-transfer-column">
           <section class="mh-transfer-step non-mh-primary-steps">
-            <h3>1 Recognize signs of an emergency</h3>
-            <h3>2 Initiate Facility Transfer Protocol</h3>
-            <h3>3 Have <strong>designated person call 911 and contact EMT #</strong> for emergency</h3>
-            <h3>4 Office <strong>must have prior plan/transfer of care agreement</strong> in place to ensure EMT arrives within 10 min</h3>
-            <h3>5 Qualified Office-based facility Anesthesia care provider must serve as primary provider for the patient</h3>
+            <h3><span class="nonmh-step-number">1</span> <span class="nonmh-step-text">Recognize signs of an emergency</span></h3>
+            <h3><span class="nonmh-step-number">2</span> <span class="nonmh-step-text">Initiate Facility Transfer Protocol</span></h3>
+            <h3><span class="nonmh-step-number">3</span> <span class="nonmh-step-text">Have <strong>designated person call 911 and contact EMT #</strong> for emergency</span></h3>
+            <h3><span class="nonmh-step-number">4</span> <span class="nonmh-step-text">Office <strong>must have prior plan/transfer of care agreement</strong> in place to ensure EMT arrives within 10 min</span></h3>
+            <h3><span class="nonmh-step-number">5</span> <span class="nonmh-step-text">Qualified Office-based facility Anesthesia care provider must serve as primary provider for the patient</span></h3>
           </section>
         </div>
         <div class="mh-transfer-column">
-          <section class="mh-transfer-step"><h3>6 Implement Emergent non-MH Facility Transfer plan</h3><ul><li>Collect patient data: vital signs, temperature, ETCO<sub>2</sub> trends, labs, ECG</li></ul></section>
-          <section class="mh-transfer-step"><h3>7 Notify <span class="mh-transfer-alert">Receiving Healthcare Facility (RHCF)</span>: coordinate communication</h3><ul><li>Direct personal communication is ideal between:<ul><li><strong>Anesthesia Care Provider at OBA facility</strong></li><li><strong>Receiving Physician (critical care, primary, or emergency medicine providers at RHCF)</strong></li></ul></li><li>Coordination of anticipated post-resuscitation needs is ESSENTIAL between Anesthesia Care Provider and Receiving Physician</li></ul></section>
+          <section class="mh-transfer-step"><h3><span class="nonmh-step-number">6</span> <span class="nonmh-step-text">Implement Emergent non-MH Facility Transfer plan</span></h3><ul><li>Collect patient data: vital signs, temperature, ETCO<sub>2</sub> trends, labs, ECG</li></ul></section>
+          <section class="mh-transfer-step"><h3><span class="nonmh-step-number">7</span> <span class="nonmh-step-text">Notify <span class="mh-transfer-alert">Receiving Healthcare Facility (RHCF)</span>: coordinate communication</span></h3><ul><li>Direct personal communication is ideal between:<ul><li><strong>Anesthesia Care Provider at OBA facility</strong></li><li><strong>Receiving Physician (critical care, primary, or emergency medicine providers at RHCF)</strong></li></ul></li><li>Coordination of anticipated post-resuscitation needs is ESSENTIAL between Anesthesia Care Provider and Receiving Physician</li></ul></section>
         </div>
       </div>
     </section>
