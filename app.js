@@ -2652,6 +2652,7 @@ function render() {
 
   if (phonePreviewMode) {
     applyAppShortSteps(app);
+    if (state.route === "categories" && app.querySelector(".manual-detail-page")) applyAppFlowChecklist(app);
     removeAppScriptLines(app);
   }
   bindProtocolCards(app);
@@ -2812,6 +2813,111 @@ function appShortTachycardiaSteps(isPeds) {
     detail("Begin at lowest; increase if tachycardia persists"),
     detail("Press SYNC again after each shock")
   ].join("");
+}
+
+// App only: short checklists in place of the flowcharts on Fire, Loss of power,
+// Oxygen loss, Workplace violence and Evacuation. Same look as the cardiac STEPS.
+// The website keeps the full flowcharts.
+function appFlowChecklist(id) {
+  const primary = (text) => `<div class="anaphylaxis-line primary">${text}</div>`;
+  const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
+  const detail = (text) => `<div class="anaphylaxis-line detail">${text}</div>`;
+  const warn = (text) => `<div class="anaphylaxis-line prompt app-flow-warning">${text}</div>`;
+  const lists = {
+    "fire-airway-or-surroundings": [
+      primary("1 Call for help, call 911 and call Code Red"),
+      primary("2 Obtain fire extinguisher, if needed"),
+      primary("3 If AIRWAY fire"),
+      prompt("Shut off gases, disconnect ventilator, remove ETT"),
+      prompt("Pour saline into airway"),
+      prompt("Ventilate with self-inflating bag on room air"),
+      prompt(`Can't ventilate: go to ${appShortStepsLink("difficult-airway", "CHKLST 14-DIFFICULT AIRWAY")}`),
+      primary("4 If NON-AIRWAY fire"),
+      prompt("Remove drapes and all flammable material"),
+      prompt("Put out with saline or saline-soaked gauze"),
+      warn("Do NOT use alcohol solutions or liquid on live electrical items"),
+      primary("5 Fire persists after 1 attempt"),
+      prompt("Use fire extinguisher (safe in wounds)"),
+      prompt("Still burning: evacuate patient, close OR door, turn OFF OR gas"),
+      primary("6 After fire is out"),
+      prompt("Avoid N<sub>2</sub>O, minimize FiO<sub>2</sub>"),
+      prompt("Check for secondary fire (drapes, towels)"),
+      prompt("Check airway for injury; consider bronchoscopy"),
+      prompt("Save involved materials/devices for review")
+    ],
+    "loss-of-power": [
+      primary("1 Call for help"),
+      prompt("Activate: “Facility Power Failure Policy”"),
+      primary("2 Call facility administrator"),
+      prompt("Make sure backup generator is on"),
+      primary("3 Get flashlights and walkie-talkies"),
+      primary("4 PAUSE surgery and tell the team"),
+      primary("5 Check outlets and plugs"),
+      prompt("Mission-critical machines use RED outlets; if dead, try a normal outlet"),
+      primary("6 Ventilator on?"),
+      prompt("YES: switch to 100% O<sub>2</sub>"),
+      prompt("NO: ventilate manually; get external O<sub>2</sub> (pipeline, machine, cylinder)"),
+      primary("7 Backup generator on?"),
+      prompt("YES: decide with surgeon if safe to proceed"),
+      prompt("NO: keep ABCs and anesthesia/sedation going"),
+      detail("Portable pulse oximeter and manual BP"),
+      detail("Newer anesthesia machines: 30–60 min battery"),
+      detail("Desflurane unreliable; sevoflurane/isoflurane OK on backup power"),
+      detail("Don't rely on automated drug dispensing"),
+      detail("Start paper anesthetic record")
+    ],
+    "loss-of-oxygen": [
+      primary("1 Call for help"),
+      primary("2 ABCs"),
+      prompt("Airway patent, breathing, circulating well?"),
+      primary(`3 Power loss? Go to ${appShortStepsLink("loss-of-power", "CHKLST 11-POWER LOSS")}`),
+      primary("4 Otherwise: gas contamination or low pressure (<30 psi)"),
+      prompt("Ventilate manually with room air, if necessary"),
+      prompt("Get backup O<sub>2</sub> cylinder"),
+      prompt("Contamination: disconnect pipeline from wall"),
+      prompt("Low pressure: search for source of failure"),
+      prompt("Monitor vitals")
+    ],
+    "workplace-violence": [
+      primary("1 De-escalate"),
+      prompt("Approach at a 45-degree angle, palms up"),
+      prompt("Give your name, ask theirs, say why you're there"),
+      prompt("Know your escape route"),
+      primary("2 Call 911 when safe to do so"),
+      primary("3 Weapon or active threat: Run, Hide, Fight"),
+      prompt("<b>Run</b> if not directly caring for a patient; leave belongings, hands visible"),
+      prompt("<b>Hide</b> if you can't run: block and lock the door, silence phones"),
+      prompt("<b>Fight</b> only as a last resort, together if possible")
+    ],
+    evacuation: [
+      primary("1 Call for help"),
+      prompt("Activate: “Facility Evacuation Policy”"),
+      primary("2 Have designated person call 911"),
+      primary("3 Secure airway and ventilation"),
+      prompt("Check vitals; attach portable monitor if time"),
+      primary("4 Review available resources in the OR"),
+      primary("5 Open communication with receiving facility (RHCF)"),
+      prompt("Make sure transport team can monitor patient"),
+      primary("6 Prepare to evacuate"),
+      prompt("Bring medications, airway equipment, extra IV")
+    ]
+  };
+  return lists[id] ? lists[id].join("") : "";
+}
+
+function applyAppFlowChecklist(root) {
+  const id = state.selectedProtocolId;
+  const html = appFlowChecklist(id);
+  const wrap = root.querySelector(".manual-detail-page > :last-child > :nth-child(2)");
+  if (!html || !wrap) return;
+  const sheet = wrap.querySelector(":scope > .anaphylaxis-sheet") || wrap;
+  const header = sheet.querySelector(":scope > header, :scope > .vfvt-context-header, :scope > .anaphylaxis-header");
+  [...sheet.children].filter((child) => child !== header).forEach((child) => child.remove());
+  sheet.insertAdjacentHTML("beforeend", `
+    <div class="app-flow-checklist">
+      <div class="anaphylaxis-start-badge">START</div>
+      <div class="anaphylaxis-main-box"><div class="anaphylaxis-checklist">${html}</div></div>
+    </div>`);
 }
 
 function applyAppShortSteps(root) {
