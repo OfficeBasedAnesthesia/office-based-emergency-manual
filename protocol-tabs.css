@@ -33,3 +33,13 @@ html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia
 .last-layout[data-tabbed] > [role=tabpanel] { width: 100%; grid-column: auto; grid-row: auto; }
 .last-layout[data-tabbed] > [hidden] { display: none !important; }
 @media print { .last-layout[data-tabbed] > [hidden] { display: block !important; } }
+
+.mental-layout[data-tabbed] { display: block; }
+.mental-layout[data-tabbed] > [role=tabpanel] { width: 100%; grid-column: auto; grid-row: auto; }
+.mental-layout[data-tabbed] > [hidden] { display: none !important; }
+@media print { .mental-layout[data-tabbed] > [hidden] { display: block !important; } }
+
+.mh-layout[data-tabbed] { display: block; }
+.mh-layout[data-tabbed] > [role=tabpanel] { width: 100%; grid-column: auto; grid-row: auto; }
+.mh-layout[data-tabbed] > [hidden] { display: none !important; }
+@media print { .mh-layout[data-tabbed] > [hidden] { display: block !important; } }

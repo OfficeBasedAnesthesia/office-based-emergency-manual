@@ -2,29 +2,50 @@
   const app = document.querySelector('#app');
   if (!app) return;
   function enhance() {
-    for (const flow of app.querySelectorAll('.hypoxia-flow:not([data-tabbed]), .last-layout:not([data-tabbed])')) {
+    for (const flow of app.querySelectorAll('.hypoxia-flow:not([data-tabbed]), .last-layout:not([data-tabbed]), .mental-layout:not([data-tabbed]), .mh-layout:not([data-tabbed])')) {
       const isLast = flow.classList.contains('last-layout');
-      const sheet = flow.closest('.last-sheet, .hypoxia-sheet');
+      const isMental = flow.classList.contains('mental-layout');
+      const isMh = flow.classList.contains('mh-layout');
+      const prefix = isMh ? 'mh' : isMental ? 'mental' : isLast ? 'last' : 'hypoxia';
+      const sheet = flow.closest('.anaphylaxis-sheet');
       sheet?.querySelectorAll('.section-tabs').forEach(bar => bar.remove());
       flow.classList.remove('has-section-tabs', 'section-tab-hidden');
       flow.querySelectorAll('.section-tab-hidden').forEach(panel => panel.classList.remove('section-tab-hidden'));
-      const prefix = isLast ? 'last' : 'hypoxia';
+      if (isMental) {
+        const panels = ['.mental-primary', '.labs', '.stroke', '.mental-drugs', '.mental-critical', '.mental-reversible'].map(selector => flow.querySelector(selector));
+        if (panels.some(panel => !panel)) continue;
+        flow.replaceChildren(...panels);
+      }
+      if (isMh) {
+        const primary = flow.querySelector('.mh-primary');
+        const care = flow.querySelector('.mh-followup');
+        const triggers = flow.querySelector('.mh-trigger-box');
+        const doses = flow.querySelector('.mh-dose-box');
+        const differential = flow.querySelector('.mh-differential');
+        if (!primary || !care || !triggers || !doses || !differential) continue;
+        primary.append(care);
+        flow.replaceChildren(primary, triggers, doses, differential);
+      }
       if (isLast) {
         const stack = flow.querySelector('.last-dose-stack');
         if (!stack || stack.children.length !== 2) continue;
         flow.append(...Array.from(stack.children));
         stack.remove();
       }
-      const sections = isLast ? Array.from(flow.children) : Array.from(flow.children).filter(el => el.tagName === 'SECTION');
-      if (sections.length !== (isLast ? 4 : 5)) continue;
+      const sections = (isLast || isMental || isMh) ? Array.from(flow.children) : Array.from(flow.children).filter(el => el.tagName === 'SECTION');
+      if (sections.length !== (isMental ? 6 : (isLast || isMh) ? 4 : 5)) continue;
       flow.dataset.tabbed = 'true';
-      const labels = isLast
+      const labels = isMh
+        ? [['Start', 'Immediate actions'], ['Trig.', 'Triggering agents'], ['Rx', 'Adult drug doses and hyperkalemia treatment'], ['DDx', 'Differential diagnosis']]
+        : isMental
+        ? [['Start', 'Immediate actions'], ['Labs', 'Laboratory tests'], ['Assess', 'Stroke assessment'], ['Rx', 'Adult drug doses and treatment'], ['Crit.', 'Critical changes'], ['Rev.', 'Reversible causes']]
+        : isLast
         ? [['Start', 'Immediate actions'], ['Lipid', 'Lipid therapy and reporting'], ['Adult', 'Adult drug doses and treatment'], ['Peds', 'Pediatric drug doses and treatment']]
         : [['Start', 'Immediate actions'], ['Cons.', 'Considerations'], ['Tests', 'Transfer tests'], ['Check', 'Equipment and patient checks'], ['DDx', 'Differential diagnosis']];
       const nav = document.createElement('div');
       nav.className = 'protocol-section-tabs';
       nav.setAttribute('role', 'tablist');
-      nav.setAttribute('aria-label', `${isLast ? 'LAST' : 'Hypoxia'} checklist sections`);
+      nav.setAttribute('aria-label', `${isMh ? 'Malignant hyperthermia' : isMental ? 'Mental status' : isLast ? 'LAST' : 'Hypoxia'} checklist sections`);
       const description = document.createElement('p');
       description.className = 'protocol-section-description';
       description.setAttribute('aria-live', 'polite');
@@ -64,7 +85,7 @@
           button.tabIndex = i === index ? 0 : -1;
         });
         description.textContent = labels[index][1];
-        description.hidden = !isLast && index === 1;
+        description.hidden = !isLast && !isMental && !isMh && index === 1;
       }
       flow.before(nav, description);
       select(0);
