@@ -3938,3 +3938,12 @@ html.app-protocol-page .cied-compact-sheet .anaphylaxis-critical {
 html.app-protocol-page .cied-compact-sheet .cied-support-row {
   padding: 6px 0; font-size: 14px; line-height: 1.3;
 }
+
+/* Tap-to-call phone numbers on protocol pages */
+.tel-link {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
