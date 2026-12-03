@@ -2907,6 +2907,30 @@ function appFlowChecklist(id) {
       prompt("<b>Surgical airway</b>"),
       warn("Mandatory transfer")
     ],
+    "transfer-of-care-mh-patient": [
+      primary("1 Recognize suspected MH"),
+      prompt("Designated person calls 911: “Immediate Arrest Situation”"),
+      prompt("MHAUS MH Hotline: <b>1.800.MH.HYPER (644.9737)</b>, 24/7"),
+      primary("2 Stop triggering agents, start treatment"),
+      prompt("Dantrolene 2.5 mg/kg IV immediately"),
+      prompt(`Go to ${appShortStepsLink("mh-adult-ped-dosing", "CHKLST 24-MH")}`),
+      primary("3 Emergency transfer is mandatory"),
+      warn("Do not delay transfer!"),
+      prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, electrolytes, ECG"),
+      primary("4 Notify receiving facility (RHCF)"),
+      prompt("Anesthesia provider and receiving physician plan post-resuscitation care")
+    ],
+    "transfer-of-care-non-mh-patient": [
+      primary("1 Recognize signs of an emergency"),
+      primary("2 Initiate Facility Transfer Protocol"),
+      primary("3 Designated person calls 911"),
+      prompt("EMT should arrive within 10 min (prior transfer agreement)"),
+      primary("4 OBA anesthesia provider stays primary provider"),
+      primary("5 Implement emergent transfer plan"),
+      prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, labs, ECG"),
+      primary("6 Notify receiving facility (RHCF)"),
+      prompt("Anesthesia provider and receiving physician plan post-resuscitation care")
+    ],
     evacuation: [
       primary("1 Call for help"),
       prompt("Activate: “Facility Evacuation Policy”"),
