@@ -2652,7 +2652,10 @@ function render() {
 
   if (phonePreviewMode) {
     applyAppShortSteps(app);
-    if (state.route === "categories" && app.querySelector(".manual-detail-page")) applyAppFlowChecklist(app);
+    if (state.route === "categories" && app.querySelector(".manual-detail-page")) {
+      applyAppFlowChecklist(app);
+      applyAppShortDescription(app);
+    }
     removeAppScriptLines(app);
   }
   bindProtocolCards(app);
@@ -2907,6 +2910,30 @@ function appFlowChecklist(id) {
       prompt("<b>Surgical airway</b>"),
       warn("Mandatory transfer")
     ],
+    "transfer-of-care-mh-patient": [
+      primary("1 Recognize suspected MH"),
+      prompt("Designated person calls 911: “Immediate Arrest Situation”"),
+      prompt("MHAUS MH Hotline: <b>1.800.MH.HYPER (644.9737)</b>, 24/7"),
+      primary("2 Stop triggering agents, start treatment"),
+      prompt("Dantrolene 2.5 mg/kg IV immediately"),
+      prompt(`Go to ${appShortStepsLink("mh-adult-ped-dosing", "CHKLST 24-MH")}`),
+      primary("3 Emergency transfer is mandatory"),
+      warn("Do not delay transfer!"),
+      prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, electrolytes, ECG"),
+      primary("4 Notify receiving facility (RHCF)"),
+      prompt("Anesthesia provider and receiving physician plan post-resuscitation care")
+    ],
+    "transfer-of-care-non-mh-patient": [
+      primary("1 Recognize signs of an emergency"),
+      primary("2 Initiate Facility Transfer Protocol"),
+      primary("3 Designated person calls 911"),
+      prompt("EMT should arrive within 10 min (prior transfer agreement)"),
+      primary("4 OBA anesthesia provider stays primary provider"),
+      primary("5 Implement emergent transfer plan"),
+      prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, labs, ECG"),
+      primary("6 Notify receiving facility (RHCF)"),
+      prompt("Anesthesia provider and receiving physician plan post-resuscitation care")
+    ],
     evacuation: [
       primary("1 Call for help"),
       prompt("Activate: “Facility Evacuation Policy”"),
@@ -2952,6 +2979,30 @@ function appDifficultAirwayConsider() {
         ${["Awake intubation", "Regional or local for procedure", "Canceling the case"].map(line).join("")}
       </div>
     </section>`;
+}
+
+// App only: shorter descriptions under the protocol title (about 2 lines on a phone).
+const APP_SHORT_DESCRIPTIONS = {
+  "acls-bradycardia-unstable": "HR < 50 with hypotension, heart failure, chest pain or altered mental status",
+  "acls-tachycardia-unstable": "Tachycardia with hypotension, chest pain or altered mental status",
+  "fire-airway-or-surroundings": "Odor, smoke or flash on the patient, drapes or airway",
+  "allergies-anaphylaxis": "Hypotension, high airway pressure, bronchospasm, urticaria",
+  "embolism-fat-venous-pulmonary": "Drop in ETCO<sub>2</sub> and O<sub>2</sub> saturation, hypotension",
+  "last-adult-ped-dosing": "Neuro changes or cardiovascular instability after local anesthetic",
+  "mh-adult-ped-dosing": "Rising ETCO<sub>2</sub>, unexplained tachycardia, masseter spasm. Hyperthermia is LATE",
+  "spinal-anesthesia-adverse-events": "Hypotension, bradycardia, weak breathing or hand tingling after spinal",
+  aspiration: "Gastric or oropharyngeal contents inhaled into the airway",
+  "failure-or-malfunction-of-cied": "Battery depletion, reset, pacemaker arrhythmia or loss of capture",
+  "postoperative-airway-problem": "Signs of airway obstruction after surgery",
+  "transfer-of-care-mh-patient": "Rising ETCO<sub>2</sub>, unexplained tachycardia, masseter spasm. Hyperthermia is LATE",
+  "transfer-of-care-non-mh-patient": "Cardiopulmonary emergency or care beyond this facility's ability"
+};
+
+function applyAppShortDescription(root) {
+  const text = APP_SHORT_DESCRIPTIONS[state.selectedProtocolId];
+  const title = [...root.querySelectorAll(".manual-detail-page h2")].find((heading) => heading.textContent.trim());
+  const description = title?.parentElement.querySelector(":scope > p");
+  if (text && description) description.innerHTML = text;
 }
 
 function applyAppShortSteps(root) {
@@ -3035,7 +3086,7 @@ function getSectionTabLabel(panel) {
   const additionalLabels = [["mh-followup", "CARE"], ["mh-trigger-box", "TRIG"], ["mh-dose-box", "DRUGS"], ["mh-differential", "DDX"], ["spinal-treatment", "TREAT"], ["spinal-diff-box", "DDX"], ["spinal-dose-box", "DRUGS"]];
   const additionalLabel = additionalLabels.find(([className]) => panel.classList.contains(className));
   if (additionalLabel) return additionalLabel[1];
-  const mentalLabels = [["labs", "LABS"], ["stroke", "STROKE"], ["mental-drugs", "DRUGS"], ["mental-critical", "CRITICAL"], ["mental-reversible", "CAUSES"]];
+  const mentalLabels = [["labs", "LABS"], ["stroke", "STROKE"], ["mental-drugs", "DRUGS"], ["mental-critical", "CRITICAL"], ["mental-reversible", "DDX"]];
   const mentalLabel = mentalLabels.find(([className]) => panel.classList.contains(className));
   if (mentalLabel) return mentalLabel[1];
   if (panel.classList.contains("last-therapy")) return "LIPID";
@@ -3200,6 +3251,8 @@ function addSimpleSectionTabs(root) {
 }
 
 function addSectionTabs(root) {
+  // The two transfer-of-care pages read best as one continuous checklist, so no tabs.
+  if (/^transfer-of-care-/.test(state.selectedProtocolId)) return;
   if (state.selectedProtocolId === "loss-of-access") {
     addAccessSectionTabs(root);
     return;
@@ -3271,7 +3324,10 @@ function addSectionTabs(root) {
   bar.innerHTML = tabs
     .map((tab, index) => `<button class="section-tab" type="button" data-section-tab="${index}">${escapeHtml(tab.label)}</button>`)
     .join("");
-  body.parentElement.insertBefore(bar, body);
+  // Tabs always sit above START (the transfer pages have START outside the grid).
+  const startBadge = isTransfer ? sheet.querySelector(".mh-transfer-start") : null;
+  if (startBadge) startBadge.parentElement.insertBefore(bar, startBadge);
+  else body.parentElement.insertBefore(bar, body);
   body.classList.add("has-section-tabs");
 
   const allParts = tabs.flatMap((tab) => tab.parts);
