@@ -3298,6 +3298,25 @@ function addTransferFlowTabs(root) {
 }
 
 function addSectionTabs(root) {
+  if (state.selectedProtocolId === "failure-or-malfunction-of-cied") {
+    const ciedSheet = root.querySelector(".anaphylaxis-sheet");
+    ciedSheet?.classList.add("cied-compact-sheet");
+    ciedSheet?.querySelectorAll(".anaphylaxis-checklist .anaphylaxis-line.primary").forEach((row) => {
+      const first = row.firstChild;
+      if (!first || first.nodeType !== Node.TEXT_NODE) return;
+      const match = first.textContent.match(/^(\s*)(\d+)(\s+)/);
+      if (!match) return;
+      first.textContent = first.textContent.slice(match[0].length);
+      const number = document.createElement("span");
+      number.className = "cied-step-number";
+      number.textContent = match[2];
+      const text = document.createElement("span");
+      text.className = "cied-step-text";
+      while (row.firstChild) text.appendChild(row.firstChild);
+      row.append(number, document.createTextNode(" "), text);
+    });
+  }
+
   if (/^transfer-of-care-/.test(state.selectedProtocolId) && addTransferFlowTabs(root)) return;
   // Loss of access is short enough to read on one screen, so no tabs either.
   if (state.selectedProtocolId === "loss-of-access") return;
