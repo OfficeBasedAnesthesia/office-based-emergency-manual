@@ -39,7 +39,7 @@
       const labels = isMh
         ? [['STEPS', 'Immediate actions'], ['TRIG', 'Triggering agents'], ['DRUGS', 'Adult drug doses and hyperkalemia treatment'], ['DDX', 'Differential diagnosis']]
         : isMental
-        ? [['STEPS', 'Immediate actions'], ['LABS', 'Laboratory tests'], ['STROKE', 'Stroke assessment'], ['DRUGS', 'Adult drug doses and treatment'], ['CRITICAL', 'Critical changes'], ['CAUSES', 'Reversible causes']]
+        ? [['STEPS', 'Immediate actions'], ['LABS', 'Laboratory tests'], ['STROKE', 'Stroke assessment'], ['DRUGS', 'Adult drug doses and treatment'], ['CRITICAL', 'Critical changes'], ['DDX', 'Reversible causes']]
         : isLast
         ? [['STEPS', 'Immediate actions'], ['LIPID', 'Lipid therapy and reporting'], ['ADULT', 'Adult drug doses and treatment'], ['PEDS', 'Pediatric drug doses and treatment']]
         : [['STEPS', 'Immediate actions'], ['CONSIDER', 'Considerations'], ['TESTS', 'Transfer tests'], ['CHECK', 'Equipment and patient checks'], ['DDX', 'Differential diagnosis']];

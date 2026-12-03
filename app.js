@@ -3035,7 +3035,7 @@ function getSectionTabLabel(panel) {
   const additionalLabels = [["mh-followup", "CARE"], ["mh-trigger-box", "TRIG"], ["mh-dose-box", "DRUGS"], ["mh-differential", "DDX"], ["spinal-treatment", "TREAT"], ["spinal-diff-box", "DDX"], ["spinal-dose-box", "DRUGS"]];
   const additionalLabel = additionalLabels.find(([className]) => panel.classList.contains(className));
   if (additionalLabel) return additionalLabel[1];
-  const mentalLabels = [["labs", "LABS"], ["stroke", "STROKE"], ["mental-drugs", "DRUGS"], ["mental-critical", "CRITICAL"], ["mental-reversible", "CAUSES"]];
+  const mentalLabels = [["labs", "LABS"], ["stroke", "STROKE"], ["mental-drugs", "DRUGS"], ["mental-critical", "CRITICAL"], ["mental-reversible", "DDX"]];
   const mentalLabel = mentalLabels.find(([className]) => panel.classList.contains(className));
   if (mentalLabel) return mentalLabel[1];
   if (panel.classList.contains("last-therapy")) return "LIPID";
