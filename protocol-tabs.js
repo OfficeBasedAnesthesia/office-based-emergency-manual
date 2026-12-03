@@ -35,24 +35,23 @@
       const sections = (isLast || isMental || isMh) ? Array.from(flow.children) : Array.from(flow.children).filter(el => el.tagName === 'SECTION');
       if (sections.length !== (isMental ? 6 : (isLast || isMh) ? 4 : 5)) continue;
       flow.dataset.tabbed = 'true';
+      // Same tab style and label style as every other protocol (styles.css .section-tabs).
       const labels = isMh
-        ? [['Start', 'Immediate actions'], ['Trig.', 'Triggering agents'], ['Rx', 'Adult drug doses and hyperkalemia treatment'], ['DDx', 'Differential diagnosis']]
+        ? [['STEPS', 'Immediate actions'], ['TRIG', 'Triggering agents'], ['DRUGS', 'Adult drug doses and hyperkalemia treatment'], ['DDX', 'Differential diagnosis']]
         : isMental
-        ? [['Start', 'Immediate actions'], ['Labs', 'Laboratory tests'], ['Assess', 'Stroke assessment'], ['Rx', 'Adult drug doses and treatment'], ['Crit.', 'Critical changes'], ['Rev.', 'Reversible causes']]
+        ? [['STEPS', 'Immediate actions'], ['LABS', 'Laboratory tests'], ['STROKE', 'Stroke assessment'], ['DRUGS', 'Adult drug doses and treatment'], ['CRITICAL', 'Critical changes'], ['CAUSES', 'Reversible causes']]
         : isLast
-        ? [['Start', 'Immediate actions'], ['Lipid', 'Lipid therapy and reporting'], ['Adult', 'Adult drug doses and treatment'], ['Peds', 'Pediatric drug doses and treatment']]
-        : [['Start', 'Immediate actions'], ['Cons.', 'Considerations'], ['Tests', 'Transfer tests'], ['Check', 'Equipment and patient checks'], ['DDx', 'Differential diagnosis']];
-      const nav = document.createElement('div');
-      nav.className = 'protocol-section-tabs';
+        ? [['STEPS', 'Immediate actions'], ['LIPID', 'Lipid therapy and reporting'], ['ADULT', 'Adult drug doses and treatment'], ['PEDS', 'Pediatric drug doses and treatment']]
+        : [['STEPS', 'Immediate actions'], ['CONSIDER', 'Considerations'], ['TESTS', 'Transfer tests'], ['CHECK', 'Equipment and patient checks'], ['DDX', 'Differential diagnosis']];
+      const nav = document.createElement('nav');
+      nav.className = `section-tabs${labels.length > 5 ? ' section-tabs-compact' : ''}`;
       nav.setAttribute('role', 'tablist');
       nav.setAttribute('aria-label', `${isMh ? 'Malignant hyperthermia' : isMental ? 'Mental status' : isLast ? 'LAST' : 'Hypoxia'} checklist sections`);
-      const description = document.createElement('p');
-      description.className = 'protocol-section-description';
-      description.setAttribute('aria-live', 'polite');
       const buttons = labels.map(([short, full], i) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.id = `${prefix}-tab-${i}`;
+        button.className = 'section-tab';
         button.textContent = short;
         button.title = full;
         button.setAttribute('aria-label', full);
@@ -81,13 +80,12 @@
       function select(index) {
         sections.forEach((panel, i) => { panel.hidden = i !== index; });
         buttons.forEach((button, i) => {
+          button.classList.toggle('active', i === index);
           button.setAttribute('aria-selected', String(i === index));
           button.tabIndex = i === index ? 0 : -1;
         });
-        description.textContent = labels[index][1];
-        description.hidden = !isLast && !isMental && !isMh && index === 1;
       }
-      flow.before(nav, description);
+      flow.before(nav);
       select(0);
     }
   }

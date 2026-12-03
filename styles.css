@@ -3621,7 +3621,8 @@ html:not(.phone-preview-mode) .manual-section-kicker { display: none; }
 }
 
 .section-tabs-compact .section-tab {
-  font-size: 11.5px;
+  padding: 10px 2px;
+  font-size: 11px;
 }
 
 /* App only: slim header on protocol pages so the checklist starts higher up */
@@ -3864,4 +3865,13 @@ html.app-protocol-page .non-mh-transfer-sheet .mh-transfer-step li {
 html.app-protocol-page .non-mh-transfer-sheet .mh-transfer-step li ul {
   margin: 4px 0;
   padding-left: 18px;
+}
+
+/* Tabs replace the collapsible boxes on Anaphylaxis, so hide the +/− toggle there. */
+.simple-section-tabs .app-collapsible > summary {
+  cursor: default;
+}
+
+.simple-section-tabs .app-collapsible > summary::after {
+  display: none;
 }
