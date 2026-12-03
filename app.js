@@ -2958,11 +2958,108 @@ function addAccessSectionTabs(root) {
   showTab(0);
 }
 
+// App only: same section tabs for Anaphylaxis, Embolism, Hemorrhage, Hypercapnia
+// and Hypotension. STEPS shows the main checklist; each side box gets its own tab.
+const SIMPLE_SECTION_TAB_PAGES = {
+  "allergies-anaphylaxis": {
+    body: ".anaphylaxis-grid",
+    steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
+    panels: [
+      [".anaphylaxis-side .anaphylaxis-drug-card", "ADULT", /ADULT/],
+      [".anaphylaxis-side .anaphylaxis-drug-card", "PEDS", /PEDS/],
+      [".anaphylaxis-side .anaphylaxis-causes-card", "CAUSES"],
+      [".anaphylaxis-main .anaphylaxis-critical", "CRITICAL"]
+    ]
+  },
+  "embolism-fat-venous-pulmonary": {
+    body: ".embolism-layout",
+    steps: [".embolism-main"],
+    panels: [[".embolism-side .vfvt-drugs", "DRUGS"], [".embolism-side .embolism-critical-panel", "CRITICAL"]]
+  },
+  hemorrhage: {
+    body: ".anaphylaxis-grid",
+    steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
+    panels: [[".anaphylaxis-side .hemorrhage-hospital-box", "HOSPITAL"]]
+  },
+  hypercapnia: {
+    body: ".hypercapnia-layout",
+    steps: [".hypercapnia-algorithm"],
+    panels: [[".hypercapnia-differential", "DDX"]]
+  },
+  "hypotension-adult-ped-dosing": {
+    body: ".hypotension-layout",
+    steps: [".hypotension-main"],
+    panels: [
+      [".hypotension-dose-box.adult", "ADULT"],
+      [".hypotension-dose-box.peds", "PEDS"],
+      [".hypotension-bp-box", "BP"],
+      [".hypotension-differential", "DDX"]
+    ]
+  }
+};
+
+function addSimpleSectionTabs(root) {
+  const config = SIMPLE_SECTION_TAB_PAGES[state.selectedProtocolId];
+  if (!config) return false;
+  const body = root.querySelector(config.body);
+  if (!body) return true;
+  const steps = config.steps.map((selector) => body.querySelector(selector)).filter(Boolean);
+  const tabs = [{ label: "STEPS", parts: steps }];
+  config.panels.forEach(([selector, label, textMatch]) => {
+    const panel = [...body.querySelectorAll(selector)].find((element) => !textMatch || textMatch.test(element.textContent));
+    if (panel) tabs.push({ label, parts: [panel] });
+  });
+  if (!steps.length || tabs.length < 2) return true;
+
+  // Tabs replace the collapsible boxes, so open any that were collapsible.
+  body.querySelectorAll("details.app-collapsible").forEach((details) => {
+    details.open = true;
+    details.querySelector("summary")?.addEventListener("click", (event) => event.preventDefault());
+  });
+
+  const bar = document.createElement("nav");
+  bar.className = `section-tabs${tabs.length > 5 ? " section-tabs-compact" : ""}`;
+  bar.setAttribute("aria-label", "Checklist sections");
+  bar.innerHTML = tabs
+    .map((tab, index) => `<button class="section-tab" type="button" data-section-tab="${index}">${escapeHtml(tab.label)}</button>`)
+    .join("");
+  body.parentElement.insertBefore(bar, body);
+  body.classList.add("has-section-tabs", "simple-section-tabs");
+
+  const allParts = tabs.flatMap((tab) => tab.parts);
+  const showTab = (index) => {
+    allParts.forEach((part) => part.classList.add("section-tab-hidden"));
+    tabs[index].parts.forEach((part) => part.classList.remove("section-tab-hidden"));
+    // Hide any column or wrapper that holds nothing from the chosen tab.
+    [...body.children].forEach((column) => {
+      const holdsActive = tabs[index].parts.some((part) => part === column || column.contains(part));
+      const holdsTabbed = allParts.some((part) => part === column || column.contains(part));
+      if (holdsTabbed) column.classList.toggle("section-tab-hidden", !holdsActive);
+    });
+    tabs[index].parts.forEach((part) => {
+      for (let parent = part.parentElement; parent && parent !== body; parent = parent.parentElement) {
+        parent.classList.remove("section-tab-hidden");
+      }
+    });
+    bar.querySelectorAll(".section-tab").forEach((button, buttonIndex) => {
+      const active = buttonIndex === index;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+  };
+  bar.querySelectorAll(".section-tab").forEach((button) => {
+    button.addEventListener("click", () => showTab(Number(button.dataset.sectionTab)));
+  });
+  showTab(0);
+  return true;
+}
+
 function addSectionTabs(root) {
   if (state.selectedProtocolId === "loss-of-access") {
     addAccessSectionTabs(root);
     return;
   }
+  if (addSimpleSectionTabs(root)) return;
   const sheet = state.selectedProtocolId === "failure-or-malfunction-of-cied"
     ? root.querySelector(".anaphylaxis-sheet")
     : root.querySelector(".vfvt-sheet, .asystole-sheet, .bradycardia-sheet, .tachycardia-sheet, .last-sheet, .mental-sheet, .mh-sheet, .spinal-sheet, .aspiration-sheet, .postop-sheet, .mh-transfer-sheet");
