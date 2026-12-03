@@ -2989,18 +2989,19 @@ const APP_SHORT_DESCRIPTIONS = {
   "allergies-anaphylaxis": "Hypotension, high airway pressure, bronchospasm, urticaria",
   "embolism-fat-venous-pulmonary": "Drop in ETCO<sub>2</sub> and O<sub>2</sub> saturation, hypotension",
   "last-adult-ped-dosing": "Neuro changes or cardiovascular instability after local anesthetic",
-  "mh-adult-ped-dosing": "Rising ETCO<sub>2</sub>, unexplained tachycardia, masseter spasm. Hyperthermia is LATE",
+  "mh-adult-ped-dosing": "Rising ETCO<sub>2</sub>, tachycardia, masseter spasm. Hyperthermia is LATE",
   "spinal-anesthesia-adverse-events": "Hypotension, bradycardia, weak breathing or hand tingling after spinal",
   aspiration: "Gastric or oropharyngeal contents inhaled into the airway",
   "failure-or-malfunction-of-cied": "Battery depletion, reset, pacemaker arrhythmia or loss of capture",
   "postoperative-airway-problem": "Signs of airway obstruction after surgery",
-  "transfer-of-care-mh-patient": "Rising ETCO<sub>2</sub>, unexplained tachycardia, masseter spasm. Hyperthermia is LATE",
+  "transfer-of-care-mh-patient": "Rising ETCO<sub>2</sub>, tachycardia, masseter spasm. Hyperthermia is LATE",
   "transfer-of-care-non-mh-patient": "Cardiopulmonary emergency or care beyond this facility's ability"
 };
 
 function applyAppShortDescription(root) {
   const text = APP_SHORT_DESCRIPTIONS[state.selectedProtocolId];
-  const title = [...root.querySelectorAll(".manual-detail-page h2")].find((heading) => heading.textContent.trim());
+  // The page title is the first h2 in the protocol content (not the hidden sidebar heading).
+  const title = root.querySelector(".manual-detail-page > :last-child h2");
   const description = title?.parentElement.querySelector(":scope > p");
   if (text && description) description.innerHTML = text;
 }
