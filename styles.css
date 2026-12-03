@@ -3556,18 +3556,20 @@ html:not(.phone-preview-mode) .manual-section-kicker { display: none; }
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
+  width: fit-content;
   min-width: 0;
   max-width: 100%;
   box-sizing: border-box;
   margin: 0;
-  padding: 4px;
+  padding: 3px;
   background: var(--slate-soft);
   border: 1px solid #d3dce8;
   border-radius: 12px;
 }
 
 .section-tab {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
+  min-width: 46px;
   padding: 10px 3px;
   border: 0;
   border-radius: 8px;
@@ -3620,9 +3622,18 @@ html:not(.phone-preview-mode) .manual-section-kicker { display: none; }
   display: none !important;
 }
 
+.section-tabs-compact {
+  gap: 1px;
+}
+
 .section-tabs-compact .section-tab {
   padding: 10px 2px;
   font-size: 11px;
+}
+
+/* Same font on every page (some pages inherit Helvetica, others Arial). */
+.section-tabs .section-tab {
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 /* App only: slim header on protocol pages so the checklist starts higher up */
