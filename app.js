@@ -375,8 +375,47 @@ function categoryColor(category) {
   }[category] || "#6d7f8f";
 }
 
+// Everything a protocol page shows (boxes, tabs, drug tables), built once per
+// protocol from its page HTML so search can find any wording on the page.
+const protocolScreenTextCache = new Map();
+
+function protocolScreenText(protocol) {
+  if (!protocolScreenTextCache.has(protocol.id)) {
+    let text = "";
+    const savedProtocolId = state.selectedProtocolId;
+    try {
+      state.selectedProtocolId = protocol.id;
+      const template = document.createElement("template"); // template content never loads images
+      template.innerHTML = renderCaseContent(protocol);
+      text = template.content.textContent || "";
+    } catch {
+      text = "";
+    } finally {
+      state.selectedProtocolId = savedProtocolId;
+    }
+    protocolScreenTextCache.set(protocol.id, text.replace(/\s+/g, " "));
+  }
+  return protocolScreenTextCache.get(protocol.id);
+}
+
+// "numbers to call", "phone", "hotline", "contact"... (typos allowed) finds pages with phone numbers.
+const PHONE_QUERY_WORDS = ["number", "numbers", "phone", "phones", "telephone", "hotline", "hotlines", "contact", "contacts", "dial"];
+const PHONE_NUMBER_PATTERN = /\b911\b|1[.-]800|\b\d{3}[.-]\d{4}\b/g;
+
+function isPhoneQuery(normalized) {
+  if (/\bwho (do i |to )?call\b|\bcall who\b/.test(normalized)) return true;
+  return normalized.split(" ").some((token) =>
+    PHONE_QUERY_WORDS.includes(token) || PHONE_QUERY_WORDS.some((word) => fuzzyTermMatch(token, word))
+  );
+}
+
+function protocolPhoneNumbers(protocol) {
+  return [...new Set(protocolScreenText(protocol).match(PHONE_NUMBER_PATTERN) || [])];
+}
+
 function buildSearchText(protocol) {
   return [
+    protocolScreenText(protocol),
     protocol.id,
     protocol.title,
     protocol.category,
@@ -402,10 +441,13 @@ function rankProtocols(items, query) {
   if (!normalized) return items;
   const baseTerms = normalized.split(" ").filter(Boolean).filter((term) => !stopWords.has(term)).map(stemTerm);
   const expandedTerms = expandQuery(normalized).filter((term) => term !== normalized && !baseTerms.includes(term));
+  const phoneQuery = isPhoneQuery(normalized);
   const ranked = [...items]
     .map((protocol) => {
       const haystack = buildSearchText(protocol);
-      const haystackTokens = [...new Set(normalizeText(haystack).split(" ").filter(Boolean).map(stemTerm))];
+      // Same text with punctuation removed, so "walkie talkie" finds "walkie-talkie".
+      const haystackPlain = normalizeText(haystack);
+      const haystackTokens = [...new Set(haystackPlain.split(" ").filter(Boolean).map(stemTerm))];
       const title = normalizeText(protocol.title);
       const tags = normalizeText(protocol.tags.join(" "));
       const aliases = normalizeText((protocol.searchAliases || []).join(" "));
@@ -419,12 +461,12 @@ function rankProtocols(items, query) {
       if (aliases.includes(normalized)) score += 60;
       if (tags.includes(normalized)) score += 50;
       if (summary.includes(normalized)) score += 35;
-      if (haystack.includes(normalized)) score += 20;
+      if (haystack.includes(normalized) || haystackPlain.includes(normalized)) score += 20;
 
       const baseMatches = baseTerms.map((term) => {
         const exactPriority = priorityText.includes(term);
         const fuzzyPriority = !exactPriority && priorityTokens.some((candidate) => fuzzyTermMatch(term, candidate));
-        const exactAnywhere = haystack.includes(term);
+        const exactAnywhere = haystack.includes(term) || haystackPlain.includes(term);
         const fuzzyAnywhere = !exactAnywhere && haystackTokens.some((candidate) => fuzzyTermMatch(term, candidate));
         if (exactPriority) score += 16;
         else if (fuzzyPriority) score += 12;
@@ -448,14 +490,29 @@ function rankProtocols(items, query) {
         }
       }
 
+      let phoneMatch = false;
+      if (phoneQuery) {
+        const numbers = protocolPhoneNumbers(protocol);
+        if (numbers.length) {
+          phoneMatch = true;
+          // Pages with dedicated hotlines (more than just 911) come first.
+          score += 20 + 6 * numbers.filter((number) => number !== "911").length;
+        }
+      }
+
       const directPhraseMatch = title.includes(normalized) || tags.includes(normalized) || aliases.includes(normalized) || summary.includes(normalized);
       const allBaseTermsMatch = baseTerms.length > 0 && baseMatches.every(Boolean);
-      return { protocol, score, eligible: directPhraseMatch || allBaseTermsMatch || expansionMatches > 0 };
+      const eligible = phoneQuery
+        ? phoneMatch || directPhraseMatch
+        : directPhraseMatch || allBaseTermsMatch || expansionMatches > 0;
+      return { protocol, score, eligible };
     })
     .filter((entry) => entry.eligible && entry.score > 0)
     .sort((a, b) => b.score - a.score || a.protocol.title.localeCompare(b.protocol.title));
 
   if (!ranked.length) return [];
+  // A phone-number search lists every page that has a number to call.
+  if (phoneQuery) return ranked.map((entry) => entry.protocol);
   const relevanceFloor = Math.max(12, ranked[0].score * 0.24);
   return ranked.filter((entry) => entry.score >= relevanceFloor).slice(0, 12).map((entry) => entry.protocol);
 }
@@ -2666,6 +2723,7 @@ function render() {
     addSectionTabs(app);
     bindSectionLinks(app);
   }
+  linkPhoneNumbers(app);
 
   app.querySelectorAll("[data-toggle-favorite]").forEach((element) => {
     element.addEventListener("click", () => {
@@ -3039,6 +3097,48 @@ function removeAppScriptLines(root) {
     .filter((element) => APP_REMOVED_LINES.test(element.textContent.trim().replace(/\s+/g, " ")))
     .filter((element) => !APP_REMOVED_LINES.test(element.parentElement?.textContent.trim().replace(/\s+/g, " ") || ""))
     .forEach((element) => element.remove());
+}
+
+// Phone numbers on protocol pages become tap-to-call links (911, MH hotline,
+// CIED manufacturer support lines, ...).
+const PHONE_LINK_PATTERN = /1\.800\.MH\.HYPER \(644\.9737\)|\b1[.-]800[.-]\d{3}[.-]\d{4}\b|\b800[.-]\d{3}[.-]\d{4}\b|\b911\b/g;
+
+function phoneLinkHref(text) {
+  if (/MH\.HYPER/.test(text)) return "tel:+18006449737";
+  const digits = text.replace(/\D/g, "");
+  if (digits === "911") return "tel:911";
+  return `tel:+${digits.length === 10 ? `1${digits}` : digits}`;
+}
+
+function linkPhoneNumbers(root) {
+  const page = root.querySelector(".manual-detail-page > :last-child");
+  if (!page) return;
+  const walker = document.createTreeWalker(page, NodeFilter.SHOW_TEXT, {
+    acceptNode: (node) => node.parentElement.closest("a, button, script, style")
+      ? NodeFilter.FILTER_REJECT
+      : NodeFilter.FILTER_ACCEPT
+  });
+  const textNodes = [];
+  while (walker.nextNode()) {
+    PHONE_LINK_PATTERN.lastIndex = 0;
+    if (PHONE_LINK_PATTERN.test(walker.currentNode.nodeValue)) textNodes.push(walker.currentNode);
+  }
+  textNodes.forEach((node) => {
+    const fragment = document.createDocumentFragment();
+    let last = 0;
+    node.nodeValue.replace(PHONE_LINK_PATTERN, (match, offset) => {
+      fragment.append(node.nodeValue.slice(last, offset));
+      const link = document.createElement("a");
+      link.className = "tel-link";
+      link.href = phoneLinkHref(match);
+      link.textContent = match;
+      fragment.append(link);
+      last = offset + match.length;
+      return match;
+    });
+    fragment.append(node.nodeValue.slice(last));
+    node.replaceWith(fragment);
+  });
 }
 
 // Links inside STEPS that jump to another tab on the same page (e.g. "doses" -> DRUGS).
