@@ -3254,9 +3254,51 @@ function addSimpleSectionTabs(root) {
   return true;
 }
 
+function addTransferFlowTabs(root) {
+  const body = root.querySelector(".mh-transfer-sheet .app-flow-checklist");
+  const checklist = body?.querySelector(".anaphylaxis-checklist");
+  if (!body || !checklist) return false;
+  const isMh = state.selectedProtocolId === "transfer-of-care-mh-patient";
+  const definitions = isMh
+    ? [{start:1,label:"STEPS"},{start:2,label:"TREAT"},{start:3,label:"PLAN"},{start:4,label:"RHCF"}]
+    : [{start:1,label:"STEPS"},{start:5,label:"PLAN"},{start:6,label:"RHCF"}];
+  const panels = definitions.map(() => document.createElement("div"));
+  const badge = body.querySelector(".anaphylaxis-start-badge");
+  if (badge) panels[0].appendChild(badge);
+  let active = 0;
+  [...checklist.children].forEach((row) => {
+    if (row.classList.contains("primary")) {
+      const index = definitions.findIndex((definition) => definition.start === Number.parseInt(row.textContent.trim(), 10));
+      if (index !== -1) active = index;
+    }
+    panels[active].appendChild(row);
+  });
+  panels.forEach((panel) => checklist.appendChild(panel));
+  const bar = document.createElement("nav");
+  bar.className = "section-tabs";
+  bar.setAttribute("aria-label", "Transfer sections");
+  const show = (index) => {
+    panels.forEach((panel, i) => panel.classList.toggle("section-tab-hidden", i !== index));
+    [...bar.children].forEach((button, i) => {
+      button.classList.toggle("active", i === index);
+      button.setAttribute("aria-pressed", String(i === index));
+    });
+  };
+  definitions.forEach((definition, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "section-tab";
+    button.textContent = definition.label;
+    button.addEventListener("click", () => show(index));
+    bar.appendChild(button);
+  });
+  body.parentElement.insertBefore(bar, body);
+  show(0);
+  return true;
+}
+
 function addSectionTabs(root) {
-  // The two transfer-of-care pages read best as one continuous checklist, so no tabs.
-  if (/^transfer-of-care-/.test(state.selectedProtocolId)) return;
+  if (/^transfer-of-care-/.test(state.selectedProtocolId) && addTransferFlowTabs(root)) return;
   // Loss of access is short enough to read on one screen, so no tabs either.
   if (state.selectedProtocolId === "loss-of-access") return;
   if (addSimpleSectionTabs(root)) return;
