@@ -2712,6 +2712,7 @@ function render() {
 
   if (phonePreviewMode) {
     applyAppShortSteps(app);
+    removeAppAnaphylaxisConsiderations(app);
     if (state.route === "categories" && app.querySelector(".manual-detail-page")) {
       applyAppFlowChecklist(app);
       applyAppShortDescription(app);
@@ -3097,6 +3098,21 @@ function removeAppScriptLines(root) {
     .filter((element) => APP_REMOVED_LINES.test(element.textContent.trim().replace(/\s+/g, " ")))
     .filter((element) => !APP_REMOVED_LINES.test(element.parentElement?.textContent.trim().replace(/\s+/g, " ") || ""))
     .forEach((element) => element.remove());
+}
+
+// App only: Anaphylaxis drops its "Additional Considerations" block from STEPS.
+function removeAppAnaphylaxisConsiderations(root) {
+  if (state.selectedProtocolId !== "allergies-anaphylaxis") return;
+  const heading = [...root.querySelectorAll(".anaphylaxis-main-box .anaphylaxis-subhead")]
+    .find((element) => element.textContent.trim() === "Additional Considerations");
+  if (!heading) return;
+  let next = heading.nextElementSibling;
+  while (next && !next.classList.contains("primary") && !next.classList.contains("anaphylaxis-subhead")) {
+    const following = next.nextElementSibling;
+    next.remove();
+    next = following;
+  }
+  heading.remove();
 }
 
 // Phone numbers on protocol pages become tap-to-call links (911, MH hotline,
