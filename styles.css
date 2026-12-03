@@ -3941,3 +3941,9 @@ html.app-protocol-page .cied-compact-sheet .cied-support-row {
   text-underline-offset: 2px;
   white-space: nowrap;
 }
+
+/* App only: no START badge on protocol pages (it didn't line up with the steps). */
+html.phone-preview-mode .manual-detail-page .anaphylaxis-start-badge,
+html.phone-preview-mode .manual-detail-page .vfvt-start {
+  display: none !important;
+}
