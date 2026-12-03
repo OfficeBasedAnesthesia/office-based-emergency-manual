@@ -2925,11 +2925,9 @@ function appFlowChecklist(id) {
       primary("7 Backup generator on?"),
       prompt("YES: decide with surgeon if safe to proceed"),
       prompt("NO: keep ABCs and anesthesia/sedation going"),
-      detail("Portable pulse oximeter and manual BP"),
-      detail("Newer anesthesia machines: 30–60 min battery"),
-      detail("Desflurane unreliable; sevoflurane/isoflurane OK on backup power"),
-      detail("Don't rely on automated drug dispensing"),
-      detail("Start paper anesthetic record")
+      prompt("Portable pulse ox, manual BP"),
+      prompt("Machine battery 30–60 min; avoid desflurane"),
+      prompt("Paper record; no automated drug dispensing")
     ],
     "loss-of-oxygen": [
       primary("1 Call for help"),
