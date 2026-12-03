@@ -3433,7 +3433,8 @@ function addSectionTabs(root) {
     });
   }
 
-  if (/^transfer-of-care-/.test(state.selectedProtocolId) && addTransferFlowTabs(root)) return;
+  // The two transfer-of-care pages are one-screen checklists, so no tabs (Justin's call).
+  if (/^transfer-of-care-/.test(state.selectedProtocolId)) return;
   // Loss of access is short enough to read on one screen, so no tabs either.
   if (state.selectedProtocolId === "loss-of-access") return;
   if (addSimpleSectionTabs(root)) return;
