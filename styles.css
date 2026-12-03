@@ -3875,3 +3875,13 @@ html.app-protocol-page .non-mh-transfer-sheet .mh-transfer-step li ul {
 .simple-section-tabs .app-collapsible > summary::after {
   display: none;
 }
+
+/* App only: flowchart pages shown as short checklists */
+.app-flow-checklist .anaphylaxis-line.app-flow-warning {
+  color: #b3261e;
+  font-weight: 700;
+}
+
+.app-flow-consider-body {
+  padding: 10px 14px 12px;
+}
