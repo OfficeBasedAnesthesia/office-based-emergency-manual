@@ -3254,10 +3254,8 @@ function addSimpleSectionTabs(root) {
 function addSectionTabs(root) {
   // The two transfer-of-care pages read best as one continuous checklist, so no tabs.
   if (/^transfer-of-care-/.test(state.selectedProtocolId)) return;
-  if (state.selectedProtocolId === "loss-of-access") {
-    addAccessSectionTabs(root);
-    return;
-  }
+  // Loss of access is short enough to read on one screen, so no tabs either.
+  if (state.selectedProtocolId === "loss-of-access") return;
   if (addSimpleSectionTabs(root)) return;
   const sheet = state.selectedProtocolId === "failure-or-malfunction-of-cied"
     ? root.querySelector(".anaphylaxis-sheet")
