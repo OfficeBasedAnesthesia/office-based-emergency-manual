@@ -3894,3 +3894,10 @@ html.app-protocol-page .non-mh-transfer-sheet .mh-transfer-step li ul {
 .app-flow-consider-body {
   padding: 10px 14px 12px;
 }
+
+html.phone-preview-mode .app-flow-checklist[data-protocol-id="loss-of-power"] .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode .app-flow-checklist[data-protocol-id="loss-of-power"] .anaphylaxis-line { line-height: 1.45; }
+html.phone-preview-mode .app-flow-checklist[data-protocol-id="loss-of-power"] .anaphylaxis-line.primary { margin-top: 16px; margin-bottom: 6px; }
+html.phone-preview-mode .app-flow-checklist[data-protocol-id="loss-of-power"] .anaphylaxis-line.primary:first-child { margin-top: 0; }
+html.phone-preview-mode .app-flow-checklist[data-protocol-id="loss-of-power"] .anaphylaxis-line.prompt,
+html.phone-preview-mode .app-flow-checklist[data-protocol-id="loss-of-power"] .anaphylaxis-line.detail { margin-top: 5px; margin-bottom: 5px; }

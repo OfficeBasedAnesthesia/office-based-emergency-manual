@@ -2962,7 +2962,7 @@ function applyAppFlowChecklist(root) {
   const header = sheet.querySelector(":scope > header, :scope > .vfvt-context-header, :scope > .anaphylaxis-header");
   [...sheet.children].filter((child) => child !== header).forEach((child) => child.remove());
   sheet.insertAdjacentHTML("beforeend", `
-    <div class="app-flow-checklist">
+    <div class="app-flow-checklist" data-protocol-id="${escapeHtml(id)}">
       <div class="anaphylaxis-start-badge">START</div>
       <div class="anaphylaxis-main-box"><div class="anaphylaxis-checklist">${html}</div></div>
       ${id === "difficult-airway" ? appDifficultAirwayConsider() : ""}
