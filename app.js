@@ -3271,7 +3271,10 @@ function addSectionTabs(root) {
   bar.innerHTML = tabs
     .map((tab, index) => `<button class="section-tab" type="button" data-section-tab="${index}">${escapeHtml(tab.label)}</button>`)
     .join("");
-  body.parentElement.insertBefore(bar, body);
+  // Tabs always sit above START (the transfer pages have START outside the grid).
+  const startBadge = isTransfer ? sheet.querySelector(".mh-transfer-start") : null;
+  if (startBadge) startBadge.parentElement.insertBefore(bar, startBadge);
+  else body.parentElement.insertBefore(bar, body);
   body.classList.add("has-section-tabs");
 
   const allParts = tabs.flatMap((tab) => tab.parts);
