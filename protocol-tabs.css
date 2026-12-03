@@ -43,3 +43,8 @@ html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia
 .mh-layout[data-tabbed] > [role=tabpanel] { width: 100%; grid-column: auto; grid-row: auto; }
 .mh-layout[data-tabbed] > [hidden] { display: none !important; }
 @media print { .mh-layout[data-tabbed] > [hidden] { display: block !important; } }
+
+.hypercapnia-layout[data-tabbed] { display: block; }
+.hypercapnia-layout[data-tabbed] > [role=tabpanel] { width: 100%; grid-column: auto; grid-row: auto; }
+.hypercapnia-layout[data-tabbed] > [hidden] { display: none !important; }
+@media print { .hypercapnia-layout[data-tabbed] > [hidden] { display: block !important; } }

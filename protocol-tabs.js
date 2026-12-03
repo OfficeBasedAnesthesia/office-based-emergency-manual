@@ -2,12 +2,13 @@
   const app = document.querySelector('#app');
   if (!app) return;
   function enhance() {
-    for (const flow of app.querySelectorAll('.hypoxia-flow:not([data-tabbed]), .last-layout:not([data-tabbed]), .mental-layout:not([data-tabbed]), .mh-layout:not([data-tabbed])')) {
+    for (const flow of app.querySelectorAll('.hypoxia-flow:not([data-tabbed]), .last-layout:not([data-tabbed]), .mental-layout:not([data-tabbed]), .mh-layout:not([data-tabbed]), .hypercapnia-layout:not([data-tabbed])')) {
       const isLast = flow.classList.contains('last-layout');
       const isMental = flow.classList.contains('mental-layout');
       const isMh = flow.classList.contains('mh-layout');
-      const prefix = isMh ? 'mh' : isMental ? 'mental' : isLast ? 'last' : 'hypoxia';
-      const sheet = flow.closest('.anaphylaxis-sheet');
+      const isHyper = flow.classList.contains('hypercapnia-layout');
+      const prefix = isHyper ? 'hypercapnia' : isMh ? 'mh' : isMental ? 'mental' : isLast ? 'last' : 'hypoxia';
+      const sheet = flow.closest('.anaphylaxis-sheet, .hypercapnia-sheet');
       sheet?.querySelectorAll('.section-tabs').forEach(bar => bar.remove());
       flow.classList.remove('has-section-tabs', 'section-tab-hidden');
       flow.querySelectorAll('.section-tab-hidden').forEach(panel => panel.classList.remove('section-tab-hidden'));
@@ -32,11 +33,13 @@
         flow.append(...Array.from(stack.children));
         stack.remove();
       }
-      const sections = (isLast || isMental || isMh) ? Array.from(flow.children) : Array.from(flow.children).filter(el => el.tagName === 'SECTION');
-      if (sections.length !== (isMental ? 6 : (isLast || isMh) ? 4 : 5)) continue;
+      const sections = (isLast || isMental || isMh || isHyper) ? Array.from(flow.children) : Array.from(flow.children).filter(el => el.tagName === 'SECTION');
+      if (sections.length !== (isHyper ? 2 : isMental ? 6 : (isLast || isMh) ? 4 : 5)) continue;
       flow.dataset.tabbed = 'true';
       // Same tab style and label style as every other protocol (styles.css .section-tabs).
-      const labels = isMh
+      const labels = isHyper
+        ? [['STEPS', 'Immediate actions'], ['DDX', 'Differential diagnosis']]
+        : isMh
         ? [['STEPS', 'Immediate actions'], ['TRIG', 'Triggering agents'], ['DRUGS', 'Adult drug doses and hyperkalemia treatment'], ['DDX', 'Differential diagnosis']]
         : isMental
         ? [['STEPS', 'Immediate actions'], ['LABS', 'Laboratory tests'], ['STROKE', 'Stroke assessment'], ['DRUGS', 'Adult drug doses and treatment'], ['CRITICAL', 'Critical changes'], ['DDX', 'Reversible causes']]
@@ -46,7 +49,7 @@
       const nav = document.createElement('nav');
       nav.className = `section-tabs${labels.length > 5 ? ' section-tabs-compact' : ''}`;
       nav.setAttribute('role', 'tablist');
-      nav.setAttribute('aria-label', `${isMh ? 'Malignant hyperthermia' : isMental ? 'Mental status' : isLast ? 'LAST' : 'Hypoxia'} checklist sections`);
+      nav.setAttribute('aria-label', `${isHyper ? 'Hypercapnia' : isMh ? 'Malignant hyperthermia' : isMental ? 'Mental status' : isLast ? 'LAST' : 'Hypoxia'} checklist sections`);
       const buttons = labels.map(([short, full], i) => {
         const button = document.createElement('button');
         button.type = 'button';

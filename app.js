@@ -2264,10 +2264,6 @@ function renderHypercapniaCase(protocol) {
             <div class="hyper-flow-split-arrow" aria-hidden="true">↓</div>
 
             <div class="hyper-flow-branches">
-              <svg class="hyper-flow-return-path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                <path class="hyper-return-line" d="M36 88 C37 88, 37.5 86, 37.5 83 L37.5 19 C37.5 16, 38.5 15, 40 15"></path>
-                <path class="hyper-return-tip" d="M40 13.7 L42 15 L40 16.3 Z"></path>
-              </svg>
               <div class="hyper-flow-branch">
                 <section class="hyper-flow-card hyper-flow-heading">Assess minute ventilation<br>Ensure adequate tidal volumes</section>
                 <div class="hyper-flow-arrow" aria-hidden="true">↓</div>
@@ -2276,8 +2272,15 @@ function renderHypercapniaCase(protocol) {
                 <section class="hyper-flow-card hyper-flow-detail-card">Opioids, benzodiazepines; turn off inhaled halogenated agents</section>
               </div>
 
+              <div class="hyper-flow-arrow hyper-machine-connector" aria-hidden="true">↓</div>
               <div class="hyper-flow-branch machine-branch">
                 <section class="hyper-flow-card hyper-flow-heading">Check anesthesia machine</section>
+                <div class="hyper-machine-fan" aria-hidden="true">
+                  <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+                    <path d="M150 0 V16 M50 16 H250 M50 16 V50 M150 16 V50 M250 16 V50" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M43 41 L50 52 L57 41 M143 41 L150 52 L157 41 M243 41 L250 52 L257 41" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </div>
                 <div class="hyper-machine-options">
                   <section class="hyper-flow-card">Check fresh gas circuit</section>
                   <section class="hyper-flow-card absorbent-option">Check absorbent <span>CO<sub>2</sub> agent</span></section>
