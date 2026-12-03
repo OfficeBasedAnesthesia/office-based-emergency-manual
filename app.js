@@ -2889,6 +2889,24 @@ function appFlowChecklist(id) {
       prompt("<b>Hide</b> if you can't run: block and lock the door, silence phones"),
       prompt("<b>Fight</b> only as a last resort, together if possible")
     ],
+    "difficult-airway": [
+      primary("1 Call for help and a code cart"),
+      primary("2 Call for airway cart and video laryngoscope"),
+      primary("3 Turn FiO<sub>2</sub> to 100%, bag mask ventilate"),
+      primary("4 Confirm adequate ventilation"),
+      prompt(`Adequate: see ${appShortStepsTabLink("CONSIDER", "options to secure airway")}`),
+      primary("5 If ventilation NOT adequate"),
+      prompt("<b>Optimize:</b> reposition, oral/nasal airway, two-handed mask"),
+      prompt("<b>Check equipment:</b> 100% O<sub>2</sub>, capnography, circuit integrity"),
+      prompt("Re-check ventilation"),
+      primary("6 If still NOT adequate"),
+      prompt("Place LMA/supraglottic device or try video laryngoscope intubation"),
+      prompt("Consider trach (if available): prep neck, call code airway (tracheostomy kit, surgeon)"),
+      prompt("Re-check ventilation"),
+      primary("7 Still NOT adequate"),
+      prompt("<b>Surgical airway</b>"),
+      warn("Mandatory transfer")
+    ],
     evacuation: [
       primary("1 Call for help"),
       prompt("Activate: “Facility Evacuation Policy”"),
@@ -2917,7 +2935,23 @@ function applyAppFlowChecklist(root) {
     <div class="app-flow-checklist">
       <div class="anaphylaxis-start-badge">START</div>
       <div class="anaphylaxis-main-box"><div class="anaphylaxis-checklist">${html}</div></div>
+      ${id === "difficult-airway" ? appDifficultAirwayConsider() : ""}
     </div>`);
+}
+
+// Difficult airway "Consider" box, shown on its own CONSIDER tab.
+function appDifficultAirwayConsider() {
+  const line = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
+  return `
+    <section class="section-card section-reference app-flow-consider">
+      <div class="section-header">Consider (once ventilation is adequate)</div>
+      <div class="anaphylaxis-checklist app-flow-consider-body">
+        <div class="anaphylaxis-line primary">Awakening patient or other means to secure airway</div>
+        ${["LMA or face mask for duration of operation", "Video laryngoscope", "LMA as conduit to intubation", "Spontaneous ventilation", "Different blades", "Intubating stylet", "Light wand", "Fiberoptic intubation", "Retrograde intubation", "Blind oral/nasal intubation"].map(line).join("")}
+        <div class="anaphylaxis-line primary">If awakening patient, try</div>
+        ${["Awake intubation", "Regional or local for procedure", "Canceling the case"].map(line).join("")}
+      </div>
+    </section>`;
 }
 
 function applyAppShortSteps(root) {
@@ -3086,6 +3120,11 @@ const SIMPLE_SECTION_TAB_PAGES = {
     body: ".anaphylaxis-grid",
     steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
     panels: [[".anaphylaxis-side .hemorrhage-hospital-box", "HOSPITAL"]]
+  },
+  "difficult-airway": {
+    body: ".app-flow-checklist",
+    steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
+    panels: [[".app-flow-consider", "CONSIDER"]]
   },
   hypercapnia: {
     body: ".hypercapnia-layout",

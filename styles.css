@@ -3881,3 +3881,7 @@ html.app-protocol-page .non-mh-transfer-sheet .mh-transfer-step li ul {
   color: #b3261e;
   font-weight: 700;
 }
+
+.app-flow-consider-body {
+  padding: 10px 14px 12px;
+}
