@@ -3555,8 +3555,8 @@ html:not(.phone-preview-mode) .manual-section-kicker { display: none; }
   z-index: 5;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1px;
+  justify-content: flex-start;
+  gap: 4px;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -3623,7 +3623,11 @@ html:not(.phone-preview-mode) .manual-section-kicker { display: none; }
   display: none !important;
 }
 
-/* Pages with 6 tabs use exactly the same size and text as every other page. */
+/* Pages with 6 tabs use exactly the same size and text as every other page,
+   with a slightly tighter gap so they fit on one row. */
+.section-tabs-compact {
+  gap: 1px;
+}
 
 /* Same font on every page (some pages inherit Helvetica, others Arial). */
 .section-tabs .section-tab {
