@@ -3200,6 +3200,8 @@ function addSimpleSectionTabs(root) {
 }
 
 function addSectionTabs(root) {
+  // The two transfer-of-care pages read best as one continuous checklist, so no tabs.
+  if (/^transfer-of-care-/.test(state.selectedProtocolId)) return;
   if (state.selectedProtocolId === "loss-of-access") {
     addAccessSectionTabs(root);
     return;
