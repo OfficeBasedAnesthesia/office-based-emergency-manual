@@ -29,32 +29,37 @@
       }
       if (isLast) {
         const stack = flow.querySelector('.last-dose-stack');
-        if (!stack || stack.children.length !== 2) continue;
+        const primary = flow.querySelector('.last-primary');
+        const lipid = flow.querySelector('.last-therapy');
+        if (!stack || stack.children.length !== 2 || !primary || !lipid) continue;
+        primary.append(lipid);
         flow.append(...Array.from(stack.children));
         stack.remove();
       }
       const sections = (isLast || isMental || isMh || isHyper) ? Array.from(flow.children) : Array.from(flow.children).filter(el => el.tagName === 'SECTION');
-      if (sections.length !== (isHyper ? 2 : isMental ? 6 : (isLast || isMh) ? 4 : 5)) continue;
+      if (sections.length !== (isHyper ? 2 : isLast ? 3 : isMental ? 6 : isMh ? 4 : 5)) continue;
       flow.dataset.tabbed = 'true';
-      // Same tab style and label style as every other protocol (styles.css .section-tabs).
       const labels = isHyper
-        ? [['STEPS', 'Immediate actions'], ['DDX', 'Differential diagnosis']]
+        ? [['Start', 'Immediate actions'], ['DDx', 'Differential diagnosis']]
         : isMh
-        ? [['STEPS', 'Immediate actions'], ['TRIG', 'Triggering agents'], ['DRUGS', 'Adult drug doses and hyperkalemia treatment'], ['DDX', 'Differential diagnosis']]
+        ? [['Start', 'Immediate actions'], ['Trig.', 'Triggering agents'], ['Rx', 'Adult drug doses and hyperkalemia treatment'], ['DDx', 'Differential diagnosis']]
         : isMental
-        ? [['STEPS', 'Immediate actions'], ['LABS', 'Laboratory tests'], ['STROKE', 'Stroke assessment'], ['DRUGS', 'Adult drug doses and treatment'], ['CRITICAL', 'Critical changes'], ['DDX', 'Reversible causes']]
+        ? [['Start', 'Immediate actions'], ['Labs', 'Laboratory tests'], ['Assess', 'Stroke assessment'], ['Rx', 'Adult drug doses and treatment'], ['Crit.', 'Critical changes'], ['Rev.', 'Reversible causes']]
         : isLast
-        ? [['STEPS', 'Immediate actions'], ['LIPID', 'Lipid therapy and reporting'], ['ADULT', 'Adult drug doses and treatment'], ['PEDS', 'Pediatric drug doses and treatment']]
-        : [['STEPS', 'Immediate actions'], ['CONSIDER', 'Considerations'], ['TESTS', 'Transfer tests'], ['CHECK', 'Equipment and patient checks'], ['DDX', 'Differential diagnosis']];
-      const nav = document.createElement('nav');
-      nav.className = `section-tabs${labels.length > 5 ? ' section-tabs-compact' : ''}`;
+        ? [['STEPS', 'Immediate actions and lipid therapy'], ['Adult', 'Adult drug doses and treatment'], ['Peds', 'Pediatric drug doses and treatment']]
+        : [['Start', 'Immediate actions'], ['Cons.', 'Considerations'], ['Tests', 'Transfer tests'], ['Check', 'Equipment and patient checks'], ['DDx', 'Differential diagnosis']];
+      const nav = document.createElement('div');
+      nav.className = 'protocol-section-tabs';
+      if (isHyper) nav.classList.add('hypercapnia-section-tabs');
       nav.setAttribute('role', 'tablist');
       nav.setAttribute('aria-label', `${isHyper ? 'Hypercapnia' : isMh ? 'Malignant hyperthermia' : isMental ? 'Mental status' : isLast ? 'LAST' : 'Hypoxia'} checklist sections`);
+      const description = document.createElement('p');
+      description.className = 'protocol-section-description';
+      description.setAttribute('aria-live', 'polite');
       const buttons = labels.map(([short, full], i) => {
         const button = document.createElement('button');
         button.type = 'button';
         button.id = `${prefix}-tab-${i}`;
-        button.className = 'section-tab';
         button.textContent = short;
         button.title = full;
         button.setAttribute('aria-label', full);
@@ -83,12 +88,13 @@
       function select(index) {
         sections.forEach((panel, i) => { panel.hidden = i !== index; });
         buttons.forEach((button, i) => {
-          button.classList.toggle('active', i === index);
           button.setAttribute('aria-selected', String(i === index));
           button.tabIndex = i === index ? 0 : -1;
         });
+        description.textContent = labels[index][1];
+        description.hidden = !isLast && !isMental && !isMh && !isHyper && index === 1;
       }
-      flow.before(nav);
+      flow.before(nav, description);
       select(0);
     }
   }

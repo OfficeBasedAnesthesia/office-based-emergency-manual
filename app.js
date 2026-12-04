@@ -2223,7 +2223,7 @@ function renderEmbolismCase(protocol) {
 
         <aside class="embolism-side">
           <section class="vfvt-panel vfvt-drugs">
-            <h3>DRUG DOSES <span>and treatments ADULT</span></h3>
+            <h3>Drug doses and treatments ADULT</h3>
             <div class="vfvt-panel-body">
               <div class="vfvt-subtitle">Anticoagulant treatment for acute PE</div>
               <div class="embolism-treatment"><strong>IV UFH, TPA alteplase:</strong> Suggest to 911/ambulance as treatment.</div>
@@ -3415,6 +3415,7 @@ function addSectionTabs(root) {
   if (state.selectedProtocolId === "failure-or-malfunction-of-cied") {
     const ciedSheet = root.querySelector(".anaphylaxis-sheet");
     ciedSheet?.classList.add("cied-compact-sheet");
+    ciedSheet?.querySelectorAll(".anaphylaxis-causes-card").forEach(panel => panel.remove());
     ciedSheet?.querySelectorAll(".anaphylaxis-checklist .anaphylaxis-line.primary").forEach((row) => {
       const first = row.firstChild;
       if (!first || first.nodeType !== Node.TEXT_NODE) return;
@@ -3471,7 +3472,7 @@ function addSectionTabs(root) {
 
   const stepParts = isTransfer
     ? [sheet.querySelector(".mh-transfer-start"), columns[0].querySelector(".mh-transfer-step")]
-    : isVfvt || isLast || isMental || isMh || isPostop
+    : isVfvt || isLast || isMental || isMh || isPostop || isSpinal
     ? [columns[0]]
     : [...columns[0].children].filter((child) => child.matches(".anaphylaxis-start-badge, .anaphylaxis-main-box"));
   const panels = isTransfer
@@ -3483,7 +3484,7 @@ function addSectionTabs(root) {
     : isMh
     ? [...columns[1].children, columns[2], columns[3]]
     : isSpinal
-    ? [...columns[0].children].filter((child) => !stepParts.includes(child)).concat([...columns[1].children], columns[2])
+    ? [...columns[1].children, columns[2]]
     : isMental
     ? [...columns[1].children, ...columns[2].children, columns[3]]
     : isLast

@@ -3947,3 +3947,40 @@ html.phone-preview-mode .manual-detail-page .anaphylaxis-start-badge,
 html.phone-preview-mode .manual-detail-page .vfvt-start {
   display: none !important;
 }
+
+.embolism-case-wrap .vfvt-drugs .vfvt-subtitle {
+  font-weight: 700;
+  color: #c54c43;
+}
+
+html.phone-preview-mode .postop-diff-box .postop-diff-grid {
+  padding: 18px 16px;
+  gap: 20px;
+  align-items: start;
+}
+html.phone-preview-mode .postop-diff-box .postop-differential,
+html.phone-preview-mode .postop-diff-box .postop-center { display: block; }
+html.phone-preview-mode .postop-diff-box h4 {
+  margin: 20px 0 8px;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+html.phone-preview-mode .postop-diff-box .postop-differential > h4:first-child,
+html.phone-preview-mode .postop-diff-box .postop-center > section:first-child h4 { margin-top: 0; }
+html.phone-preview-mode .postop-diff-box .postop-center > section { margin: 0; padding: 0; }
+html.phone-preview-mode .postop-diff-box .postop-center > section + section { margin-top: 20px; }
+html.phone-preview-mode .postop-diff-box p { margin: 0; padding-left: 16px; line-height: 1.5; }
+html.phone-preview-mode .postop-diff-box p::before { margin-left: -14px; margin-right: 6px; }
+
+html.phone-preview-mode .spinal-primary { gap: 16px; }
+html.phone-preview-mode .spinal-primary .anaphylaxis-line { line-height: 1.45; }
+html.phone-preview-mode .spinal-primary .anaphylaxis-line.primary + .anaphylaxis-line.primary { margin-top: 12px; }
+html.phone-preview-mode .spinal-treatment {
+  background: #f4f8fc; border: 1px solid #c8d6e8; border-radius: 12px;
+  padding: 18px 14px; text-align: center;
+}
+html.phone-preview-mode .spinal-treatment h3 { margin: 12px 0 8px; font-size: 1.1rem; line-height: 1.35; color: #102b4e; }
+html.phone-preview-mode .spinal-treatment > h3:first-child { margin-top: 0; }
+html.phone-preview-mode .spinal-treatment p { margin: 8px 0; font-size: 1rem; line-height: 1.45; }
+html.phone-preview-mode .spinal-treatment .spinal-arrow { width: 100%; margin: 6px 0; }
+html.phone-preview-mode .spinal-treatment .spinal-labs { text-align: center; width: 100%; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid #c8d6e8; }

@@ -48,3 +48,116 @@ html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia
 .hypercapnia-layout[data-tabbed] > [role=tabpanel] { width: 100%; grid-column: auto; grid-row: auto; }
 .hypercapnia-layout[data-tabbed] > [hidden] { display: none !important; }
 @media print { .hypercapnia-layout[data-tabbed] > [hidden] { display: block !important; } }
+
+.hypercapnia-section-tabs button { flex: 0 1 88px; min-height: 44px; }
+
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain {
+  border: 0; border-radius: 0; background: transparent; overflow: visible;
+}
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain h3 {
+  border: 0; background: transparent; padding: 0; text-align: center; margin: 0;
+}
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain h3::after {
+  content: "↓"; display: block; margin-top: 8px; color: #0f47a1;
+  font-size: 24px; font-weight: 400; line-height: 1;
+}
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia-check-item {
+  text-align: center; padding: 8px 0; line-height: 1.4;
+}
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia-down-arrow {
+  text-align: center; width: 100%; padding: 4px 0;
+}
+
+html.phone-preview-mode .hypoxia-sheet:has(#hypoxia-panel-3:not([hidden])) > .protocol-section-description {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain h3 {
+  font-size: .95rem;
+  font-weight: 400;
+}
+
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain h3,
+html.phone-preview-mode .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia-check-item {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.last-layout[data-tabbed] .last-primary > .last-therapy { margin-top: 16px; }
+
+/* One shared tab design for every clinical checklist. */
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 0 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #bfd0e4;
+  border-radius: 0;
+  box-shadow: none;
+}
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button {
+  flex: 1 1 0;
+  min-width: 54px;
+  min-height: 44px;
+  padding: 12px 4px;
+  border: 1px solid #b8c8dc;
+  border-radius: 9px;
+  background: #fff;
+  color: #0f47a1;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: .82rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+  cursor: pointer;
+}
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button:is(.active, [aria-selected=true], [aria-pressed=true]) {
+  background: #0f47a1;
+  border-color: #0f47a1;
+  color: #fff;
+  box-shadow: none;
+}
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button:focus-visible {
+  outline: 3px solid #5b95d6;
+  outline-offset: 2px;
+}
+html.app-dark.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button {
+  background: #17263a; color: #b9d5ff; border-color: #476080;
+}
+html.app-dark.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button:is(.active, [aria-selected=true], [aria-pressed=true]) {
+  background: #0f47a1; color: #fff; border-color: #8dbbff;
+}
+
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scroll-padding-inline: 4px;
+}
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button {
+  flex: 1 0 auto;
+  min-width: 54px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button,
+html.phone-preview-mode #app :is(.section-tabs, .protocol-section-tabs) > button * {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important;
+  font-size: .82rem !important;
+  font-weight: 700 !important;
+  font-style: normal;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
