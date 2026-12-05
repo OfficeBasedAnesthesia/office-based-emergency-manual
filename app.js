@@ -734,7 +734,7 @@ function renderSlideSectionContent(section, protocolId = "") {
 
   if (["acls-tachycardia-unstable", "pals-tachycardia-unstable"].includes(protocolId) && section.title === "During resuscitation") {
     return `
-      <section class="section-card tachy-during-card">
+      <section class="section-card tachy-during-card ${protocolId === "pals-tachycardia-unstable" ? "pals-tachy-during-card" : ""}">
         <div class="section-header">During resuscitation</div>
         <div class="tachy-during-body">
           <b>Airway:</b><span>Assess and secure</span>
@@ -750,7 +750,7 @@ function renderSlideSectionContent(section, protocolId = "") {
     const toxin = section.subSections?.find((item) => item.title === "TOXIN Treatments");
     const hyperkalemia = section.subSections?.find((item) => item.title === "HYPERKALEMIA treatment");
     return `
-      <section class="section-card section-drug anaphylaxis-drug-card asystole-drug-table">
+      <section class="section-card section-drug anaphylaxis-drug-card asystole-drug-table ${peds ? "pals-asystole-drug-table" : ""}">
         <div class="section-header">${escapeHtml(section.title)}</div>
         <div class="asystole-drug-body">
           <div class="asystole-drug-row"><b>Epinephrine:</b><span>${peds ? "10 MICROgrams IV" : "1mg IV"}, repeat every 3-5 min</span></div>
@@ -788,7 +788,7 @@ function renderSlideSectionContent(section, protocolId = "") {
 
   if (["acls-bradycardia-unstable", "pals-bradycardia-unstable"].includes(protocolId) && section.title === "During resuscitation") {
     return `
-      <section class="section-card brady-during-card">
+      <section class="section-card brady-during-card ${protocolId === "pals-bradycardia-unstable" ? "pals-brady-during-card" : ""}">
         <div class="section-header">During resuscitation</div>
         <div class="brady-during-body">
           <b>Airway:</b><span>Assess and secure</span>
@@ -802,12 +802,12 @@ function renderSlideSectionContent(section, protocolId = "") {
   if (protocolId === "pals-bradycardia-unstable" && tone === "drug") {
     return `
       <section class="section-card pals-brady-drug-card">
-        <div class="section-header">DRUG DOSES and treatments PEDS</div>
+        <div class="section-header">Drug Doses and Treatments PEDS</div>
         <div class="pals-brady-drug-body">
           <div class="pals-brady-dose-row"><b>Atropine</b><span>0.01-0.2mg/kg IV; max 3mg total</span></div>
           <div class="pals-brady-dose-row"><b>Epinephrine</b><span>10 MICROgram/kg IV</span></div>
           <div class="pals-brady-overdose">
-            <h4>OVERDOSE <span>Treatments</span></h4>
+            <h4>Overdose Treatments</h4>
             <div class="pals-brady-dose-row"><b>Ca chan blocker</b><span>Ca chloride 10-20mg IV push</span></div>
             <div class="pals-brady-or">--- or ---</div>
             <div class="pals-brady-indent">Ca gluconate 50mg/kg IV<br>If ineffective, then Glucagon at above doses</div>
@@ -818,9 +818,12 @@ function renderSlideSectionContent(section, protocolId = "") {
   }
 
   if (tone === "drug") {
+    const heading = protocolId === "acls-bradycardia-unstable"
+      ? section.title.replace("DOSES", "doses")
+      : section.title;
     return `
       <section class="section-card section-${tone} ${extraClass}">
-        <div class="section-header">${escapeHtml(section.title)}</div>
+        <div class="section-header">${escapeHtml(heading)}</div>
         <div class="section-body">
           <div class="drug-table">
             ${drugRowsForSlide(section.items)}
@@ -2418,10 +2421,10 @@ function renderVfVtCase(protocol) {
 
       <div class="vfvt-right">
         <section class="vfvt-panel vfvt-drugs">
-          <h3>DRUG DOSES <span>and treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
+          <h3>DRUG ${isPeds ? "doses" : "DOSES"} <span>and treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
           <div class="vfvt-panel-body">
             <div class="vfvt-dose-row"><b>Epinephrine:</b><span>${isPeds ? "10 MICROgrams IV" : "1mg IV"}, repeat every 3-5 min</span></div>
-            <div class="vfvt-subtitle">ANTIARRHYTHMICS</div>
+            <div class="vfvt-subtitle ${isPeds ? "vfvt-antiarrhythmics-heading" : ""}">ANTIARRHYTHMICS</div>
             <div class="vfvt-dose-row"><b>Amiodarone:</b><span>${isPeds ? "1st and 2nd dose: 5mg/kg bolus" : "1<sup>st</sup> dose: 300mg/IV/IO<br>2<sup>nd</sup> dose: 150mg/IV/IO"}</span></div>
             ${isPeds ? `<div class="vfvt-dose-row"><b>Lidocaine:</b><span>1mg/kg bolus</span></div>` : `<div class="vfvt-dose-row"><b>Magnesium:</b><span>1 to 2 g IV/IO for TdP</span></div>`}
           </div>
