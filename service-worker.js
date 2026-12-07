@@ -1,4 +1,4 @@
-const CACHE_NAME = "oba-emergency-manual-v59";
+const CACHE_NAME = "oba-emergency-manual-v60";
 const APP_SHELL = [
   "./",
   "./index.html",
