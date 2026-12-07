@@ -4048,3 +4048,360 @@ html.phone-preview-mode .spinal-treatment .spinal-labs { text-align: center; wid
 #app .anaphylaxis-start-badge {
   display: none !important;
 }
+
+.vfvt-case-wrap .vfvt-drugs h3,
+.vfvt-case-wrap .vfvt-drugs h3 span,
+.vfvt-case-wrap .vfvt-drugs .vfvt-antiarrhythmics-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+/* Keep VF/VT section headings consistent across all guideline tabs. */
+.vfvt-case-wrap .vfvt-panel h3,
+.vfvt-case-wrap .vfvt-panel h3 span,
+.vfvt-case-wrap .vfvt-antiarrhythmics-heading {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.vfvt-case-wrap .vfvt-instructions {
+  font-size: inherit;
+}
+
+/* Consistent section hierarchy throughout the asystole/PEA tabs. */
+.asystole-drug-table .asystole-drug-group { padding-top: 0; }
+.asystole-drug-table .asystole-drug-group h4 {
+  margin: 0 0 7px;
+  padding: 6px 14px;
+  background: var(--blue);
+  color: #fff;
+}
+.asystole-sheet .section-header,
+.asystole-sheet .asystole-drug-group h4 {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.08;
+}
+.asystole-sheet .anaphylaxis-line,
+.asystole-sheet .asystole-drug-body,
+.asystole-sheet .asystole-drug-row,
+.asystole-sheet .asystole-during-body,
+.asystole-sheet .section-body,
+.asystole-sheet .manual-label-row,
+.asystole-sheet .manual-label-row b,
+.asystole-sheet .manual-label-row span {
+  font-size: .9rem;
+  line-height: 1.32;
+}
+
+.vfvt-case-wrap .vfvt-checklist,
+.vfvt-case-wrap .vfvt-checklist > div,
+.vfvt-case-wrap .vfvt-checklist .manual-case-link {
+  font-size: 14px;
+}
+
+/* Consistent type hierarchy across the Bradycardia guideline tabs. */
+.bradycardia-sheet .anaphylaxis-drug-card .drug-row:nth-child(4) {
+  background: var(--blue);
+}
+.bradycardia-sheet .anaphylaxis-drug-card .drug-row:nth-child(4) .drug-value {
+  color: #fff;
+}
+.bradycardia-sheet .anaphylaxis-line,
+.bradycardia-sheet .anaphylaxis-subhead,
+.bradycardia-sheet .alternative-divider,
+.bradycardia-sheet .brady-pacing-body,
+.bradycardia-sheet .brady-pacing-row,
+.bradycardia-sheet .brady-capture-details,
+.bradycardia-sheet .brady-during-body,
+.bradycardia-sheet .section-body,
+.bradycardia-sheet .drug-label,
+.bradycardia-sheet .drug-value,
+.bradycardia-sheet .anaphylaxis-critical-row,
+.bradycardia-sheet .manual-label-row,
+.bradycardia-sheet .manual-label-row b,
+.bradycardia-sheet .manual-label-row span,
+.bradycardia-sheet .pals-brady-drug-body,
+.bradycardia-sheet .pals-brady-dose-row,
+.bradycardia-sheet .pals-brady-indent {
+  font-size: .9rem;
+  line-height: 1.32;
+}
+.bradycardia-sheet .section-header,
+.bradycardia-sheet .anaphylaxis-critical-header,
+.bradycardia-sheet .pals-brady-overdose h4,
+.bradycardia-sheet .anaphylaxis-drug-card .drug-row:nth-child(4) .drug-value {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+/* Consistent type hierarchy across the Tachycardia guideline tabs. */
+.tachycardia-sheet .section-header,
+.tachycardia-sheet .anaphylaxis-critical-header,
+.tachycardia-sheet .tachy-critical-body h4 {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.08;
+}
+.tachycardia-sheet .anaphylaxis-line,
+.tachycardia-sheet .anaphylaxis-subhead,
+.tachycardia-sheet .alternative-divider,
+.tachycardia-sheet .tachy-numbered-detail,
+.tachycardia-sheet .tachy-energy-table,
+.tachycardia-sheet .tachy-energy-table > div,
+.tachycardia-sheet .tachy-critical-body,
+.tachycardia-sheet .tachy-critical-body p,
+.tachycardia-sheet .tachy-arrest-row,
+.tachycardia-sheet .tachy-during-body,
+.tachycardia-sheet .section-body,
+.tachycardia-sheet .pals-treatment-grid,
+.tachycardia-sheet .pals-treatment-grid p,
+.tachycardia-sheet .pals-treatment-grid b {
+  font-size: .9rem;
+  line-height: 1.32;
+}
+.tachycardia-sheet .tachy-energy-table > div:nth-child(n) {
+  font-size: .9rem !important;
+  line-height: 1.32;
+}
+
+html.phone-preview-mode #app .tachycardia-sheet .tachy-energy-table > div:nth-child(n) {
+  font-size: .9rem !important;
+  line-height: 1.32;
+}
+
+.bradycardia-sheet .anaphylaxis-subhead::before { content: "6. "; }
+.bradycardia-sheet .anaphylaxis-critical p,
+.bradycardia-sheet .tachy-critical-body,
+.bradycardia-sheet .pals-heart-rate-grid,
+.bradycardia-sheet .pals-heart-rate-grid > * {
+  font-size: .9rem;
+  line-height: 1.32;
+}
+.bradycardia-sheet .anaphylaxis-critical-col,
+.bradycardia-sheet .anaphylaxis-critical-col > div {
+  font-size: .9rem;
+  line-height: 1.32;
+}
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-critical-col,
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-critical-col > div {
+  font-size: .9rem !important;
+  line-height: 1.32;
+}
+
+/* Shared readable rhythm for the five Emergency checklists. */
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.45;
+}
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-line.primary {
+  margin: 16px 0 6px;
+  font-weight: 800;
+}
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-line.primary:first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-line.prompt,
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-line.detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-line.prompt::before,
+html.phone-preview-mode #app .emergency-protocol-checklist .anaphylaxis-line.detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+
+/* Clear spacing and indentation for the VF/VT response steps. */
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist > div {
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-step {
+  margin: 12px 0 6px;
+}
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-step:first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-chevron {
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-bullet {
+  margin: 5px 0 5px 16px;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-subbullet {
+  margin: 5px 0 5px 32px;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-chevron::before,
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-bullet::before,
+html.phone-preview-mode #app .vfvt-case-wrap .vfvt-checklist .vfvt-subbullet::before {
+  left: 0;
+}
+
+/* Readable spacing within the asystole/PEA response checklist. */
+html.phone-preview-mode #app .asystole-sheet .anaphylaxis-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .asystole-sheet .anaphylaxis-checklist > div {
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .asystole-sheet .anaphylaxis-checklist .primary {
+  margin: 12px 0 6px;
+}
+html.phone-preview-mode #app .asystole-sheet .anaphylaxis-checklist .primary:first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .asystole-sheet .anaphylaxis-checklist .prompt,
+html.phone-preview-mode #app .asystole-sheet .asystole-action {
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .asystole-sheet .asystole-bullet {
+  margin: 5px 0 5px 16px;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .asystole-sheet .asystole-bullet::before { left: 0; }
+html.phone-preview-mode #app .asystole-sheet .asystole-deep {
+  margin: 7px 0 7px 32px;
+  padding-left: 0;
+}
+
+/* Keep Bradycardia steps and their supporting actions easy to scan. */
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist > div {
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .anaphylaxis-line.primary,
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .anaphylaxis-subhead {
+  margin: 14px 0 6px;
+}
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .anaphylaxis-line.primary:first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .prompt,
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .detail {
+  margin: 5px 0;
+  padding-left: 16px;
+  position: relative;
+}
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .prompt::before,
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+html.phone-preview-mode #app .bradycardia-sheet .anaphylaxis-checklist .alternative-divider {
+  margin: 6px 0 6px 16px;
+  color: #53657b;
+}
+
+.brady-inline-reference { white-space: nowrap; }
+
+/* A consistent visual rhythm for Tachycardia response steps. */
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist > div {
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist .anaphylaxis-line.primary {
+  margin: 14px 0 6px;
+}
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist .anaphylaxis-line.primary:first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist .prompt,
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist .prompt::before,
+html.phone-preview-mode #app .tachycardia-sheet .anaphylaxis-checklist .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+.tachy-inline-reference { white-space: nowrap; }
+
+/* One spacing system for every PALS Steps tab. */
+html.phone-preview-mode #app .pals-steps-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .pals-steps-checklist > div {
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .pals-steps-checklist > :is(.vfvt-step, .anaphylaxis-line.primary, .anaphylaxis-subhead) {
+  margin: 14px 0 6px;
+}
+html.phone-preview-mode #app .pals-steps-checklist > :first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .pals-steps-checklist > :is(.vfvt-chevron, .asystole-action, .anaphylaxis-line.prompt, .anaphylaxis-line.detail) {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .pals-steps-checklist > :is(.vfvt-bullet, .asystole-bullet) {
+  margin: 5px 0 5px 16px;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .pals-steps-checklist > .vfvt-subbullet {
+  margin: 5px 0 5px 32px;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .pals-steps-checklist > .asystole-deep {
+  margin: 7px 0 7px 32px;
+  padding-left: 0;
+}
+html.phone-preview-mode #app .pals-steps-checklist > :is(.vfvt-chevron, .vfvt-bullet, .vfvt-subbullet, .asystole-action, .asystole-bullet, .prompt, .detail)::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+html.phone-preview-mode #app .pals-steps-checklist .alternative-divider {
+  margin: 6px 0 6px 16px;
+}
+
+/* Matching layout for both Administrative transfer checklists. */
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .anaphylaxis-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.45;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .anaphylaxis-line.primary {
+  margin: 16px 0 6px;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .anaphylaxis-line.primary:first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .prompt,
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .prompt::before,
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-care-"] .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}

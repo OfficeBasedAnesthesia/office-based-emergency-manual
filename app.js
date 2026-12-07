@@ -2421,10 +2421,10 @@ function renderVfVtCase(protocol) {
 
       <div class="vfvt-right">
         <section class="vfvt-panel vfvt-drugs">
-          <h3>DRUG ${isPeds ? "doses" : "DOSES"} <span>and treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
+          <h3>Drug doses <span>and treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
           <div class="vfvt-panel-body">
             <div class="vfvt-dose-row"><b>Epinephrine:</b><span>${isPeds ? "10 MICROgrams IV" : "1mg IV"}, repeat every 3-5 min</span></div>
-            <div class="vfvt-subtitle ${isPeds ? "vfvt-antiarrhythmics-heading" : ""}">ANTIARRHYTHMICS</div>
+            <div class="vfvt-subtitle vfvt-antiarrhythmics-heading">ANTIARRHYTHMICS</div>
             <div class="vfvt-dose-row"><b>Amiodarone:</b><span>${isPeds ? "1st and 2nd dose: 5mg/kg bolus" : "1<sup>st</sup> dose: 300mg/IV/IO<br>2<sup>nd</sup> dose: 150mg/IV/IO"}</span></div>
             ${isPeds ? `<div class="vfvt-dose-row"><b>Lidocaine:</b><span>1mg/kg bolus</span></div>` : `<div class="vfvt-dose-row"><b>Magnesium:</b><span>1 to 2 g IV/IO for TdP</span></div>`}
           </div>
@@ -2433,9 +2433,9 @@ function renderVfVtCase(protocol) {
         <section class="vfvt-panel vfvt-defib">
           <h3>DEFIBRILLATOR <span>instructions</span></h3>
           <div class="vfvt-panel-body vfvt-instructions">
-            <div>1 Place electrodes on chest</div>
-            <div>2 Turn defibrillator ON, set to DEFIB mode, and increase ENERGY LEVEL to ${isPeds ? "2-4 J/kg" : "highest setting"}</div>
-            <div>3 Deliver shock: press CHARGE, then SHOCK</div>
+            <div>1. Place electrodes on chest</div>
+            <div>2. Turn defibrillator ON, set to DEFIB mode, and increase ENERGY LEVEL to ${isPeds ? "2-4 J/kg" : "highest setting"}</div>
+            <div>3. Deliver shock: press CHARGE, then SHOCK</div>
           </div>
         </section>
 
@@ -2791,7 +2791,7 @@ function appShortStepsTabLink(tab, label) {
 }
 
 function appShortVfVtSteps(isPeds) {
-  const step = (text) => `<div class="vfvt-step">${text}</div>`;
+  const step = (text) => `<div class="vfvt-step">${text.replace(/^(\d+)\s/, "$1. ")}</div>`;
   const chevron = (text) => `<div class="vfvt-chevron">${text}</div>`;
   const bullet = (text) => `<div class="vfvt-bullet">${text}</div>`;
   const sub = (text) => `<div class="vfvt-subbullet">${text}</div>`;
@@ -2817,7 +2817,7 @@ function appShortVfVtSteps(isPeds) {
 }
 
 function appShortAsystoleSteps(isPeds) {
-  const primary = (text) => `<div class="anaphylaxis-line primary">${text}</div>`;
+  const primary = (text) => `<div class="anaphylaxis-line primary">${text.replace(/^(\d+)\s/, "$1. ")}</div>`;
   const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
   const action = (text) => `<div class="asystole-action">${text}</div>`;
   const bullet = (text) => `<div class="asystole-bullet">${text}</div>`;
@@ -2842,26 +2842,26 @@ function appShortAsystoleSteps(isPeds) {
 }
 
 function appShortBradycardiaSteps(isPeds) {
-  const primary = (text) => `<div class="anaphylaxis-line primary">${text}</div>`;
+  const primary = (text) => `<div class="anaphylaxis-line primary">${text.replace(/^(\d+)\s/, "$1. ")}</div>`;
   const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
   const detail = (text) => `<div class="anaphylaxis-line detail">${text}</div>`;
   return [
     primary("1 Call for help and a code cart"),
     primary("2 Turn FiO<sub>2</sub> to 100%, turn off volatile anesthetics"),
     prompt("Assess adequate ventilation/oxygenation"),
-    primary(`3 Give atropine (${appShortStepsTabLink("DRUGS", "doses")})`),
+    primary(`3 Give atropine <span class="brady-inline-reference">(${appShortStepsTabLink("DRUGS", "doses")})</span>`),
     primary("4 Stop surgical stimulation (if laparoscopy, desufflate)"),
     primary("5 If refractory to atropine"),
-    detail(`${isPeds ? "Start epinephrine" : "Start epinephrine or dopamine infusion"} (${appShortStepsTabLink("DRUGS", "doses")})`),
+    detail(`${isPeds ? "Start epinephrine" : "Start epinephrine or dopamine infusion"} <span class="brady-inline-reference">(${appShortStepsTabLink("DRUGS", "doses")})</span>`),
     `<div class="alternative-divider">-- or --</div>`,
-    detail(`Start transcutaneous pacing (${appShortStepsTabLink("PACING", "pacing steps")})`),
+    detail(`Start transcutaneous pacing <span class="brady-inline-reference">(${appShortStepsTabLink("PACING", "pacing steps")})</span>`),
     `<div class="anaphylaxis-subhead">Consider</div>`,
     prompt(`Drug-induced causes (beta-blockers, Ca chan blockers${isPeds ? "" : ", digoxin"})`)
   ].join("");
 }
 
 function appShortTachycardiaSteps(isPeds) {
-  const primary = (text) => `<div class="anaphylaxis-line primary">${text}</div>`;
+  const primary = (text) => `<div class="anaphylaxis-line primary">${text.replace(/^(\d+)\s/, "$1. ")}</div>`;
   const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
   const detail = (text) => `<div class="anaphylaxis-line detail">${text}</div>`;
   return [
@@ -2877,7 +2877,7 @@ function appShortTachycardiaSteps(isPeds) {
     detail("Sedate conscious patients unless rapid deterioration"),
     detail("DEFIB mode, electrodes on chest, press SYNC"),
     detail("Confirm SYNC spike on each R-wave"),
-    primary(`5 Cardiovert at appropriate energy level (${appShortStepsTabLink("CARDIOVERT", "energy levels")})`),
+    primary(`5 Cardiovert at appropriate energy level <span class="tachy-inline-reference">(${appShortStepsTabLink("CARDIOVERT", "energy levels")})</span>`),
     detail("Begin at lowest; increase if tachycardia persists"),
     detail("Press SYNC again after each shock")
   ].join("");
@@ -2887,7 +2887,7 @@ function appShortTachycardiaSteps(isPeds) {
 // Oxygen loss, Workplace violence and Evacuation. Same look as the cardiac STEPS.
 // The website keeps the full flowcharts.
 function appFlowChecklist(id) {
-  const primary = (text) => `<div class="anaphylaxis-line primary">${text}</div>`;
+  const primary = (text) => `<div class="anaphylaxis-line primary">${text.replace(/^(\d+)\s/, "$1. ")}</div>`;
   const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
   const detail = (text) => `<div class="anaphylaxis-line detail">${text}</div>`;
   const warn = (text) => `<div class="anaphylaxis-line prompt app-flow-warning">${text}</div>`;
@@ -2974,27 +2974,27 @@ function appFlowChecklist(id) {
       warn("Mandatory transfer")
     ],
     "transfer-of-care-mh-patient": [
-      primary("1 Recognize suspected MH"),
+      primary("1. Recognize suspected MH"),
       prompt("Designated person calls 911: “Immediate Arrest Situation”"),
       prompt("MHAUS MH Hotline: <b>1.800.MH.HYPER (644.9737)</b>, 24/7"),
-      primary("2 Stop triggering agents, start treatment"),
+      primary("2. Stop triggering agents, start treatment"),
       prompt("Dantrolene 2.5 mg/kg IV immediately"),
       prompt(`Go to ${appShortStepsLink("mh-adult-ped-dosing", "CHKLST 24-MH")}`),
-      primary("3 Emergency transfer is mandatory"),
+      primary("3. Emergency transfer is mandatory"),
       warn("Do not delay transfer!"),
       prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, electrolytes, ECG"),
-      primary("4 Notify receiving facility (RHCF)"),
+      primary("4. Notify receiving facility (RHCF)"),
       prompt("Anesthesia provider and receiving physician plan post-resuscitation care")
     ],
     "transfer-of-care-non-mh-patient": [
-      primary("1 Recognize signs of an emergency"),
-      primary("2 Initiate Facility Transfer Protocol"),
-      primary("3 Designated person calls 911"),
+      primary("1. Recognize signs of an emergency"),
+      primary("2. Initiate Facility Transfer Protocol"),
+      primary("3. Designated person calls 911"),
       prompt("EMT should arrive within 10 min (prior transfer agreement)"),
-      primary("4 OBA anesthesia provider stays primary provider"),
-      primary("5 Implement emergent transfer plan"),
+      primary("4. OBA anesthesia provider stays primary provider"),
+      primary("5. Implement emergent transfer plan"),
       prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, labs, ECG"),
-      primary("6 Notify receiving facility (RHCF)"),
+      primary("6. Notify receiving facility (RHCF)"),
       prompt("Anesthesia provider and receiving physician plan post-resuscitation care")
     ],
     evacuation: [
@@ -3022,7 +3022,7 @@ function applyAppFlowChecklist(root) {
   const header = sheet.querySelector(":scope > header, :scope > .vfvt-context-header, :scope > .anaphylaxis-header");
   [...sheet.children].filter((child) => child !== header).forEach((child) => child.remove());
   sheet.insertAdjacentHTML("beforeend", `
-    <div class="app-flow-checklist" data-protocol-id="${escapeHtml(id)}">
+    <div class="app-flow-checklist ${["fire-airway-or-surroundings", "evacuation", "loss-of-power", "loss-of-oxygen", "workplace-violence"].includes(id) ? "emergency-protocol-checklist" : ""}" data-protocol-id="${escapeHtml(id)}">
       <div class="anaphylaxis-start-badge">START</div>
       <div class="anaphylaxis-main-box"><div class="anaphylaxis-checklist">${html}</div></div>
       ${id === "difficult-airway" ? appDifficultAirwayConsider() : ""}
@@ -3085,6 +3085,9 @@ function applyAppShortSteps(root) {
   } else if (/tachycardia-unstable$/.test(id)) {
     const box = root.querySelector(".tachycardia-sheet .anaphylaxis-main-box");
     if (box) box.innerHTML = `<div class="anaphylaxis-checklist tachy-checklist">${appShortTachycardiaSteps(isPeds)}</div>`;
+  }
+  if (isPeds) {
+    root.querySelector(".vfvt-checklist, .asystole-checklist, .anaphylaxis-main-box .anaphylaxis-checklist")?.classList.add("pals-steps-checklist");
   }
 }
 
