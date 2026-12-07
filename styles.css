@@ -3809,10 +3809,10 @@ html.app-protocol-page .aspiration-sheet .aspiration-airway-box ul {
 }
 html.app-protocol-page .aspiration-sheet .aspiration-airway-box li {
   margin: 0;
-  padding: 8px 10px;
-  border: 1px solid #dce5ef;
-  border-radius: 8px;
-  background: #f8fafc;
+  padding: 7px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   font-size: 14px;
   line-height: 1.35;
 }
