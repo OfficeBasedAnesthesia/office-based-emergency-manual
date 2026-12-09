@@ -4405,3 +4405,604 @@ html.phone-preview-mode #app .app-flow-checklist[data-protocol-id^="transfer-of-
   left: 0;
   margin-left: 0;
 }
+
+/* Clean, consistent anaphylaxis response checklist. */
+html.phone-preview-mode #app .anaphylaxis-response-checklist { display: block; }
+html.phone-preview-mode #app .anaphylaxis-response-checklist .anaphylaxis-line,
+html.phone-preview-mode #app .anaphylaxis-response-checklist .fluid-dose {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .anaphylaxis-response-checklist .primary {
+  margin: 14px 0 6px;
+}
+html.phone-preview-mode #app .anaphylaxis-response-checklist .primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .anaphylaxis-response-checklist .prompt,
+html.phone-preview-mode #app .anaphylaxis-response-checklist .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .anaphylaxis-response-checklist .prompt::before,
+html.phone-preview-mode #app .anaphylaxis-response-checklist .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+html.phone-preview-mode #app .anaphylaxis-response-checklist .fluid-dose {
+  margin-top: 5px;
+  padding-left: 16px;
+  font-weight: 400;
+}
+
+/* Shared typography across all anaphylaxis tabs. */
+html.phone-preview-mode #app .anaphylaxis-consistent-type .section-header,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .anaphylaxis-critical-header,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .subsection-title {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+html.phone-preview-mode #app .anaphylaxis-consistent-type .anaphylaxis-line,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .fluid-dose,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .section-body,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .drug-label,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .drug-value,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .anaphylaxis-critical-col,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .anaphylaxis-critical-col > div,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .manual-label-row {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .anaphylaxis-consistent-type .anaphylaxis-critical h4,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .anaphylaxis-critical h4 strong {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+html.phone-preview-mode #app .anaphylaxis-consistent-type .arrest-row,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .arrest-row > *,
+html.phone-preview-mode #app .anaphylaxis-consistent-type .arrest-row .manual-case-link {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+/* Clear hierarchy and consistent type in the difficult-airway checklist. */
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .anaphylaxis-checklist {
+  display: block;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .primary {
+  margin: 14px 0 6px;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .primary:first-child {
+  margin-top: 0;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .prompt,
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .prompt::before,
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+/* Readable, consistent Hemorrhage checklist typography and spacing. */
+html.phone-preview-mode #app .hemorrhage-sheet .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .hemorrhage-sheet .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .hemorrhage-sheet .anaphylaxis-checklist .primary {
+  margin: 14px 0 6px;
+}
+html.phone-preview-mode #app .hemorrhage-sheet .anaphylaxis-checklist .primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .hemorrhage-sheet .prompt,
+html.phone-preview-mode #app .hemorrhage-sheet .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .hemorrhage-sheet .prompt::before,
+html.phone-preview-mode #app .hemorrhage-sheet .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+
+/* Consistent text and spacing for Hypotension response steps. */
+html.phone-preview-mode #app .hypotension-main .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .hypotension-main .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .hypotension-main .anaphylaxis-line.primary {
+  margin: 14px 0 6px;
+}
+html.phone-preview-mode #app .hypotension-main .anaphylaxis-line.primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .hypotension-main .prompt,
+html.phone-preview-mode #app .hypotension-main .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .hypotension-main .prompt::before,
+html.phone-preview-mode #app .hypotension-main .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+/* Consistent typography across all five Hypotension tabs. */
+html.phone-preview-mode #app .hypotension-sheet .hypotension-dose-box h3,
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential h3,
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential h4 {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+html.phone-preview-mode #app .hypotension-sheet .drug-label,
+html.phone-preview-mode #app .hypotension-sheet .drug-value,
+html.phone-preview-mode #app .hypotension-sheet .hypotension-bp-head,
+html.phone-preview-mode #app .hypotension-sheet .hypotension-bp-row,
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential li {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+/* One type size and spacing rhythm for the complete LAST response. */
+html.phone-preview-mode #app .last-primary .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .last-primary .anaphylaxis-line,
+html.phone-preview-mode #app .last-sheet .last-step,
+html.phone-preview-mode #app .last-sheet .last-step > b,
+html.phone-preview-mode #app .last-sheet .last-step > span {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .last-primary .primary { margin: 14px 0 6px; }
+html.phone-preview-mode #app .last-primary .primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .last-primary .prompt,
+html.phone-preview-mode #app .last-primary .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .last-primary .prompt::before,
+html.phone-preview-mode #app .last-primary .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+html.phone-preview-mode #app .last-sheet .last-therapy {
+  padding: 0 12px;
+  margin-top: 14px;
+  gap: 14px;
+}
+html.phone-preview-mode #app .last-sheet .last-step { gap: 0; }
+html.phone-preview-mode #app .last-sheet .last-step > b { margin-bottom: 6px; }
+html.phone-preview-mode #app .last-sheet .last-step > span {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .last-sheet .last-step > span::before {
+  position: absolute;
+  left: 0;
+  margin: 0;
+}
+/* Consistent heading and body sizes across LAST tabs. */
+html.phone-preview-mode #app .last-sheet .last-dose-box h3,
+html.phone-preview-mode #app .last-sheet .last-dose-box h3 span,
+html.phone-preview-mode #app .last-sheet .protocol-section-description {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+html.phone-preview-mode #app .last-sheet .last-dose-body,
+html.phone-preview-mode #app .last-sheet .last-dose-row,
+html.phone-preview-mode #app .last-sheet .last-dose-row > *,
+html.phone-preview-mode #app .last-sheet .last-dose-row em {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .last-sheet .last-dose-body,
+html.phone-preview-mode #app .last-sheet .last-dose-body * {
+  color: #000;
+}
+
+/* Clean spacing and consistent body type for Loss of access. */
+html.phone-preview-mode #app .loss-access-sheet .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .loss-access-sheet .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .loss-access-sheet .primary { margin: 14px 0 6px; }
+html.phone-preview-mode #app .loss-access-sheet .primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .loss-access-sheet .prompt,
+html.phone-preview-mode #app .loss-access-sheet .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .loss-access-sheet .prompt::before,
+html.phone-preview-mode #app .loss-access-sheet .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+
+/* Readable, consistent mental status response checklist. */
+html.phone-preview-mode #app .mental-primary .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .mental-primary .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .mental-primary .primary { margin: 14px 0 6px; }
+html.phone-preview-mode #app .mental-primary .primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .mental-primary .prompt,
+html.phone-preview-mode #app .mental-primary .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .mental-primary .prompt::before,
+html.phone-preview-mode #app .mental-primary .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+/* Consistent mental status tab typography. */
+html.phone-preview-mode #app .mental-sheet .mental-panel h3,
+html.phone-preview-mode #app .mental-sheet .mental-panel h3 span {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+html.phone-preview-mode #app .mental-sheet .mental-panel > div,
+html.phone-preview-mode #app .mental-sheet .mental-panel div div,
+html.phone-preview-mode #app .mental-sheet .mental-panel b,
+html.phone-preview-mode #app .mental-sheet .mental-panel span,
+html.phone-preview-mode #app .mental-sheet .mental-panel .manual-case-link {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .mental-sheet .mental-panel.labs h3 {
+  background: #70ad47;
+  color: #fff;
+}
+/* Consistent MH response checklist type and spacing. */
+html.phone-preview-mode #app .mh-primary .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .mh-primary .anaphylaxis-line,
+html.phone-preview-mode #app .mh-sheet .mh-follow-step,
+html.phone-preview-mode #app .mh-sheet .mh-follow-step > b,
+html.phone-preview-mode #app .mh-sheet .mh-follow-step > span {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .mh-primary .primary { margin: 14px 0 6px; }
+html.phone-preview-mode #app .mh-primary .primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .mh-primary .prompt,
+html.phone-preview-mode #app .mh-primary .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .mh-primary .prompt::before,
+html.phone-preview-mode #app .mh-primary .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+html.phone-preview-mode #app .mh-sheet .mh-followup {
+  padding: 0 12px;
+  margin-top: 14px;
+  gap: 14px;
+}
+html.phone-preview-mode #app .mh-sheet .mh-follow-step { display: grid; gap: 0; }
+html.phone-preview-mode #app .mh-sheet .mh-follow-step > b { margin-bottom: 6px; }
+html.phone-preview-mode #app .mh-sheet .mh-follow-step > span {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .mh-sheet .mh-follow-step > span::before {
+  position: absolute;
+  left: 0;
+  margin: 0;
+}
+html.phone-preview-mode #app .mh-sheet .mh-primary { gap: 0; }
+html.phone-preview-mode #app .mh-primary > .anaphylaxis-main-box { padding-bottom: 0; }
+html.phone-preview-mode #app .mh-primary > .mh-followup { margin-top: 9px; }
+/* Uniform typography and comfortable panel spacing across MH tabs. */
+html.phone-preview-mode #app .mh-sheet .mh-layout :is(div, li, b, span, button) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .mh-sheet .mh-layout :is(h3, h4),
+html.phone-preview-mode #app .mh-sheet .mh-layout :is(h3, h4) span {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+html.phone-preview-mode #app .mh-sheet .mh-trigger-box h3 { padding: 10px 12px; }
+html.phone-preview-mode #app .mh-sheet .mh-trigger-box > div { padding: 8px 12px; }
+html.phone-preview-mode #app .mh-sheet .mh-trigger-box > div:last-child { padding-bottom: 12px; }
+html.phone-preview-mode #app .mh-sheet .mh-differential-grid h4 { margin: 12px 0 6px; }
+html.phone-preview-mode #app .mh-sheet .mh-differential-grid h4:first-child { margin-top: 0; }
+html.phone-preview-mode #app .mh-sheet .mh-differential-grid > div > div { white-space: normal; margin: 5px 0; }
+/* Clear, unboxed CIED steps with consistent typography. */
+html.phone-preview-mode #app .cied-compact-sheet .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .cied-compact-sheet .anaphylaxis-line,
+html.phone-preview-mode #app .cied-compact-sheet .cied-step-number,
+html.phone-preview-mode #app .cied-compact-sheet .cied-step-text {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .cied-compact-sheet .anaphylaxis-line.primary {
+  display: block;
+  margin: 14px 0 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+html.phone-preview-mode #app .cied-compact-sheet .anaphylaxis-line.primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .cied-compact-sheet .cied-step-number,
+html.phone-preview-mode #app .cied-compact-sheet .cied-step-text {
+  display: inline;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+html.phone-preview-mode #app .cied-compact-sheet .prompt,
+html.phone-preview-mode #app .cied-compact-sheet .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .cied-compact-sheet .prompt::before,
+html.phone-preview-mode #app .cied-compact-sheet .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+/* Matching typography throughout the CIED guideline tabs. */
+html.phone-preview-mode #app .cied-compact-sheet .anaphylaxis-grid :is(div, p, li, b, strong, span, button, a) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .cied-compact-sheet .anaphylaxis-grid :is(.section-header, .anaphylaxis-critical-header, h3, h4),
+html.phone-preview-mode #app .cied-compact-sheet .anaphylaxis-grid :is(h3, h4) strong {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+/* A clean, easy-to-scan CIED support directory. */
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-table {
+  border: 1px solid #d3dce7;
+  border-radius: 10px;
+  overflow: hidden;
+}
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-table .section-header {
+  padding: 10px 12px;
+  background: #c54c43;
+  color: #fff;
+}
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  padding: 0;
+  min-height: 48px;
+}
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-row:nth-child(odd) { background: #fff; }
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-row:nth-child(even) { background: #f5f8fc; }
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-row + .cied-support-row { border-top: 1px solid #e0e6ee; }
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-row > * {
+  padding: 12px;
+  border-left: 0;
+}
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-row > b { text-align: right; }
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-row a {
+  color: #164b9a;
+  white-space: nowrap;
+  text-underline-offset: 3px;
+}
+html.phone-preview-mode #app .cied-compact-sheet .cied-support-table { border-radius: 0; }
+html.phone-preview-mode #app .postop-sheet .postop-actions {
+  display: grid;
+  gap: 14px;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .postop-sheet .postop-actions > b,
+html.phone-preview-mode #app .postop-sheet .postop-actions a {
+  font-size: inherit;
+  line-height: inherit;
+}
+/* Matching section headings and body type across postoperative airway tabs. */
+html.phone-preview-mode #app .postop-sheet .postop-diff-box > h3 {
+  background: #7132a8;
+  color: #fff;
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 0;
+}
+html.phone-preview-mode #app .postop-sheet :is(.postop-diff-box, .postop-panel) :is(h3, h4) {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+html.phone-preview-mode #app .postop-sheet :is(.postop-diff-box, .postop-panel) :is(p, li, .postop-panel-body, .postop-panel-body > div, .manual-case-link) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .app-flow-checklist[data-protocol-id="difficult-airway"] .app-flow-consider { border-radius: 0; }
+html.phone-preview-mode #app .hypercapnia-sheet .hypercapnia-flowchart-native {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+html.phone-preview-mode #app .hypercapnia-sheet .hyper-flow-card,
+html.phone-preview-mode #app .hypercapnia-sheet .hyper-flow-step,
+html.phone-preview-mode #app .hypercapnia-sheet .hyper-flow-heading,
+html.phone-preview-mode #app .hypercapnia-sheet .hyper-flow-detail,
+html.phone-preview-mode #app .hypercapnia-sheet .hyper-flow-card span {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .hypercapnia-sheet .hypercapnia-differential .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .hypercapnia-sheet .hypercapnia-differential { border-radius: 0; }
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential {
+  padding: 0;
+  overflow: hidden;
+}
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential > h3 {
+  margin: 0;
+  padding: 10px 14px;
+  background: #67a5d8;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential-groups {
+  padding: 14px 16px;
+}
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential { border-radius: 0; }
+html.phone-preview-mode #app .hypoxia-actions {
+  display: grid;
+  gap: 14px;
+}
+html.phone-preview-mode #app .hypoxia-step,
+html.phone-preview-mode #app .hypoxia-step > b,
+html.phone-preview-mode #app .hypoxia-step > span {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .hypoxia-step { gap: 0; }
+html.phone-preview-mode #app .hypoxia-step > span {
+  position: relative;
+  margin-top: 5px;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .hypoxia-step > span::before {
+  position: absolute;
+  left: 0;
+  margin: 0;
+}
+html.phone-preview-mode #app .spinal-primary .anaphylaxis-checklist { display: block; }
+html.phone-preview-mode #app .spinal-primary .anaphylaxis-line {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .spinal-primary .primary { margin: 14px 0 6px; }
+html.phone-preview-mode #app .spinal-primary .primary:first-child { margin-top: 0; }
+html.phone-preview-mode #app .spinal-primary .prompt,
+html.phone-preview-mode #app .spinal-primary .detail {
+  position: relative;
+  margin: 5px 0;
+  padding-left: 16px;
+}
+html.phone-preview-mode #app .spinal-primary .prompt::before,
+html.phone-preview-mode #app .spinal-primary .detail::before {
+  position: absolute;
+  left: 0;
+  margin-left: 0;
+}
+
+/* A compact, even rhythm for the hypoxia equipment check sequence. */
+html.phone-preview-mode #app .hypoxia-flow[data-tabbed] .hypoxia-check-chain {
+  gap: 0;
+  padding: 4px 12px 8px;
+}
+html.phone-preview-mode #app .hypoxia-flow[data-tabbed] .hypoxia-check-chain :is(h3, .hypoxia-check-item) {
+  margin: 0;
+  padding: 0;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: center;
+}
+html.phone-preview-mode #app .hypoxia-flow[data-tabbed] .hypoxia-check-chain h3::after,
+html.phone-preview-mode #app .hypoxia-flow[data-tabbed] .hypoxia-check-chain .hypoxia-down-arrow {
+  display: block;
+  margin: 8px 0;
+  padding: 0;
+  color: #0f47a1;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Keep spinal treatment actions unboxed and consistent with tab body text. */
+html.phone-preview-mode #app .spinal-treatment {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 12px;
+}
+html.phone-preview-mode #app .spinal-treatment :is(h3, p, .manual-case-link) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .spinal-treatment h3 { margin: 12px 0 6px; }
+html.phone-preview-mode #app .spinal-treatment > h3:first-child { margin-top: 0; }
+html.phone-preview-mode #app .spinal-treatment p { margin: 6px 0; }
+html.phone-preview-mode #app .spinal-treatment .spinal-arrow {
+  margin: 8px 0;
+  font-size: 24px;
+  line-height: 1;
+}
+html.phone-preview-mode #app .spinal-treatment .spinal-labs {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Shared heading bands and body sizing for spinal reference tabs. */
+html.phone-preview-mode #app .spinal-sheet :is(.spinal-diff-title, .spinal-dose-box > h3) {
+  margin: 0;
+  padding: 10px 14px;
+  border: 0;
+  background: #67a5d8;
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+}
+html.phone-preview-mode #app .spinal-dose-box > h3 span,
+html.phone-preview-mode #app .spinal-differential h4 {
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+html.phone-preview-mode #app .spinal-sheet :is(.spinal-differential li, .spinal-differential .manual-case-link, .spinal-dose-row, .spinal-dose-row b, .spinal-dose-row span) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}

@@ -1042,7 +1042,7 @@ function renderSlideCase(protocol) {
   const suspectLine = protocol.whenToSuspect[0] || protocol.summary;
 
   return `
-    <section class="anaphylaxis-sheet ${isAsystole ? "asystole-sheet" : ""} ${isBradycardia ? "bradycardia-sheet" : ""} ${isTachycardia ? "tachycardia-sheet" : ""}">
+    <section class="anaphylaxis-sheet ${protocol.id === "loss-of-access" ? "loss-access-sheet" : ""} ${isAsystole ? "asystole-sheet" : ""} ${isBradycardia ? "bradycardia-sheet" : ""} ${isTachycardia ? "tachycardia-sheet" : ""}">
       <div class="anaphylaxis-header">
         <div class="anaphylaxis-title-block">
           ${isAsystole ? `
@@ -1069,7 +1069,7 @@ function renderSlideCase(protocol) {
               ? renderAsystoleChecklist(isPeds)
               : isTachycardia
               ? renderTachycardiaChecklist(primarySection.items)
-              : renderSlideChecklist(primarySection.items, isAsystole ? linkifyAsystoleChecklist : escapeHtml)}
+              : renderSlideChecklist(primarySection.items, isAsystole ? linkifyAsystoleChecklist : (text) => protocol.id === "loss-of-access" ? escapeHtml(text).replace(/^(\d+)\s+/, "$1. ") : escapeHtml(text))}
           </div>
           ${inlineSections.map((section) => renderSlideInlineSection(section)).join("")}
           ${criticalChanges && !usesReferenceLayout ? renderSlideSection(criticalChanges, protocol.id) : ""}
@@ -1538,7 +1538,7 @@ function renderHypotensionCase(protocol) {
       <div class="hypotension-layout">
         <div class="hypotension-main">
           <div class="anaphylaxis-start-badge">START</div>
-          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, linkifyHypotensionChecklist)}</div>
+          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => linkifyHypotensionChecklist(text).replace(/^(\d+)\s+/, "$1. "))}</div>
 
         </div>
 
@@ -1556,7 +1556,7 @@ function renderHypotensionCase(protocol) {
         </aside>
           ${differential.length ? `
             <section class="hypotension-differential">
-              <h3>8 Differential Diagnosis</h3>
+              <h3>Differential Diagnosis</h3>
               <div class="hypotension-differential-groups">
                 ${differentialGroups.map((group) => `
                   <section class="hypotension-differential-group">
@@ -1626,10 +1626,10 @@ function renderHypoxiaCase(protocol) {
 
       <div class="hypoxia-flow">
         <section class="hypoxia-actions">
-          <div class="hypoxia-step"><b>1 Call for help and a code cart</b><span>Ask: “Who will be the crisis manager”?</span></div>
-          <div class="hypoxia-step"><b>2 Turn FiO<sub>2</sub> to 100% and turn off volatile anesthetics</b><span>Confirm inspired FiO<sub>2</sub> = 100% on gas analyzer</span><span>Confirm ETCO<sub>2</sub> and changes in capnography morphology</span></div>
-          <div class="hypoxia-step"><b>3 Hand ventilate to assess compliance</b></div>
-          <div class="hypoxia-step"><b>4 Listen to breath sounds</b></div>
+          <div class="hypoxia-step"><b>1. Call for help and a code cart</b><span>Ask: “Who will be the crisis manager”?</span></div>
+          <div class="hypoxia-step"><b>2. Turn FiO<sub>2</sub> to 100% and turn off volatile anesthetics</b><span>Confirm inspired FiO<sub>2</sub> = 100% on gas analyzer</span><span>Confirm ETCO<sub>2</sub> and changes in capnography morphology</span></div>
+          <div class="hypoxia-step"><b>3. Hand ventilate to assess compliance</b></div>
+          <div class="hypoxia-step"><b>4. Listen to breath sounds</b></div>
         </section>
 
         <section class="hypoxia-consider">
@@ -1710,11 +1710,11 @@ function renderLastCase(protocol) {
 
       <div class="last-layout">
         <div class="last-primary">
-          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, linkifyLastChecklist)}</div>
+          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => linkifyLastChecklist(text).replace(/^(\d+)\s+/, "$1. "))}</div>
         </div>
 
         <section class="last-therapy">
-          <div class="last-step"><b>8 Give Lipid emulsion 20% therapy</b>
+          <div class="last-step"><b>8. Give Lipid emulsion 20% therapy</b>
             <span>Bolus 1.5 ml/kg over 1 min</span>
             <span>Start continuous infusion</span>
             <span>Repeat bolus for persistent cardiovascular collapse</span>
@@ -1722,8 +1722,8 @@ function renderLastCase(protocol) {
             <span>Continue infusion for at least 10 min after stable vitals</span>
             <span>Max 10 ml/kg over first 30 min</span>
           </div>
-          <div class="last-step"><b>9 Post LAST events at</b><span><a class="last-external-link" href="https://lipidrescue.org/" target="_blank" rel="noopener noreferrer">www.lipidrescue.org</a></span></div>
-          <div class="last-step"><b>10 Report use of LIPID at</b><span><a class="last-external-link" href="https://www.lipidregistry.org/" target="_blank" rel="noopener noreferrer">www.lipidregistry.org</a></span></div>
+          <div class="last-step"><b>9. Post LAST events at</b><span><a class="last-external-link" href="https://lipidrescue.org/" target="_blank" rel="noopener noreferrer">www.lipidrescue.org</a></span></div>
+          <div class="last-step"><b>10. Report use of LIPID at</b><span><a class="last-external-link" href="https://www.lipidregistry.org/" target="_blank" rel="noopener noreferrer">www.lipidregistry.org</a></span></div>
         </section>
 
         <aside class="last-dose-stack">
@@ -1772,7 +1772,7 @@ function renderMentalStatusCase(protocol) {
       <div class="mental-layout">
         <div class="mental-primary">
           <div class="anaphylaxis-start-badge">START</div>
-          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist)}</div>
+          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => escapeHtml(text).replace(/^(\d+)\s+/, "$1. "))}</div>
         </div>
 
         <div class="mental-center-stack">
@@ -1854,13 +1854,13 @@ function renderMhCase(protocol) {
       <div class="mh-layout">
         <div class="mh-primary">
           <div class="anaphylaxis-start-badge">START</div>
-          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist)}</div>
+          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => escapeHtml(text).replace(/^(\d+)\s+/, "$1. "))}</div>
         </div>
 
         <div class="mh-center-stack">
           <section class="mh-followup">
-            <div class="mh-follow-step"><b>14 Consider drawing labs for transfer</b>${["Arterial blood gas", "Electrolytes", "Serum creatinine kinase", "Serum/urine myoglobin", "Coagulation profile"].map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</div>
-            <div class="mh-follow-step"><b>15 Initiate supportive care</b><span>Consider cooling patient if T &gt; 38.5C</span><span>Place Foley catheter, monitor urine output</span></div>
+            <div class="mh-follow-step"><b>14. Consider drawing labs for transfer</b>${["Arterial blood gas", "Electrolytes", "Serum creatinine kinase", "Serum/urine myoglobin", "Coagulation profile"].map((x) => `<span>${escapeHtml(x)}</span>`).join("")}</div>
+            <div class="mh-follow-step"><b>15. Initiate supportive care</b><span>Consider cooling patient if T &gt; 38.5C</span><span>Place Foley catheter, monitor urine output</span></div>
           </section>
           <section class="mh-trigger-box"><h3>TRIGGERING AGENTS</h3><div>Inhalational (volatile) anesthetics</div><div>Succinylcholine</div></section>
         </div>
@@ -1906,7 +1906,7 @@ function renderSpinalCase(protocol) {
       <div class="spinal-layout">
         <div class="spinal-primary">
           <div class="anaphylaxis-start-badge">START</div>
-          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist)}</div>
+          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => escapeHtml(text).replace(/^(\d+)\s+/, "$1. "))}</div>
           <section class="spinal-treatment">
             <h3>Treat hypotension</h3><div class="spinal-arrow">↓</div><p>Phenylephrine first line</p>
             <div class="spinal-arrow">↓</div><h3>Treat bradycardia</h3><div class="spinal-arrow">↓</div>
@@ -1941,7 +1941,7 @@ function renderSpinalCase(protocol) {
         </div>
 
         <aside class="spinal-dose-box">
-          <h3>DRUG DOSES <span>and treatments ADULT</span></h3>
+          <h3>DRUG Doses <span>and Treatments ADULT</span></h3>
           ${[
             ["Atropine", "0.5mg IV; max 3mg total"], ["Naloxone", "0.4-2mg IV/IM/SC, repeat every 3 min as necessary"],
             ["Flumazenil", "0.2mg IV, repeat as necessary"], ["Ephedrine", "5-25mg IV, repeat as necessary"],
@@ -2008,10 +2008,10 @@ function renderPostoperativeAirwayCase(protocol) {
         <div class="postop-left">
           <div class="anaphylaxis-start-badge">START</div>
           <div class="postop-actions">
-            <b>1 Call for help and a code cart</b>
-            <b>2 Check ABCs and consider CAB protocols</b>
-            <b>3 Call 911, consider sending the patient to the operating room</b>
-            <b>4 Determine patient disposition</b>
+            <b>1. Call for help and a code cart</b>
+            <b>2. Check ABCs and consider CAB protocols</b>
+            <b>3. Call 911, consider sending the patient to the operating room</b>
+            <b>4. Determine patient disposition</b>
           </div>
         </div>
         <section class="postop-diff-box">
@@ -2277,7 +2277,7 @@ function renderHemorrhageCase(protocol) {
         <div class="anaphylaxis-main">
           <div class="anaphylaxis-start-badge">START</div>
           <div class="anaphylaxis-main-box">
-            ${renderSlideChecklist(checklist)}
+            ${renderSlideChecklist(checklist, (text) => escapeHtml(text).replace(/^(\d+)\s+/, "$1. "))}
           </div>
         </div>
         <aside class="anaphylaxis-side">
@@ -2316,8 +2316,8 @@ function renderHypercapniaCase(protocol) {
           <div class="hypercapnia-flowchart-native" aria-label="Hypercapnia response flowchart">
             <section class="hyper-flow-start hyper-flow-card">
               <div class="vfvt-start">START</div>
-              <div class="hyper-flow-step">1 Call for help</div>
-              <div class="hyper-flow-step">2 Secure airway and ventilate</div>
+              <div class="hyper-flow-step">1. Call for help</div>
+              <div class="hyper-flow-step">2. Secure airway and ventilate</div>
               <div class="hyper-flow-detail">Ensure mechanical ventilation has adequate tidal volumes</div>
             </section>
 
@@ -3107,6 +3107,14 @@ function removeAppScriptLines(root) {
 // App only: Anaphylaxis drops its "Additional Considerations" block from STEPS.
 function removeAppAnaphylaxisConsiderations(root) {
   if (state.selectedProtocolId !== "allergies-anaphylaxis") return;
+  root.querySelector(".anaphylaxis-sheet")?.classList.add("anaphylaxis-consistent-type");
+  const checklist = root.querySelector(".anaphylaxis-main-box .anaphylaxis-checklist");
+  checklist?.classList.add("anaphylaxis-response-checklist");
+  checklist?.querySelectorAll(".anaphylaxis-line.primary").forEach((row) => {
+    const label = row.classList.contains("fluid-bolus-step") ? row.firstElementChild : row;
+    const text = [...label.childNodes].find((node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    if (text) text.textContent = text.textContent.replace(/^(\s*\d+)\s+/, "$1. ");
+  });
   const heading = [...root.querySelectorAll(".anaphylaxis-main-box .anaphylaxis-subhead")]
     .find((element) => element.textContent.trim() === "Additional Considerations");
   if (!heading) return;
@@ -3430,7 +3438,7 @@ function addSectionTabs(root) {
       first.textContent = first.textContent.slice(match[0].length);
       const number = document.createElement("span");
       number.className = "cied-step-number";
-      number.textContent = match[2];
+      number.textContent = `${match[2]}.`;
       const text = document.createElement("span");
       text.className = "cied-step-text";
       while (row.firstChild) text.appendChild(row.firstChild);
