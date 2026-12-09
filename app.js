@@ -3302,7 +3302,7 @@ const SIMPLE_SECTION_TAB_PAGES = {
   hemorrhage: {
     body: ".anaphylaxis-grid",
     steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
-    panels: [[".anaphylaxis-side .hemorrhage-hospital-box", "HOSPITAL"]]
+    panels: [[".anaphylaxis-side .hemorrhage-hospital-box", "SUGGESTIONS FOR HOSPITAL"]]
   },
   "difficult-airway": {
     body: ".app-flow-checklist",
