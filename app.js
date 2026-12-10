@@ -737,9 +737,11 @@ function renderSlideSectionContent(section, protocolId = "") {
       <section class="section-card tachy-during-card ${protocolId === "pals-tachycardia-unstable" ? "pals-tachy-during-card" : ""}">
         <div class="section-header">During resuscitation</div>
         <div class="tachy-during-body">
-          <b>Airway:</b><span>Assess and secure</span>
-          <b>Circulation:</b><span>Confirm adequate IV/IO access<br>Consider IV fluids wide open</span>
-          <b>Assign roles:</b><span>Airway, Vascular access, Timing, Code cart, documentation</span>
+          ${[
+            ["Airway:", ["Assess and secure"]],
+            ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open"]],
+            ["Assign roles:", ["Airway", "Vascular access", "Timing", "Code cart", "documentation"]]
+          ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
         </div>
       </section>
     `;
@@ -778,9 +780,11 @@ function renderSlideSectionContent(section, protocolId = "") {
       <section class="section-card asystole-during-card">
         <div class="section-header">During CPR</div>
         <div class="asystole-during-body">
-          <b>Airway:</b><span>Bag-mask sufficient (if ventilation adequate)</span>
-          <b>Circulation:</b><span>Confirm adequate IV/IO access<br>Consider IV fluids wide open<br>${peds ? "Consider ECMO if cardiac arrest &gt; 6min" : "Consider ECMO for select potentially reversible causes"}</span>
-          <b>Assign roles:</b><span>Chest compression, Airway, Vascular access, Timing,<br>cart, documentation</span>
+          ${[
+            ["Airway:", ["Bag-mask sufficient (if ventilation adequate)"]],
+            ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open", peds ? "Consider ECMO if cardiac arrest > 6min" : "Consider ECMO for select potentially reversible causes"]],
+            ["Assign roles:", ["Chest compression", "Airway", "Vascular access", "Timing", "cart", "documentation"]]
+          ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
         </div>
       </section>
     `;
@@ -791,9 +795,11 @@ function renderSlideSectionContent(section, protocolId = "") {
       <section class="section-card brady-during-card ${protocolId === "pals-bradycardia-unstable" ? "pals-brady-during-card" : ""}">
         <div class="section-header">During resuscitation</div>
         <div class="brady-during-body">
-          <b>Airway:</b><span>Assess and secure</span>
-          <b>Circulation:</b><span>Confirm adequate IV/IO access<br>Consider IV fluids wide open</span>
-          <b>Assign roles:</b><span>Airway, Vascular access, Timing,<br>Code cart, documentation</span>
+          ${[
+            ["Airway:", ["Assess and secure"]],
+            ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open"]],
+            ["Assign roles:", ["Airway", "Vascular access", "Timing", "Code cart", "documentation"]]
+          ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
         </div>
       </section>
     `;
@@ -929,12 +935,15 @@ function renderSlideSectionContent(section, protocolId = "") {
 
   if (/^Hs and Ts/i.test(section.title)) {
     const splitAt = Math.ceil(section.items.length / 2);
+    const renderCauses = (items) => ["acls-cardiac-arrest-asystole-pea", "pals-cardiac-arrest-asystole-pea"].includes(protocolId)
+      ? `<ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`
+      : items.map((item) => `<div>${escapeHtml(item)}</div>`).join("");
     return `
       <section class="section-card section-reference anaphylaxis-reference-table">
         <div class="section-header">${escapeHtml(section.title)}</div>
         <div class="section-body two-column-reference">
-          <div>${section.items.slice(0, splitAt).map((item) => `<div>${escapeHtml(item)}</div>`).join("")}</div>
-          <div>${section.items.slice(splitAt).map((item) => `<div>${escapeHtml(item)}</div>`).join("")}</div>
+          <div>${renderCauses(section.items.slice(0, splitAt))}</div>
+          <div>${renderCauses(section.items.slice(splitAt))}</div>
         </div>
       </section>
     `;
@@ -2442,17 +2451,21 @@ function renderVfVtCase(protocol) {
         <section class="vfvt-panel vfvt-causes">
           <h3>Hs and Ts: Reversible Causes</h3>
           <div class="vfvt-cause-grid">
-            <div>Hydrogen ions (acidosis)<br>Hyperkalemia<br>Hypothermia<br>Hypovolemia<br>Hypoxia${isPeds ? "<br>Hypoglycemia" : ""}</div>
-            <div>Tamponade (cardiac)<br>Tension pneumothorax<br>Thrombosis (coronary/pulmonary)<br>Toxin (local anesthetic, beta<br>blocker, calcium channel blocker)${isPeds ? "<br>Trauma (bleeding)" : ""}</div>
+            ${[
+              ["Hydrogen ions (acidosis)", "Hyperkalemia", "Hypothermia", "Hypovolemia", "Hypoxia", ...(isPeds ? ["Hypoglycemia"] : [])],
+              ["Tamponade (cardiac)", "Tension pneumothorax", "Thrombosis (coronary/pulmonary)", "Toxin (local anesthetic, beta blocker, calcium channel blocker)", ...(isPeds ? ["Trauma (bleeding)"] : [])]
+            ].map((group) => `<div><ul class="vfvt-cause-list">${group.map((cause) => `<li>${escapeHtml(cause)}</li>`).join("")}</ul></div>`).join("")}
           </div>
         </section>
 
         <section class="vfvt-panel vfvt-during">
           <h3>During CPR</h3>
           <div class="vfvt-panel-body vfvt-during-body">
-            <b>Airway:</b><span>Bag-mask sufficient (if ventilation adequate)</span>
-            <b>Circulation:</b><span>Confirm adequate IV/IO access<br>Consider IV fluids wide open<br>${isPeds ? "Consider ECMO if cardiac arrest &gt; 6min" : "Consider ECMO for select potentially reversible causes"}</span>
-            <b>Assign roles:</b><span>Chest compression, Airway, Vascular access, Timing,<br>Code cart, Documentation</span>
+            ${[
+              ["Airway:", ["Bag-mask sufficient (if ventilation adequate)"]],
+              ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open", isPeds ? "Consider ECMO if cardiac arrest > 6min" : "Consider ECMO for select potentially reversible causes"]],
+              ["Assign roles:", ["Chest compression", "Airway", "Vascular access", "Timing", "Code cart", "Documentation"]]
+            ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
           </div>
         </section>
       </div>

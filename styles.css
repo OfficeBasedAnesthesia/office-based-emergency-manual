@@ -5098,3 +5098,93 @@ html.phone-preview-mode #app .aspiration-sheet :is(.aspiration-step-number, .asp
   color: inherit;
   font: inherit;
 }
+
+/* Give adult reversible causes clear markers and aligned wrapped text. */
+#app .vfvt-cause-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app .vfvt-cause-list li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .vfvt-cause-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+}
+
+/* Distinguish the adult tachycardia resuscitation groups. */
+#app .manual-detail-page[data-protocol-category="acls"] .tachy-during-body {
+  row-gap: 14px;
+  column-gap: 14px;
+}
+
+/* Keep adult bradycardia resuscitation groups visually distinct. */
+#app .manual-detail-page[data-protocol-category="acls"] .brady-during-body {
+  row-gap: 14px;
+  column-gap: 14px;
+}
+
+/* Match the adult PEA/asystole CPR group dividers to VF/VT. */
+#app .manual-detail-page[data-protocol-category="acls"] .asystole-during-body > :nth-child(n + 3) {
+  border-top: 1px solid #c8c8c8;
+  margin-top: 4px;
+  padding-top: 6px;
+}
+
+/* Match adult bradycardia and tachycardia group dividers to VF/VT. */
+#app .manual-detail-page[data-protocol-category="acls"] :is(.brady-during-body, .tachy-during-body) > :nth-child(n + 3) {
+  border-top: 1px solid #c8c8c8;
+  margin-top: 4px;
+  padding-top: 6px;
+}
+
+/* Bridge the column gap so ACLS group dividers remain continuous. */
+#app .manual-detail-page[data-protocol-category="acls"] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) > b:nth-child(n + 3) {
+  position: relative;
+}
+#app .manual-detail-page[data-protocol-category="acls"] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) > b:nth-child(n + 3)::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 100%;
+  width: 8px;
+  border-top: 1px solid #c8c8c8;
+}
+#app .manual-detail-page[data-protocol-category="acls"] :is(.brady-during-body, .tachy-during-body) > b:nth-child(n + 3)::after {
+  width: 14px;
+}
+
+#app .manual-detail-page[data-protocol-category="acls"] .asystole-during-body > b:nth-child(n + 3)::after {
+  width: 10px;
+}
+
+/* Use the same clear CPR and resuscitation groups throughout PALS. */
+#app .manual-detail-page[data-protocol-category="pals"] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) {
+  row-gap: 12px;
+  column-gap: 14px;
+}
+#app .manual-detail-page[data-protocol-category="pals"] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) > :nth-child(n + 3) {
+  border-top: 1px solid #c8c8c8;
+  margin-top: 4px;
+  padding-top: 6px;
+}
+#app .manual-detail-page[data-protocol-category="pals"] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) > b:nth-child(n + 3) {
+  position: relative;
+}
+#app .manual-detail-page[data-protocol-category="pals"] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) > b:nth-child(n + 3)::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 100%;
+  width: 14px;
+  border-top: 1px solid #c8c8c8;
+}
