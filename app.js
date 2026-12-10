@@ -2728,6 +2728,13 @@ function render() {
     bindSectionLinks(app);
   }
   linkPhoneNumbers(app);
+  if (phonePreviewMode && state.route === "categories") {
+    applyAppShortTitle(app);
+    alignAppTabRow(app);
+    // Some tab rows are added a moment later (protocol-tabs.js), so line up again then.
+    requestAnimationFrame(() => alignAppTabRow(app));
+    setTimeout(() => alignAppTabRow(app), 150);
+  }
 
   app.querySelectorAll("[data-toggle-favorite]").forEach((element) => {
     element.addEventListener("click", () => {
@@ -3125,6 +3132,40 @@ function removeAppAnaphylaxisConsiderations(root) {
     next = following;
   }
   heading.remove();
+}
+
+// App only: shorter titles for the 4 protocols whose titles wrap to 2-3 lines,
+// so every tab row can sit at the same spot.
+const APP_SHORT_TITLES = {
+  "mental-status-change-postoperative-cognitive-dysfunction": "Mental status change",
+  "embolism-fat-venous-pulmonary": "Embolism",
+  "hypotension-adult-ped-dosing": "Hypotension",
+  "spinal-anesthesia-adverse-events": "Spinal anesthesia events"
+};
+
+function applyAppShortTitle(root) {
+  const title = APP_SHORT_TITLES[state.selectedProtocolId];
+  const heading = root.querySelector(".manual-detail-page > :last-child h2");
+  if (title && heading) heading.textContent = title;
+}
+
+// App only: the tab row starts the same distance below the Back/Favorite buttons
+// on every protocol. Shorter title areas get extra space under the description.
+const APP_TAB_ROW_OFFSET = 105;
+
+function alignAppTabRow(root) {
+  const bar = [...root.querySelectorAll(".section-tabs, .protocol-section-tabs")].find((element) => element.offsetParent);
+  const toolbar = root.querySelector(".protocol-navigation-toolbar");
+  const heading = root.querySelector(".manual-detail-page > :last-child h2");
+  const header = heading?.closest("header, .anaphylaxis-header, .vfvt-context-header");
+  if (!bar || !toolbar || !header) return;
+  if (header.dataset.basePaddingBottom === undefined) {
+    header.dataset.basePaddingBottom = String(parseFloat(getComputedStyle(header).paddingBottom) || 0);
+  }
+  const base = Number(header.dataset.basePaddingBottom);
+  header.style.paddingBottom = `${base}px`;
+  const extra = APP_TAB_ROW_OFFSET - (bar.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom);
+  if (extra > 0) header.style.paddingBottom = `${base + extra}px`;
 }
 
 // Phone numbers on protocol pages become tap-to-call links (911, MH hotline,

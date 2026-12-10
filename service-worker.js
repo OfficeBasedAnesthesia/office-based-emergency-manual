@@ -1,11 +1,11 @@
-const CACHE_NAME = "oba-emergency-manual-v62";
+const CACHE_NAME = "oba-emergency-manual-v63";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./pdf-viewer.html",
-  "./styles.css?v=20261208-layouts",
+  "./styles.css?v=20261209-tab-row",
   "./data.js?v=16",
-  "./app.js?v=20261208-hospital-label",
+  "./app.js?v=20261209-tab-row",
   "./profile.css?v=16",
   "./profile-sync.js?v=3",
   "./profile.js?v=10",
