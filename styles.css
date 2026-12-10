@@ -5006,3 +5006,8 @@ html.phone-preview-mode #app .spinal-sheet :is(.spinal-differential li, .spinal-
   font-size: .9rem;
   line-height: 1.4;
 }
+
+/* App only: no category/population line above the title, so every title area starts the same way. */
+html.phone-preview-mode .manual-detail-page .manual-section-kicker {
+  display: none !important;
+}
