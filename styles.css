@@ -5011,3 +5011,18 @@ html.phone-preview-mode #app .spinal-sheet :is(.spinal-differential li, .spinal-
 html.phone-preview-mode .manual-detail-page .manual-section-kicker {
   display: none !important;
 }
+
+/* Match hypoxia considerations to the shared tab body size. */
+html.phone-preview-mode #app .hypoxia-consider li {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+/* Frame the equipment check flowchart with square corners and no row lines. */
+html.phone-preview-mode #app .hypoxia-flow[data-tabbed] .hypoxia-check-chain {
+  padding: 16px 14px;
+  border: 1px solid #b9c9dc;
+  border-radius: 0;
+  background: #fff;
+}
