@@ -5069,3 +5069,32 @@ html.phone-preview-mode #app .hypoxia-flow[data-tabbed] .hypoxia-check-chain {
 #app .manual-detail-page[data-protocol-category="critical-events"] h3:not(.spinal-treatment h3, .hypoxia-check-chain h3) {
   padding: 10px 14px;
 }
+
+/* Match Aspiration steps to the other Critical Events checklists. */
+html.phone-preview-mode #app .aspiration-sheet .anaphylaxis-main-box {
+  padding: 0 12px;
+}
+html.phone-preview-mode #app .aspiration-sheet .anaphylaxis-checklist {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+}
+html.phone-preview-mode #app .aspiration-sheet .anaphylaxis-line.primary {
+  display: block;
+  margin: 0;
+  padding: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+html.phone-preview-mode #app .aspiration-sheet :is(.aspiration-step-number, .aspiration-step-text) {
+  display: inline;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
