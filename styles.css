@@ -5026,3 +5026,46 @@ html.phone-preview-mode #app .hypoxia-flow[data-tabbed] .hypoxia-check-chain {
   border-radius: 0;
   background: #fff;
 }
+
+/* Use the ACLS blue sampled from the supplied screenshot for every ACLS section heading band. */
+#app .manual-detail-page[data-protocol-category="acls"] :is(
+  .section-header,
+  .anaphylaxis-critical-header,
+  .vfvt-panel > h3,
+  .vfvt-antiarrhythmics-heading,
+  .asystole-drug-group > h4,
+  .subsection-title,
+  .bradycardia-sheet .anaphylaxis-drug-card .drug-row:nth-child(4)
+) {
+  background: #235f8f;
+  color: #fff;
+}
+
+/* Use the PALS category green sampled from the supplied screenshot consistently for pediatric heading bands. */
+#app .manual-detail-page[data-protocol-category="pals"] :is(
+  .section-header,
+  .anaphylaxis-critical-header,
+  .vfvt-panel > h3,
+  .vfvt-antiarrhythmics-heading,
+  .asystole-drug-group > h4,
+  .subsection-title,
+  .pals-brady-overdose > h4
+) {
+  background: #2f7a68;
+  color: #fff;
+}
+
+/* Match Critical Events section bands to the supplied category red. */
+#app .manual-detail-page[data-protocol-category="critical-events"] :is(
+  .section-header,
+  .anaphylaxis-critical-header,
+  h3:not(.spinal-treatment h3, .hypoxia-check-chain h3),
+  .asystole-drug-group > h4,
+  .subsection-title
+) {
+  background: #c24b44 !important;
+  color: #fff !important;
+}
+#app .manual-detail-page[data-protocol-category="critical-events"] h3:not(.spinal-treatment h3, .hypoxia-check-chain h3) {
+  padding: 10px 14px;
+}

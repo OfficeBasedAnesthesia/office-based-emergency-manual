@@ -1347,7 +1347,7 @@ function renderCategories() {
     : (isPhoneLayout() ? 'data-category-back="protocols"' : 'data-route="home"');
   recordRecentProtocol(state.selectedProtocolId);
   app.innerHTML = `
-    <div class="page-columns manual-detail-page ${isWideManual ? "wide-manual-page" : ""} ${isVfVt ? "vfvt-page" : ""}">
+    <div class="page-columns manual-detail-page ${isWideManual ? "wide-manual-page" : ""} ${isVfVt ? "vfvt-page" : ""}" data-protocol-category="${escapeHtml(protocols.find((protocol) => protocol.id === state.selectedProtocolId)?.category || "")}">
       <aside class="sidebar-stack">
         <section class="card">
           <h2>Categories</h2>
