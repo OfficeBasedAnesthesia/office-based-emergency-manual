@@ -715,9 +715,11 @@ function renderSlideSectionContent(section, protocolId = "") {
       ${peds ? `<section class="section-card pals-treatment-card">
         <div class="section-header">CONDITION with pulse PEDS TREATMENT</div>
         <div class="pals-treatment-grid">
-          <div><b>Narrow Complex,<br>regular</b><p>Adenosine: 0.1-0.3mg/kg IV push (1st dose 6mg max, 2nd dose 12mg max)</p></div>
-          <div><b>Wide complex,<br>regular</b><p>Amiodarone: 5mg/kg IV over 20-60min<br>Procainamide: 15mg/kg IV over 30-60min<br>Lidocaine: 1mg/kg IV</p></div>
-          <div><b>Torsades de Pointes</b><p>MgSO4: 25-50 mg/kg/dose<br>Lidocaine: 1mg/kg IV<br>NaBicarb<br>Temp pacing → CHKLST 7</p></div>
+          ${[
+            ["Narrow Complex, regular:", ["Adenosine: 0.1-0.3mg/kg IV push (1st dose 6mg max, 2nd dose 12mg max)"]],
+            ["Wide complex, regular:", ["Amiodarone: 5mg/kg IV over 20-60min", "Procainamide: 15mg/kg IV over 30-60min", "Lidocaine: 1mg/kg IV"]],
+            ["Torsades de Pointes:", ["MgSO4: 25-50 mg/kg/dose", "Lidocaine: 1mg/kg IV", "NaBicarb", "Temp pacing → CHKLST 7"]]
+          ].map(([label, items]) => `<div><b>${escapeHtml(label)}</b><ul class="vfvt-dose-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></div>`).join("")}
         </div>
       </section>` : ""}
       <section class="anaphylaxis-critical tachy-critical-card">
@@ -725,8 +727,8 @@ function renderSlideSectionContent(section, protocolId = "") {
         <div class="tachy-critical-body">
           <p>If cardioversion required but unable to synchronize shock, use<br>HIGH-ENERGY unsynchronized shocks</p>
           <h4>If cardiac arrest:</h4>
-          <div class="tachy-arrest-row"><b>VF/VT</b><span>Go to <button class="manual-case-link" type="button" data-open-protocol="${peds ? "pals-cardiac-arrest-vf-vt" : "acls-cardiac-arrest-vf-vt"}">CHKLST ${peds ? "5" : "1"}-VF/VT</button></span></div>
-          <div class="tachy-arrest-row"><b>Asystole/PEA</b><span>Go to <button class="manual-case-link" type="button" data-open-protocol="${peds ? "pals-cardiac-arrest-asystole-pea" : "acls-cardiac-arrest-asystole-pea"}">CHKLST ${peds ? "6" : "2"}-Asystole/PEA</button></span></div>
+          <div class="tachy-arrest-row"><b>VF/VT:</b><span>Go to <button class="manual-case-link" type="button" data-open-protocol="${peds ? "pals-cardiac-arrest-vf-vt" : "acls-cardiac-arrest-vf-vt"}">CHKLST ${peds ? "5" : "1"}-VF/VT</button></span></div>
+          <div class="tachy-arrest-row"><b>Asystole/PEA:</b><span>Go to <button class="manual-case-link" type="button" data-open-protocol="${peds ? "pals-cardiac-arrest-asystole-pea" : "acls-cardiac-arrest-asystole-pea"}">CHKLST ${peds ? "6" : "2"}-Asystole/PEA</button></span></div>
         </div>
       </section>
     `;
@@ -749,26 +751,27 @@ function renderSlideSectionContent(section, protocolId = "") {
 
   if (["acls-cardiac-arrest-asystole-pea", "pals-cardiac-arrest-asystole-pea"].includes(protocolId) && tone === "drug") {
     const peds = protocolId === "pals-cardiac-arrest-asystole-pea";
+    const doseInstructions = (items) => `<ul class="vfvt-dose-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
     const toxin = section.subSections?.find((item) => item.title === "TOXIN Treatments");
     const hyperkalemia = section.subSections?.find((item) => item.title === "HYPERKALEMIA treatment");
     return `
       <section class="section-card section-drug anaphylaxis-drug-card asystole-drug-table ${peds ? "pals-asystole-drug-table" : ""}">
         <div class="section-header">${escapeHtml(section.title)}</div>
         <div class="asystole-drug-body">
-          <div class="asystole-drug-row"><b>Epinephrine:</b><span>${peds ? "10 MICROgrams IV" : "1mg IV"}, repeat every 3-5 min</span></div>
+          <div class="asystole-drug-row"><b>Epinephrine:</b><span>${doseInstructions([`${peds ? "10 MICROgrams IV" : "1mg IV"}, repeat every 3-5 min`])}</span></div>
           <div class="asystole-drug-group">
             <h4>${escapeHtml(toxin?.title || "TOXIN Treatments")}</h4>
-            <div class="asystole-drug-row"><b>Local Anesthetic</b><span>Intralipid 1.5ml/kg bolus, repeat for persistent asystole<br><span class="asystole-indent">Start 0.25-0.5ml/kg/min; 30-60min if refractory hypotension</span></span></div>
-            <div class="asystole-drug-row"><b>Beta-blocker</b><span>Glucagon 2-4mg IV push</span></div>
-            ${peds ? "" : `<div class="asystole-drug-row"><b>Ca chan blocker</b><span>Ca chloride 1g IV push</span></div>`}
+            <div class="asystole-drug-row"><b>Local Anesthetic:</b><span>${doseInstructions(["Intralipid 1.5ml/kg bolus, repeat for persistent asystole", "Start 0.25-0.5ml/kg/min; 30-60min if refractory hypotension"])}</span></div>
+            <div class="asystole-drug-row"><b>Beta-blocker:</b><span>${doseInstructions(["Glucagon 2-4mg IV push"])}</span></div>
+            ${peds ? "" : `<div class="asystole-drug-row"><b>Ca chan blocker:</b><span>${doseInstructions(["Ca chloride 1g IV push"])}</span></div>`}
           </div>
-          <div class="asystole-drug-row separated"><b>Bicarbonate</b><span>1-2mEq/kg, slow IV push; max 50mEq</span></div>
+          <div class="asystole-drug-row separated"><b>Bicarbonate:</b><span>${doseInstructions(["1-2mEq/kg, slow IV push; max 50mEq"])}</span></div>
           <div class="asystole-drug-group">
             <h4>${escapeHtml(hyperkalemia?.title || "HYPERKALEMIA treatment")}</h4>
-            <div class="asystole-drug-row"><b>1. Ca gluconate</b><span>${peds ? "60" : "30"}mg/kg IV, max 3000mg</span></div>
-            <div class="asystole-drug-row"><b class="asystole-or">--- or ---<br>Ca chloride</b><span><br>${peds ? "20" : "10"}mg/kg IV, max 2000mg</span></div>
+            <div class="asystole-drug-row"><b>Ca gluconate:</b><span>${doseInstructions([`${peds ? "60" : "30"}mg/kg IV, max 3000mg`])}</span></div>
+            <div class="asystole-dose-alternative">--- or ---</div><div class="asystole-drug-row"><b>Ca chloride:</b><span>${doseInstructions([`${peds ? "20" : "10"}mg/kg IV, max 2000mg`])}</span></div>
           </div>
-          <div class="asystole-drug-row separated"><b>2. Insulin</b><span>${peds ? "0.1 units/kg IV with Dextrose 0.25-1g/kg" : "10 units regular IV with 1-2 amps D50W"}</span></div>
+          <div class="asystole-drug-row separated"><b>Insulin:</b><span>${doseInstructions([peds ? "0.1 units/kg IV with Dextrose 0.25-1g/kg" : "10 units regular IV with 1-2 amps D50W"])}</span></div>
         </div>
       </section>
     `;
@@ -810,13 +813,13 @@ function renderSlideSectionContent(section, protocolId = "") {
       <section class="section-card pals-brady-drug-card">
         <div class="section-header">Drug Doses and Treatments PEDS</div>
         <div class="pals-brady-drug-body">
-          <div class="pals-brady-dose-row"><b>Atropine</b><span>0.01-0.2mg/kg IV; max 3mg total</span></div>
-          <div class="pals-brady-dose-row"><b>Epinephrine</b><span>10 MICROgram/kg IV</span></div>
+          <div class="pals-brady-dose-row"><b>Atropine:</b><span><ul class="vfvt-dose-list"><li>0.01-0.2mg/kg IV; max 3mg total</li></ul></span></div>
+          <div class="pals-brady-dose-row"><b>Epinephrine:</b><span><ul class="vfvt-dose-list"><li>10 MICROgram/kg IV</li></ul></span></div>
           <div class="pals-brady-overdose">
             <h4>Overdose Treatments</h4>
-            <div class="pals-brady-dose-row"><b>Ca chan blocker</b><span>Ca chloride 10-20mg IV push</span></div>
+            <div class="pals-brady-dose-row"><b>Ca chan blocker:</b><span><ul class="vfvt-dose-list"><li>Ca chloride 10-20mg IV push</li></ul></span></div>
             <div class="pals-brady-or">--- or ---</div>
-            <div class="pals-brady-indent">Ca gluconate 50mg/kg IV<br>If ineffective, then Glucagon at above doses</div>
+            <div class="pals-brady-dose-row"><b>Ca gluconate:</b><span><ul class="vfvt-dose-list"><li>50mg/kg IV<ul class="pals-dose-sublist"><li>If ineffective, then Glucagon at above doses</li></ul></li></ul></span></div>
           </div>
         </div>
       </section>
@@ -827,18 +830,26 @@ function renderSlideSectionContent(section, protocolId = "") {
     const heading = protocolId === "acls-bradycardia-unstable"
       ? section.title.replace("DOSES", "doses")
       : section.title;
+    const renderDrugRows = (items) => protocolId !== "acls-bradycardia-unstable"
+      ? drugRowsForSlide(items)
+      : items.map((item) => {
+          const match = normalizeDrugItem(item).match(/^(Atropine|Epinephrine|Dopamine|Beta-blocker|Ca chan blocker):?\s+(.+)$/i);
+          return match
+            ? `<div class="drug-row"><div class="drug-value" style="grid-column:1 / -1"><b>${escapeHtml(match[1])}:</b> <span class="brady-dose-marker" aria-hidden="true">›</span> <span class="brady-dose-text">${escapeHtml(match[2])}</span></div></div>`
+            : drugRowsForSlide([item]);
+        }).join("");
     return `
       <section class="section-card section-${tone} ${extraClass}">
         <div class="section-header">${escapeHtml(heading)}</div>
         <div class="section-body">
           <div class="drug-table">
-            ${drugRowsForSlide(section.items)}
+            ${renderDrugRows(section.items)}
           </div>
           ${(section.subSections || []).map((subSection) => `
             <div class="subsection">
               <h4 class="subsection-title">${escapeHtml(subSection.title)}</h4>
               <div class="drug-table">
-                ${drugRowsForSlide(subSection.items)}
+                ${renderDrugRows(subSection.items)}
               </div>
             </div>
           `).join("")}
@@ -877,8 +888,8 @@ function renderSlideSectionContent(section, protocolId = "") {
         <section class="anaphylaxis-critical tachy-critical-card">
           <div class="anaphylaxis-critical-header">Critical CHANGES</div>
           <div class="tachy-critical-body">
-            <p>If PEA develops (no pulse)</p>
-            <div class="pals-pea-link"><span aria-hidden="true">•</span><span>Go to <button class="manual-case-link" type="button" data-open-protocol="pals-cardiac-arrest-asystole-pea">CHKLST 6-Asystole/PEA</button></span></div>
+            <p>If PEA develops (no pulse):</p>
+            <div class="pals-pea-link"><span aria-hidden="true">›</span><span>Go to <button class="manual-case-link" type="button" data-open-protocol="pals-cardiac-arrest-asystole-pea">CHKLST 6-Asystole/PEA</button></span></div>
           </div>
         </section>
       `;
@@ -982,7 +993,7 @@ function renderSlideInlineSection(section) {
         <div class="section-header">${escapeHtml(section.title)}</div>
         <div class="brady-pacing-body">
           ${numberedItems.map((item, index) => `
-            <div class="brady-pacing-row"><b>${index + 1}.</b><span>${escapeHtml(item)}</span></div>
+            <div class="brady-pacing-row"><b>${index + 1}.</b><span>${escapeHtml(item.replace(/^Confirm effective capture$/, "Confirm effective capture:"))}</span></div>
           `).join("")}
           <div class="brady-capture-details">
             ${captureDetails.map((item) => {
@@ -2432,10 +2443,10 @@ function renderVfVtCase(protocol) {
         <section class="vfvt-panel vfvt-drugs">
           <h3>Drug doses <span>and treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
           <div class="vfvt-panel-body">
-            <div class="vfvt-dose-row"><b>Epinephrine:</b><span>${isPeds ? "10 MICROgrams IV" : "1mg IV"}, repeat every 3-5 min</span></div>
+            <div class="vfvt-dose-row"><b>Epinephrine:</b><span>${isPeds ? `<ul class="vfvt-dose-list"><li>10 MICROgrams IV, repeat every 3-5 min</li></ul>` : `<ul class="vfvt-dose-list"><li>1mg IV, repeat every 3-5 min</li></ul>`}</span></div>
             <div class="vfvt-subtitle vfvt-antiarrhythmics-heading">ANTIARRHYTHMICS</div>
-            <div class="vfvt-dose-row"><b>Amiodarone:</b><span>${isPeds ? "1st and 2nd dose: 5mg/kg bolus" : "1<sup>st</sup> dose: 300mg/IV/IO<br>2<sup>nd</sup> dose: 150mg/IV/IO"}</span></div>
-            ${isPeds ? `<div class="vfvt-dose-row"><b>Lidocaine:</b><span>1mg/kg bolus</span></div>` : `<div class="vfvt-dose-row"><b>Magnesium:</b><span>1 to 2 g IV/IO for TdP</span></div>`}
+            <div class="vfvt-dose-row"><b>Amiodarone:</b><span>${isPeds ? `<ul class="vfvt-dose-list"><li>1st and 2nd dose: 5mg/kg bolus</li></ul>` : `<ul class="vfvt-dose-list"><li>1<sup>st</sup> dose: 300mg/IV/IO</li><li>2<sup>nd</sup> dose: 150mg/IV/IO</li></ul>`}</span></div>
+            ${isPeds ? `<div class="vfvt-dose-row"><b>Lidocaine:</b><span><ul class="vfvt-dose-list"><li>1mg/kg bolus</li></ul></span></div>` : `<div class="vfvt-dose-row"><b>Magnesium:</b><span><ul class="vfvt-dose-list"><li>1 to 2 g IV/IO for TdP</li></ul></span></div>`}
           </div>
         </section>
 

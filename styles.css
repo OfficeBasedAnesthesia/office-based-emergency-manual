@@ -5188,3 +5188,245 @@ html.phone-preview-mode #app .aspiration-sheet :is(.aspiration-step-number, .asp
   width: 14px;
   border-top: 1px solid #c8c8c8;
 }
+
+/* Keep adult VF/VT drug instructions easy to scan and doses clearly paired. */
+#app .manual-detail-page[data-protocol-category="acls"] .vfvt-drugs .vfvt-dose-row {
+  margin: 0;
+  padding: 8px 0;
+  align-items: start;
+  column-gap: 12px;
+  line-height: 1.4;
+}
+#app .vfvt-dose-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app .vfvt-dose-list li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font: inherit;
+}
+#app .vfvt-dose-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+}
+
+/* Separate adult PEA/asystole dose instructions without separating labels from doses. */
+#app .manual-detail-page[data-protocol-category="acls"] .asystole-drug-row {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  column-gap: 12px;
+  align-items: start;
+  line-height: 1.4;
+}
+#app .asystole-dose-alternative {
+  margin: 0;
+  padding: 0 14px;
+  color: #4e5f79;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+/* Indent capture checks beneath the pacing confirmation instruction. */
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .brady-capture-details {
+  margin-left: 48px;
+  display: grid;
+  gap: 6px;
+}
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .brady-capture-details > div {
+  position: relative;
+  padding-left: 16px;
+  line-height: 1.4;
+}
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .brady-capture-details > div::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+}
+
+/* Use chevrons and open spacing for adult bradycardia drug entries. */
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-row {
+  border-bottom: 0;
+}
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-row:not(:nth-child(4)) {
+  position: relative;
+  padding: 7px 0 7px 16px;
+  line-height: 1.4;
+}
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-row:not(:nth-child(4))::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  color: #8b98a8;
+}
+
+/* Emphasize only the adult bradycardia drug labels, not the doses. */
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-row:not(:nth-child(4)) .drug-value {
+  font-weight: 400;
+}
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-value > b {
+  font-weight: 700;
+}
+
+/* Place bradycardia dose markers after each bold label and colon. */
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-row:not(:nth-child(4)) {
+  padding-left: 0;
+}
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-row:not(:nth-child(4))::before {
+  content: none;
+}
+#app .brady-dose-marker {
+  margin: 0 6px;
+  color: #8b98a8;
+  font-weight: 400;
+}
+
+/* Align drug labels, chevrons, and doses across both bradycardia sections. */
+#app .manual-detail-page[data-protocol-category="acls"] .bradycardia-sheet .anaphylaxis-drug-card .drug-row:not(:nth-child(4)) .drug-value {
+  display: grid;
+  grid-template-columns: 124px 10px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: start;
+}
+#app .bradycardia-sheet .brady-dose-marker {
+  margin: 0;
+}
+#app .bradycardia-sheet .brady-dose-text {
+  min-width: 0;
+  font-weight: 400;
+}
+
+/* Align adult tachycardia arrest labels with their checklist actions. */
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .tachy-arrest-row {
+  align-items: start;
+  column-gap: 12px;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .tachy-arrest-row > span {
+  position: relative;
+  padding-left: 16px;
+}
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .tachy-arrest-row > span::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+}
+
+/* Underline checklist text rather than the full wrapped button width. */
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .tachy-arrest-row .manual-case-link {
+  border-bottom: 0;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Align pediatric VF/VT drug labels and dose markers with readable spacing. */
+#app .manual-detail-page[data-protocol-category="pals"] .vfvt-drugs .vfvt-dose-row {
+  grid-template-columns: 95px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: start;
+  margin: 0;
+  padding: 10px 0;
+  line-height: 1.4;
+}
+
+/* Align pediatric asystole drug labels and chevrons across every section. */
+#app .manual-detail-page[data-protocol-category="pals"] .asystole-drug-row {
+  grid-template-columns: 118px minmax(0, 1fr);
+  column-gap: 12px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  align-items: start;
+  line-height: 1.4;
+}
+#app .pals-asystole-drug-table .asystole-drug-row > span {
+  font-weight: 400;
+}
+
+/* Match the PALS age/heart-rate header to the other pediatric tabs. */
+#app .manual-detail-page[data-protocol-category="pals"] .pals-heart-rate-grid > b {
+  background: #2f7a68;
+  color: #fff;
+}
+
+/* Keep pediatric bradycardia labels, markers, and doses in consistent columns. */
+#app .pals-brady-drug-card .pals-brady-dose-row {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr) !important;
+  gap: 12px;
+  align-items: start;
+  padding: 10px 14px;
+  line-height: 1.4;
+}
+#app .pals-brady-drug-card .pals-brady-dose-row > span {
+  font-weight: 400;
+}
+#app .pals-brady-drug-card .pals-brady-overdose {
+  padding: 0;
+}
+#app .pals-brady-drug-card .pals-brady-overdose h4 {
+  margin: 0;
+  padding: 6px 14px;
+}
+#app .pals-brady-drug-card .pals-brady-or {
+  margin: 0;
+  padding: 0 14px 0 144px;
+  font-size: .9rem;
+  color: #4e5f79;
+}
+
+/* Show the calcium follow-up as a subordinate bullet. */
+#app .pals-dose-sublist {
+  display: block;
+  margin: 6px 0 0;
+  padding: 0 0 0 16px;
+  list-style: disc outside;
+}
+#app .vfvt-dose-list .pals-dose-sublist > li {
+  position: static;
+  padding: 0;
+  margin: 0;
+}
+#app .vfvt-dose-list .pals-dose-sublist > li::before {
+  content: none;
+}
+#app .pals-dose-sublist > li::marker {
+  color: #8b98a8;
+  font-size: .75em;
+}
+
+/* Pair pediatric tachycardia conditions with aligned treatment lists. */
+#app .pals-treatment-card .pals-treatment-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+#app .pals-treatment-card .pals-treatment-grid > div {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+  padding: 14px;
+  border: 0;
+  line-height: 1.4;
+}
+#app .pals-treatment-card .pals-treatment-grid > div + div {
+  border-top: 1px solid #dce5ef;
+}
+#app .pals-treatment-card .vfvt-dose-list {
+  gap: 8px;
+}
+
+/* Keep adult asystole drug entries open between treatment rows. */
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .asystole-drug-table .asystole-drug-row.separated {
+  border-top: 0;
+}
