@@ -2913,7 +2913,7 @@ function appShortTachycardiaSteps(isPeds) {
     isPeds
       ? prompt(`If no pulse: go to ${appShortStepsLink("pals-cardiac-arrest-asystole-pea", "CHKLST 6-Asystole/PEA")}`)
       : prompt(`If wide complex, irregular: treat as VF, go to ${appShortStepsLink("acls-cardiac-arrest-vf-vt", "CHKLST 1-VF/VT")}`),
-    isPeds ? prompt(`If pulse: see ${appShortStepsTabLink("TREAT", "treatment")}`) : "",
+    isPeds ? prompt(`If pulse: see ${appShortStepsTabLink("TREATMENT", "treatment")}`) : "",
     prompt("Otherwise continue to step 4"),
     primary("4 Prepare for immediate synchronized cardioversion"),
     detail("Sedate conscious patients unless rapid deterioration"),
@@ -3032,7 +3032,6 @@ function appFlowChecklist(id) {
       primary("1. Recognize signs of an emergency"),
       primary("2. Initiate Facility Transfer Protocol"),
       primary("3. Designated person calls 911"),
-      prompt("EMT should arrive within 10 min (prior transfer agreement)"),
       primary("4. OBA anesthesia provider stays primary provider"),
       primary("5. Implement emergent transfer plan"),
       prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, labs, ECG"),
@@ -3277,7 +3276,7 @@ const sectionTabLabels = [
   ["section-drug", "DRUGS"],
   ["pals-brady-drug-card", "DRUGS"],
   ["pals-heart-rate-card", "HR"],
-  ["pals-treatment-card", "TREAT"],
+  ["pals-treatment-card", "TREATMENT"],
   ["vfvt-defib", "DEFIB"],
   ["vfvt-causes", "H&Ts"],
   ["anaphylaxis-reference-table", "H&Ts"],
