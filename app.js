@@ -3032,7 +3032,6 @@ function appFlowChecklist(id) {
       primary("1. Recognize signs of an emergency"),
       primary("2. Initiate Facility Transfer Protocol"),
       primary("3. Designated person calls 911"),
-      prompt("EMT should arrive within 10 min (prior transfer agreement)"),
       primary("4. OBA anesthesia provider stays primary provider"),
       primary("5. Implement emergent transfer plan"),
       prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, labs, ECG"),
