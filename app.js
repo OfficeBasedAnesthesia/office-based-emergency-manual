@@ -2191,21 +2191,21 @@ function renderEmbolismCase(protocol) {
         <div class="embolism-main">
           <section class="embolism-box embolism-initial">
             <div class="vfvt-start">START</div>
-            <div class="embolism-step"><strong>1 Call for help and a code cart</strong></div>
+            <div class="embolism-step"><strong>1. Call for help and a code cart</strong></div>
             <div class="embolism-substep">Ask: “Who will be the crisis manager?”</div>
             <div class="embolism-substep">Call: “Initiate Transfer Protocol”</div>
-            <div class="embolism-step"><strong>2 Turn FiO<sub>2</sub> to 100%,</strong> bag-mask ventilate</div>
-            <div class="embolism-step"><strong>3 Turn off nitrous oxide and volatile anesthetics</strong></div>
-            <div class="embolism-step"><strong>4 Secure airway,</strong> confirm adequate ventilation</div>
-            <div class="embolism-step"><strong>5 Monitor vitals</strong></div>
+            <div class="embolism-step"><strong>2. Turn FiO<sub>2</sub> to 100%,</strong> bag-mask ventilate</div>
+            <div class="embolism-step"><strong>3. Turn off nitrous oxide and volatile anesthetics</strong></div>
+            <div class="embolism-step"><strong>4. Secure airway,</strong> confirm adequate ventilation</div>
+            <div class="embolism-step"><strong>5. Monitor vitals</strong></div>
             <div class="embolism-substep">BP, O<sub>2</sub>, pulse</div>
           </section>
 
-          <div class="embolism-choice-label">Choose the suspected embolism type</div>
+          <div class="embolism-choice-label">Choose the suspected embolism type:</div>
           <div class="embolism-types">
             <section class="embolism-type-card">
               <h3>Venous/air embolism</h3>
-              <ul>
+              <ul class="vfvt-cause-list">
                 <li>Find source and stop entry of air, including open venous lines</li>
                 <li>Ask surgeon to irrigate wound with saline</li>
                 <li>Turn off all sources of pressurized air (laparoscopy, endoscopy)</li>
@@ -2216,7 +2216,7 @@ function renderEmbolismCase(protocol) {
             <section class="embolism-type-card">
               <h3>Pulmonary embolism</h3>
               <div class="embolism-ecg">ECG <strong>S1Q3T3</strong></div>
-              <ul>
+              <ul class="vfvt-cause-list">
                 <li>Identify risk factors: neoplasm, immobility, lack of anticoagulation</li>
                 <li>Use vasopressors (norepinephrine) to improve RV function and maintain BP; titrate to effect</li>
                 <li>Support airway</li>
@@ -2225,7 +2225,7 @@ function renderEmbolismCase(protocol) {
             </section>
             <section class="embolism-type-card">
               <h3>Fat embolism</h3>
-              <ul>
+              <ul class="vfvt-cause-list">
                 <li>Look for petechial rash, fever, tachycardia, and tachypnea</li>
                 <li>Ask surgeon to irrigate wound with saline</li>
                 <li>Maintain adequate BP while avoiding volume overload</li>
@@ -2235,10 +2235,10 @@ function renderEmbolismCase(protocol) {
           </div>
 
           <section class="embolism-box embolism-followup">
-            <div class="embolism-step"><strong>6 If hypotensive, give IV fluids</strong></div>
+            <div class="embolism-step"><strong>6. If hypotensive, give IV fluids</strong></div>
             <div class="embolism-substep">If severe, give vasopressors</div>
             <div class="embolism-substep"><button class="manual-case-link" type="button" data-open-protocol="hypotension-adult-ped-dosing">Go to CHKLST 19-HYPOTENSION</button></div>
-            <div class="embolism-step"><strong>7 Consider</strong></div>
+            <div class="embolism-step"><strong>7. Consider</strong></div>
             <div class="embolism-substep">Left lateral decubitus positioning</div>
             <div class="embolism-substep">TEE, CT, and anticoagulation during transfer sign-out</div>
           </section>
@@ -2248,18 +2248,22 @@ function renderEmbolismCase(protocol) {
           <section class="vfvt-panel vfvt-drugs">
             <h3>Drug doses and treatments ADULT</h3>
             <div class="vfvt-panel-body">
-              <div class="vfvt-subtitle">Anticoagulant treatment for acute PE</div>
-              <div class="embolism-treatment"><strong>IV UFH, TPA alteplase:</strong> Suggest to 911/ambulance as treatment.</div>
+              <div class="embolism-treatment">
+                <ul class="embolism-treatment-list">
+                  <li>Anticoagulant treatment for acute PE</li>
+                  <li>IV UFH, TPA alteplase: Suggest to 911/ambulance as treatment.</li>
+                </ul>
+              </div>
             </div>
           </section>
           <section class="vfvt-panel embolism-critical-panel">
             <h3>Critical CHANGES</h3>
             <div class="vfvt-panel-body">
               <p>If PEA develops (no pulse):</p>
-              <ul>
+              <ul class="vfvt-cause-list">
                 <li>Start CPR</li>
-                <li><strong>Adults:</strong> <button class="manual-case-link" type="button" data-open-protocol="acls-cardiac-arrest-asystole-pea">CHKLST 2-Asystole/PEA</button></li>
-                <li><strong>Peds:</strong> <button class="manual-case-link" type="button" data-open-protocol="pals-cardiac-arrest-asystole-pea">CHKLST 6-Asystole/PEA</button></li>
+                <li>Adults: <button class="manual-case-link" type="button" data-open-protocol="acls-cardiac-arrest-asystole-pea">CHKLST 2-Asystole/PEA</button></li>
+                <li>Peds: <button class="manual-case-link" type="button" data-open-protocol="pals-cardiac-arrest-asystole-pea">CHKLST 6-Asystole/PEA</button></li>
               </ul>
             </div>
           </section>
@@ -2378,7 +2382,7 @@ function renderHypercapniaCase(protocol) {
           </div>
         </div>
         <aside class="section-card section-reference hypercapnia-differential">
-          <div class="section-header">Differential</div>
+          <div class="section-header">Differential Diagnosis</div>
           <div class="section-body">
             ${differential.map((item) => `<div class="anaphylaxis-line prompt">${escapeHtml(item)}</div>`).join("")}
           </div>
@@ -3067,9 +3071,9 @@ function appDifficultAirwayConsider() {
     <section class="section-card section-reference app-flow-consider">
       <div class="section-header">Consider (once ventilation is adequate)</div>
       <div class="anaphylaxis-checklist app-flow-consider-body">
-        <div class="anaphylaxis-line primary">Awakening patient or other means to secure airway</div>
+        <div class="anaphylaxis-line primary">Awakening patient or other means to secure airway:</div>
         ${["LMA or face mask for duration of operation", "Video laryngoscope", "LMA as conduit to intubation", "Spontaneous ventilation", "Different blades", "Intubating stylet", "Light wand", "Fiberoptic intubation", "Retrograde intubation", "Blind oral/nasal intubation"].map(line).join("")}
-        <div class="anaphylaxis-line primary">If awakening patient, try</div>
+        <div class="anaphylaxis-line primary">If awakening patient, try:</div>
         ${["Awake intubation", "Regional or local for procedure", "Canceling the case"].map(line).join("")}
       </div>
     </section>`;

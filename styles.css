@@ -5430,3 +5430,91 @@ html.phone-preview-mode #app .aspiration-sheet :is(.aspiration-step-number, .asp
 #app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .asystole-drug-table .asystole-drug-row.separated {
   border-top: 0;
 }
+
+/* Match the embolism checklists to the other unboxed steps. */
+#app .embolism-initial,
+#app .embolism-followup {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+#app .embolism-initial .embolism-step,
+#app .embolism-followup .embolism-step {
+  margin: 12px 0 0;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .embolism-initial .embolism-step:first-of-type,
+#app .embolism-followup .embolism-step:first-of-type {
+  margin-top: 0;
+}
+#app .embolism-initial .embolism-substep,
+#app .embolism-followup .embolism-substep {
+  margin-top: 4px;
+  padding-left: 17px;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+/* Keep embolism treatment copy consistent with the steps body. */
+#app .embolism-case-wrap .vfvt-drugs .vfvt-subtitle,
+#app .embolism-treatment {
+  color: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .embolism-treatment { padding-top: 0; font-weight: 400; }
+#app .embolism-treatment-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app .embolism-treatment-list li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font-size: inherit;
+  line-height: inherit;
+}
+#app .embolism-treatment-list li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+}
+#app .embolism-treatment p { margin: 12px 0 0; }
+
+/* Match the embolism Critical tab to the other body copy. */
+#app .embolism-critical-panel .vfvt-panel-body,
+#app .embolism-critical-panel .vfvt-panel-body p,
+#app .embolism-critical-panel .vfvt-panel-body li,
+#app .embolism-critical-panel .manual-case-link {
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#app .embolism-critical-panel .vfvt-cause-list {
+  margin: 0;
+  padding: 0;
+}
+
+/* Match all embolism section headings to the ACLS section heading size. */
+#app .embolism-case-wrap .vfvt-panel > h3,
+#app .embolism-case-wrap .embolism-type-card > h3 {
+  font-size: 1rem;
+  line-height: 1.08;
+}
+
+/* Use the shared chevrons for every embolism type checklist. */
+#app .embolism-type-card .vfvt-cause-list {
+  margin: 0;
+  padding: 12px 14px;
+}
+
+#app .hypercapnia-differential > .section-header {
+  font-size: 1rem;
+  line-height: 1.08;
+}
