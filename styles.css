@@ -5518,3 +5518,46 @@ html.phone-preview-mode #app .aspiration-sheet :is(.aspiration-step-number, .asp
   font-size: 1rem;
   line-height: 1.08;
 }
+
+/* App only: decision-tree choices (Difficult airway) */
+.app-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+
+.app-choice-q {
+  grid-column: 1 / -1;
+  color: #5b6b85;
+  font: 700 13px Arial, Helvetica, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.app-choice > button {
+  padding: 12px 8px;
+  border: 1.5px solid;
+  border-radius: 10px;
+  background: #fff;
+  font: 700 14px Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.app-choice > .app-choice-yes { border-color: #2e7d4f; color: #2e7d4f; }
+.app-choice > .app-choice-no { border-color: #b3261e; color: #b3261e; }
+.app-choice > .app-choice-yes.on { background: #2e7d4f; color: #fff; }
+.app-choice > .app-choice-no.on { background: #b3261e; color: #fff; }
+
+.app-choice > .app-branch {
+  grid-column: 1 / -1;
+  animation: app-branch-in 0.18s ease-out;
+}
+
+.app-choice > .app-branch[hidden] {
+  display: none !important;
+}
+
+@keyframes app-branch-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}

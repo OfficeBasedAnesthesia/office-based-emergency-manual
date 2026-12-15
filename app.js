@@ -2746,6 +2746,7 @@ function render() {
     removeAppAnaphylaxisConsiderations(app);
     if (state.route === "categories" && app.querySelector(".manual-detail-page")) {
       applyAppFlowChecklist(app);
+      bindAppChoiceTrees(app);
       applyAppShortDescription(app);
     }
     removeAppScriptLines(app);
@@ -3002,18 +3003,7 @@ function appFlowChecklist(id) {
       primary("2 Call for airway cart and video laryngoscope"),
       primary("3 Turn FiO<sub>2</sub> to 100%, bag mask ventilate"),
       primary("4 Confirm adequate ventilation"),
-      prompt(`Adequate: see ${appShortStepsTabLink("CONSIDER", "options to secure airway")}`),
-      primary("5 If ventilation NOT adequate"),
-      prompt("<b>Optimize:</b> reposition, oral/nasal airway, two-handed mask"),
-      prompt("<b>Check equipment:</b> 100% O<sub>2</sub>, capnography, circuit integrity"),
-      prompt("Re-check ventilation"),
-      primary("6 If still NOT adequate"),
-      prompt("Place LMA/supraglottic device or try video laryngoscope intubation"),
-      prompt("Consider trach (if available): prep neck, call code airway (tracheostomy kit, surgeon)"),
-      prompt("Re-check ventilation"),
-      primary("7 Still NOT adequate"),
-      prompt("<b>Surgical airway</b>"),
-      warn("Mandatory transfer")
+      appDifficultAirwayTree()
     ],
     "transfer-of-care-mh-patient": [
       primary("1. Recognize suspected MH"),
@@ -3053,6 +3043,72 @@ function appFlowChecklist(id) {
   return lists[id] ? lists[id].join("") : "";
 }
 
+// App only: Difficult airway after step 4 is a decision tree. Tap "Adequate" or
+// "NOT adequate" and only the matching section opens; re-check questions follow.
+function appDifficultAirwayTree() {
+  const primary = (text) => `<div class="anaphylaxis-line primary">${text}</div>`;
+  const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
+  const warn = (text) => `<div class="anaphylaxis-line prompt app-flow-warning">${text}</div>`;
+  const choice = (question, yesLabel, noLabel, yesBranch, noBranch) => `
+    <div class="app-choice">
+      <div class="app-choice-q">${question}</div>
+      <button type="button" class="app-choice-yes">${yesLabel}</button>
+      <button type="button" class="app-choice-no">${noLabel}</button>
+      <div class="app-branch app-branch-yes" hidden>${yesBranch}</div>
+      <div class="app-branch app-branch-no" hidden>${noBranch}</div>
+    </div>`;
+  const secure = [
+    primary("If ventilation adequate: secure the airway"),
+    prompt("Video laryngoscope, LMA (alone or as conduit to intubation), fiberoptic"),
+    prompt("Different blade or intubating stylet"),
+    prompt("Or wake patient: awake intubation, regional/local, or cancel case")
+  ].join("");
+  const surgical = [
+    primary("Still NOT adequate"),
+    prompt("<b>Surgical airway</b>"),
+    warn("Mandatory transfer")
+  ].join("");
+  const supraglottic = [
+    primary("If still NOT adequate"),
+    prompt("Place LMA/supraglottic device or try video laryngoscope intubation"),
+    prompt("Consider trach (if available): prep neck, call code airway (tracheostomy kit, surgeon)"),
+    choice("Re-check ventilation", "Adequate", "Still NOT adequate", secure, surgical)
+  ].join("");
+  const optimize = [
+    primary("If ventilation NOT adequate"),
+    prompt("<b>Optimize:</b> reposition, oral/nasal airway, two-handed mask"),
+    prompt("<b>Check equipment:</b> 100% O<sub>2</sub>, capnography, circuit integrity"),
+    choice("Re-check ventilation", "Adequate", "Still NOT adequate", secure, supraglottic)
+  ].join("");
+  return choice("Is ventilation adequate?", "Adequate", "NOT adequate", secure, optimize);
+}
+
+function bindAppChoiceTrees(root) {
+  root.querySelectorAll(".app-choice").forEach((box) => {
+    const yes = box.querySelector(":scope > .app-choice-yes");
+    const no = box.querySelector(":scope > .app-choice-no");
+    const yesBranch = box.querySelector(":scope > .app-branch-yes");
+    const noBranch = box.querySelector(":scope > .app-branch-no");
+    const closeBelow = (branch) => {
+      branch.hidden = true;
+      branch.querySelectorAll(".app-choice-yes, .app-choice-no").forEach((button) => button.classList.remove("on"));
+      branch.querySelectorAll(".app-branch").forEach((inner) => { inner.hidden = true; });
+    };
+    const pick = (button, branch) => {
+      const turningOn = !button.classList.contains("on");
+      [yes, no].forEach((other) => other.classList.remove("on"));
+      closeBelow(yesBranch);
+      closeBelow(noBranch);
+      if (turningOn) {
+        button.classList.add("on");
+        branch.hidden = false;
+      }
+    };
+    yes.addEventListener("click", () => pick(yes, yesBranch));
+    no.addEventListener("click", () => pick(no, noBranch));
+  });
+}
+
 function applyAppFlowChecklist(root) {
   const id = state.selectedProtocolId;
   const html = appFlowChecklist(id);
@@ -3065,7 +3121,6 @@ function applyAppFlowChecklist(root) {
     <div class="app-flow-checklist ${["fire-airway-or-surroundings", "evacuation", "loss-of-power", "loss-of-oxygen", "workplace-violence"].includes(id) ? "emergency-protocol-checklist" : ""}" data-protocol-id="${escapeHtml(id)}">
       <div class="anaphylaxis-start-badge">START</div>
       <div class="anaphylaxis-main-box"><div class="anaphylaxis-checklist">${html}</div></div>
-      ${id === "difficult-airway" ? appDifficultAirwayConsider() : ""}
     </div>`);
 }
 
@@ -3387,11 +3442,6 @@ const SIMPLE_SECTION_TAB_PAGES = {
     body: ".anaphylaxis-grid",
     steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
     panels: [[".anaphylaxis-side .hemorrhage-hospital-box", "SUGGESTIONS FOR HOSPITAL"]]
-  },
-  "difficult-airway": {
-    body: ".app-flow-checklist",
-    steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
-    panels: [[".app-flow-consider", "CONSIDER"]]
   },
   hypercapnia: {
     body: ".hypercapnia-layout",
