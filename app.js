@@ -2758,10 +2758,17 @@ function render() {
   linkPhoneNumbers(app);
   if (phonePreviewMode && state.route === "categories") {
     applyAppShortTitle(app);
+    moveAppDrugsTabSecond(app);
     alignAppTabRow(app);
-    // Some tab rows are added a moment later (protocol-tabs.js), so line up again then.
-    requestAnimationFrame(() => alignAppTabRow(app));
-    setTimeout(() => alignAppTabRow(app), 150);
+    // Some tab rows are added a moment later (protocol-tabs.js), so fix them up again then.
+    requestAnimationFrame(() => {
+      moveAppDrugsTabSecond(app);
+      alignAppTabRow(app);
+    });
+    setTimeout(() => {
+      moveAppDrugsTabSecond(app);
+      alignAppTabRow(app);
+    }, 150);
   }
 
   app.querySelectorAll("[data-toggle-favorite]").forEach((element) => {
@@ -3175,6 +3182,16 @@ function applyAppShortTitle(root) {
   const title = APP_SHORT_TITLES[state.selectedProtocolId];
   const heading = root.querySelector(".manual-detail-page > :last-child h2");
   if (title && heading) heading.textContent = title;
+}
+
+// App only: the drugs tab (DRUGS, or "Rx") always sits right after the first tab.
+function moveAppDrugsTabSecond(root) {
+  const bar = [...root.querySelectorAll(".section-tabs, .protocol-section-tabs")].find((element) => element.offsetParent);
+  if (!bar) return;
+  const buttons = [...bar.querySelectorAll("button")];
+  const drugs = buttons.find((button) => /^(drugs|rx)$/i.test(button.textContent.trim()));
+  if (!drugs || buttons.indexOf(drugs) <= 1) return;
+  buttons[0].after(drugs);
 }
 
 // App only: the tab row starts the same distance below the Back/Favorite buttons
