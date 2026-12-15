@@ -77,7 +77,7 @@ window.protocols = [
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
       "Consider ECMO for select potentially reversible causes",
-      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation Shockable pulseless cardiac arrest"
+      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation Shockable pulseless cardiac arrest"
     ],
     "rawSections": [
       {
@@ -156,7 +156,7 @@ window.protocols = [
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
           "Consider ECMO for select potentially reversible causes",
-          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation Shockable pulseless cardiac arrest"
+          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation Shockable pulseless cardiac arrest"
         ]
       }
     ],
@@ -237,7 +237,7 @@ window.protocols = [
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
       "Consider ECMO for select potentially reversible causes",
-      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation",
+      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation",
       "Non-shockable pulseless cardiac arrest"
     ],
     "rawSections": [
@@ -315,7 +315,7 @@ window.protocols = [
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
           "Consider ECMO for select potentially reversible causes",
-          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation",
+          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation",
           "Non-shockable pulseless cardiac arrest"
         ]
       }
@@ -371,7 +371,7 @@ window.protocols = [
       "Airway: Assess and secure",
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
-      "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+      "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
       "HR < 50 with hypotension, acute heart failure, ischemic chest pain, or acutely altered mental status",
       "TRANSCUTANEOUS pacing instructions",
       "Place pacing electrodes on front and back",
@@ -422,7 +422,7 @@ window.protocols = [
           "Airway: Assess and secure",
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
-          "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+          "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
           "HR < 50 with hypotension, acute heart failure, ischemic chest pain, or acutely altered mental status"
         ]
       },
@@ -507,7 +507,7 @@ window.protocols = [
       "Airway: Assess and secure",
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
-      "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+      "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
       "Persistent tachycardia with hypotension, shock, ischemic chest pain, or acutely altered mental status",
       "Critical CHANGES",
       "If cardioversion required but unable to synchronize shock, use HIGH-ENERGY unsynchronized shocks",
@@ -558,7 +558,7 @@ window.protocols = [
           "Airway: Assess and secure",
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
-          "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+          "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
           "Persistent tachycardia with hypotension, shock, ischemic chest pain, or acutely altered mental status"
         ]
       },
@@ -651,7 +651,7 @@ window.protocols = [
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
       "Consider ECMO if cardiac arrest > 6min",
-      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation Shockable pulseless cardiac arrest"
+      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation Shockable pulseless cardiac arrest"
     ],
     "rawSections": [
       {
@@ -731,7 +731,7 @@ window.protocols = [
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
           "Consider ECMO if cardiac arrest > 6min",
-          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation Shockable pulseless cardiac arrest"
+          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation Shockable pulseless cardiac arrest"
         ]
       }
     ],
@@ -812,7 +812,7 @@ window.protocols = [
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
       "Consider ECMO if cardiac arrest > 6min",
-      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation",
+      "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation",
       "Non-shockable pulseless cardiac arrest"
     ],
     "rawSections": [
@@ -890,7 +890,7 @@ window.protocols = [
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
           "Consider ECMO if cardiac arrest > 6min",
-          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code cart, documentation",
+          "Assign roles: Chest compression, Airway, Vascular access, Timing, Code Cart, Documentation",
           "Non-shockable pulseless cardiac arrest"
         ]
       }
@@ -946,7 +946,7 @@ window.protocols = [
       "Airway: Assess and secure",
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
-      "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+      "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
       "Bradycardia with hypotension, acute heart failure, ischemic chest pain, or acutely altered mental status",
       "TRANSCUTANEOUS pacing instructions",
       "Place pacing electrodes on front and back",
@@ -1004,7 +1004,7 @@ window.protocols = [
           "Airway: Assess and secure",
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
-          "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+          "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
           "Bradycardia with hypotension, acute heart failure, ischemic chest pain, or acutely altered mental status"
         ]
       },
@@ -1095,7 +1095,7 @@ window.protocols = [
       "Airway: Assess and secure",
       "Circulation: Confirm adequate IV/IO access",
       "Consider IV fluids wide open",
-      "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+      "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
       "Persistent tachycardia with hypotension, shock, ischemic chest pain, or acutely altered mental status",
       "Critical CHANGES",
       "If cardioversion required but unable to synchronize shock, use HIGH-ENERGY unsynchronized shocks",
@@ -1157,7 +1157,7 @@ window.protocols = [
           "Airway: Assess and secure",
           "Circulation: Confirm adequate IV/IO access",
           "Consider IV fluids wide open",
-          "Assign roles: Airway, Vascular access, Timing, Code cart, documentation",
+          "Assign roles: Airway, Vascular access, Timing, Code Cart, Documentation",
           "Persistent tachycardia with hypotension, shock, ischemic chest pain, or acutely altered mental status"
         ]
       },

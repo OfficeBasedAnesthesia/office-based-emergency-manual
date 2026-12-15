@@ -742,7 +742,7 @@ function renderSlideSectionContent(section, protocolId = "") {
           ${[
             ["Airway:", ["Assess and secure"]],
             ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open"]],
-            ["Assign roles:", ["Airway", "Vascular access", "Timing", "Code cart", "documentation"]]
+            ["Assign roles:", ["Airway", "Vascular access", "Timing", "Code Cart", "Documentation"]]
           ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
         </div>
       </section>
@@ -786,7 +786,7 @@ function renderSlideSectionContent(section, protocolId = "") {
           ${[
             ["Airway:", ["Bag-mask sufficient (if ventilation adequate)"]],
             ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open", peds ? "Consider ECMO if cardiac arrest > 6min" : "Consider ECMO for select potentially reversible causes"]],
-            ["Assign roles:", ["Chest compression", "Airway", "Vascular access", "Timing", "cart", "documentation"]]
+            ["Assign roles:", ["Chest compression", "Airway", "Vascular access", "Timing", "Code Cart", "Documentation"]]
           ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
         </div>
       </section>
@@ -801,7 +801,7 @@ function renderSlideSectionContent(section, protocolId = "") {
           ${[
             ["Airway:", ["Assess and secure"]],
             ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open"]],
-            ["Assign roles:", ["Airway", "Vascular access", "Timing", "Code cart", "documentation"]]
+            ["Assign roles:", ["Airway", "Vascular access", "Timing", "Code Cart", "Documentation"]]
           ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
         </div>
       </section>
@@ -2479,7 +2479,7 @@ function renderVfVtCase(protocol) {
             ${[
               ["Airway:", ["Bag-mask sufficient (if ventilation adequate)"]],
               ["Circulation:", ["Confirm adequate IV/IO access", "Consider IV fluids wide open", isPeds ? "Consider ECMO if cardiac arrest > 6min" : "Consider ECMO for select potentially reversible causes"]],
-              ["Assign roles:", ["Chest compression", "Airway", "Vascular access", "Timing", "Code cart", "Documentation"]]
+              ["Assign roles:", ["Chest compression", "Airway", "Vascular access", "Timing", "Code Cart", "Documentation"]]
             ].map(([label, items]) => `<b>${label}</b><span><ul class="vfvt-cause-list">${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul></span>`).join("")}
           </div>
         </section>
@@ -2758,10 +2758,17 @@ function render() {
   linkPhoneNumbers(app);
   if (phonePreviewMode && state.route === "categories") {
     applyAppShortTitle(app);
+    moveAppDrugsTabSecond(app);
     alignAppTabRow(app);
-    // Some tab rows are added a moment later (protocol-tabs.js), so line up again then.
-    requestAnimationFrame(() => alignAppTabRow(app));
-    setTimeout(() => alignAppTabRow(app), 150);
+    // Some tab rows are added a moment later (protocol-tabs.js), so fix them up again then.
+    requestAnimationFrame(() => {
+      moveAppDrugsTabSecond(app);
+      alignAppTabRow(app);
+    });
+    setTimeout(() => {
+      moveAppDrugsTabSecond(app);
+      alignAppTabRow(app);
+    }, 150);
   }
 
   app.querySelectorAll("[data-toggle-favorite]").forEach((element) => {
@@ -3177,6 +3184,16 @@ function applyAppShortTitle(root) {
   if (title && heading) heading.textContent = title;
 }
 
+// App only: the drugs tab (DRUGS, or "Rx") always sits right after the first tab.
+function moveAppDrugsTabSecond(root) {
+  const bar = [...root.querySelectorAll(".section-tabs, .protocol-section-tabs")].find((element) => element.offsetParent);
+  if (!bar) return;
+  const buttons = [...bar.querySelectorAll("button")];
+  const drugs = buttons.find((button) => /^(drugs|rx)$/i.test(button.textContent.trim()));
+  if (!drugs || buttons.indexOf(drugs) <= 1) return;
+  buttons[0].after(drugs);
+}
+
 // App only: the tab row starts the same distance below the Back/Favorite buttons
 // on every protocol. Shorter title areas get extra space under the description.
 const APP_TAB_ROW_OFFSET = 105;
@@ -3438,8 +3455,9 @@ function addSimpleSectionTabs(root) {
         parent.classList.remove("section-tab-hidden");
       }
     });
-    bar.querySelectorAll(".section-tab").forEach((button, buttonIndex) => {
-      const active = buttonIndex === index;
+    // Match by each button's own tab number (buttons can be reordered, e.g. DRUGS moved second).
+    bar.querySelectorAll(".section-tab").forEach((button) => {
+      const active = Number(button.dataset.sectionTab) === index;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -3600,8 +3618,9 @@ function addSectionTabs(root) {
       if (tabs[index].parts.includes(column)) return column.classList.remove("section-tab-hidden");
       column.classList.toggle("section-tab-hidden", !tabs[index].parts.some((part) => column.contains(part)));
     });
-    bar.querySelectorAll(".section-tab").forEach((button, buttonIndex) => {
-      const active = buttonIndex === index;
+    // Match by each button's own tab number (buttons can be reordered, e.g. DRUGS moved second).
+    bar.querySelectorAll(".section-tab").forEach((button) => {
+      const active = Number(button.dataset.sectionTab) === index;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
