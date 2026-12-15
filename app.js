@@ -3035,8 +3035,7 @@ function appFlowChecklist(id) {
       primary("4. OBA anesthesia provider stays primary provider"),
       primary("5. Implement emergent transfer plan"),
       prompt("Send vitals, temperature, ETCO<sub>2</sub> trends, labs, ECG"),
-      primary("6. Notify receiving facility (RHCF)"),
-      prompt("Anesthesia provider and receiving physician plan post-resuscitation care")
+      primary("6. Notify receiving facility (RHCF)")
     ],
     evacuation: [
       primary("1 Call for help"),
