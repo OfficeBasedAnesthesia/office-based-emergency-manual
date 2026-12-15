@@ -3455,8 +3455,9 @@ function addSimpleSectionTabs(root) {
         parent.classList.remove("section-tab-hidden");
       }
     });
-    bar.querySelectorAll(".section-tab").forEach((button, buttonIndex) => {
-      const active = buttonIndex === index;
+    // Match by each button's own tab number (buttons can be reordered, e.g. DRUGS moved second).
+    bar.querySelectorAll(".section-tab").forEach((button) => {
+      const active = Number(button.dataset.sectionTab) === index;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -3617,8 +3618,9 @@ function addSectionTabs(root) {
       if (tabs[index].parts.includes(column)) return column.classList.remove("section-tab-hidden");
       column.classList.toggle("section-tab-hidden", !tabs[index].parts.some((part) => column.contains(part)));
     });
-    bar.querySelectorAll(".section-tab").forEach((button, buttonIndex) => {
-      const active = buttonIndex === index;
+    // Match by each button's own tab number (buttons can be reordered, e.g. DRUGS moved second).
+    bar.querySelectorAll(".section-tab").forEach((button) => {
+      const active = Number(button.dataset.sectionTab) === index;
       button.classList.toggle("active", active);
       button.setAttribute("aria-pressed", String(active));
     });
