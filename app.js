@@ -3002,16 +3002,20 @@ function appFlowChecklist(id) {
       primary("2 Call for airway cart and video laryngoscope"),
       primary("3 Turn FiO<sub>2</sub> to 100%, bag mask ventilate"),
       primary("4 Confirm adequate ventilation"),
-      prompt(`Adequate: see ${appShortStepsTabLink("CONSIDER", "options to secure airway")}`),
-      primary("5 If ventilation NOT adequate"),
+      prompt("Adequate: go to step 5. NOT adequate: go to step 6"),
+      primary("5 If ventilation adequate: secure the airway"),
+      prompt("Video laryngoscope, LMA (alone or as conduit to intubation), fiberoptic"),
+      prompt("Different blade or intubating stylet"),
+      prompt("Or wake patient: awake intubation, regional/local, or cancel case"),
+      primary("6 If ventilation NOT adequate"),
       prompt("<b>Optimize:</b> reposition, oral/nasal airway, two-handed mask"),
       prompt("<b>Check equipment:</b> 100% O<sub>2</sub>, capnography, circuit integrity"),
       prompt("Re-check ventilation"),
-      primary("6 If still NOT adequate"),
+      primary("7 If still NOT adequate"),
       prompt("Place LMA/supraglottic device or try video laryngoscope intubation"),
       prompt("Consider trach (if available): prep neck, call code airway (tracheostomy kit, surgeon)"),
       prompt("Re-check ventilation"),
-      primary("7 Still NOT adequate"),
+      primary("8 Still NOT adequate"),
       prompt("<b>Surgical airway</b>"),
       warn("Mandatory transfer")
     ],
@@ -3065,7 +3069,6 @@ function applyAppFlowChecklist(root) {
     <div class="app-flow-checklist ${["fire-airway-or-surroundings", "evacuation", "loss-of-power", "loss-of-oxygen", "workplace-violence"].includes(id) ? "emergency-protocol-checklist" : ""}" data-protocol-id="${escapeHtml(id)}">
       <div class="anaphylaxis-start-badge">START</div>
       <div class="anaphylaxis-main-box"><div class="anaphylaxis-checklist">${html}</div></div>
-      ${id === "difficult-airway" ? appDifficultAirwayConsider() : ""}
     </div>`);
 }
 
@@ -3387,11 +3390,6 @@ const SIMPLE_SECTION_TAB_PAGES = {
     body: ".anaphylaxis-grid",
     steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
     panels: [[".anaphylaxis-side .hemorrhage-hospital-box", "SUGGESTIONS FOR HOSPITAL"]]
-  },
-  "difficult-airway": {
-    body: ".app-flow-checklist",
-    steps: [".anaphylaxis-start-badge", ".anaphylaxis-main-box"],
-    panels: [[".app-flow-consider", "CONSIDER"]]
   },
   hypercapnia: {
     body: ".hypercapnia-layout",
