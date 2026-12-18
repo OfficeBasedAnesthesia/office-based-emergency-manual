@@ -2730,6 +2730,31 @@ function renderAppManual() {
     </div>
   `;
   app.querySelector(".app-pdf-back").addEventListener("click", () => goBackInApp());
+  bindManualDownload(app.querySelector(".app-pdf-download"));
+}
+
+// iPhone home-screen apps ignore normal downloads and just open the PDF.
+// Instead, hand the file to the phone's share sheet ("Save to Files", "Books", AirDrop...).
+// The file is fetched ahead of time so the tap opens the sheet instantly.
+let manualPdfFile = null;
+function bindManualDownload(link) {
+  if (!link || !navigator.canShare) return;
+  const url = link.getAttribute("href");
+  const ready = manualPdfFile
+    ? Promise.resolve(manualPdfFile)
+    : fetch(url)
+        .then((response) => response.blob())
+        .then((blob) => {
+          manualPdfFile = new File([blob], "Office-Based-Emergency-Manual.pdf", { type: "application/pdf" });
+          return manualPdfFile;
+        })
+        .catch(() => null);
+  link.addEventListener("click", (event) => {
+    if (!manualPdfFile || !navigator.canShare({ files: [manualPdfFile] })) return;
+    event.preventDefault();
+    navigator.share({ files: [manualPdfFile], title: "Office-Based Emergency Manual" }).catch(() => {});
+  });
+  ready.then(() => {});
 }
 
 function renderManual() {
