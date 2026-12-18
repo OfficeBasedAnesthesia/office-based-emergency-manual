@@ -5665,3 +5665,5 @@ html.phone-preview-mode .app-pdf-bar > span { flex: 1; min-width: 0; text-align:
 html.phone-preview-mode .app-pdf-download { white-space: nowrap; padding: 8px 10px; font-size: 0.9rem; background: #0f47a1; color: #fff; border-color: #0f47a1; }
 html.phone-preview-mode .app-pdf-back { white-space: nowrap; }
 @media (max-width: 359px) { html.phone-preview-mode .app-pdf-bar > span { display: none; } }
+html.phone-preview-mode .app-pdf-bar > span { text-align: center; padding-right: 90px; }
+@media (max-width: 359px) { html.phone-preview-mode .app-pdf-bar > span { display: block !important; } }
