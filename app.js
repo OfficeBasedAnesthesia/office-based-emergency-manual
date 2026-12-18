@@ -3740,5 +3740,14 @@ window.addEventListener("hashchange", () => {
 });
 
 enablePhonePreviewMode();
+
+// App: the content area (body) scrolls, not the window, so send scroll-to-top there.
+if (phonePreviewMode) {
+  const scrollWindow = window.scrollTo.bind(window);
+  window.scrollTo = (...args) => {
+    document.body.scrollTo(...args);
+    scrollWindow(...args);
+  };
+}
 loadHash();
 render();

@@ -5599,3 +5599,24 @@ html.phone-preview-mode .mobile-app-nav {
   will-change: transform;
 }
 html.phone-preview-mode body { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
+
+/* App: native-style layout. The page itself never scrolls (so iPhone can't drag
+   the bottom bar up); only the content area scrolls, below the status bar. */
+html.phone-preview-mode {
+  height: 100%;
+  overflow: hidden;
+  background: #fff !important;
+}
+html.phone-preview-mode body {
+  position: fixed !important;
+  top: env(safe-area-inset-top) !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
