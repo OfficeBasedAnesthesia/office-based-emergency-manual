@@ -3186,7 +3186,7 @@ h1 {
 }
 
 @media (max-width: 620px) {
-  body { padding-bottom: 76px; }
+  body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   .top-nav { display: none; }
   .site-header { padding: 14px 16px; }
   .site-header .brand-lockup {
@@ -5561,3 +5561,7 @@ html.phone-preview-mode #app .aspiration-sheet :is(.aspiration-step-number, .asp
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Home-screen app: keep content clear of the bottom bar and the iPhone home indicator */
+html.phone-preview-mode body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+html.phone-preview-mode body .site-shell .site-header { padding-top: max(50px, calc(env(safe-area-inset-top) + 12px)); }
