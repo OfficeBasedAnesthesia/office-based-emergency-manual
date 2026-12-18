@@ -2,6 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Home-screen icon: always open the app layout, never the website layout
+      if ((window.navigator.standalone || window.matchMedia("(display-mode: standalone)").matches) && !/\/app\/?$/.test(location.pathname.replace(/index\.html$/, ""))) {
+        location.replace("./app/" + location.hash);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#102b4e" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -12,7 +18,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./assets/app-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./assets/app-icon-192.png" />
-    <link rel="stylesheet" href="./styles.css?v=20261215-airway-tree" />
+    <link rel="stylesheet" href="./styles.css?v=20261218-homescreen" />
   </head>
   <body>
     <div class="site-shell">
@@ -48,7 +54,7 @@
     </nav>
 
     <script src="./data.js?v=20261215-roles-caps"></script>
-    <script src="./app.js?v=20261215-airway-tree"></script>
+    <script src="./app.js?v=20261218-homescreen"></script>
     <script>
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {

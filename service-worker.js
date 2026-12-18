@@ -1,11 +1,11 @@
-const CACHE_NAME = "oba-emergency-manual-v77";
+const CACHE_NAME = "oba-emergency-manual-v78";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./pdf-viewer.html",
-  "./styles.css?v=20261215-airway-tree",
+  "./styles.css?v=20261218-homescreen",
   "./data.js?v=20261215-roles-caps",
-  "./app.js?v=20261215-airway-tree",
+  "./app.js?v=20261218-homescreen",
   "./profile.css?v=16",
   "./profile-sync.js?v=3",
   "./profile.js?v=10",
@@ -14,6 +14,7 @@ const APP_SHELL = [
   "./settings.css?v=3",
   "./settings.js?v=4",
   "./manifest.webmanifest",
+  "./app/manifest.webmanifest",
   "./assets/app-icon.svg",
   "./assets/app-icon-192.png",
   "./assets/app-icon-512.png"
