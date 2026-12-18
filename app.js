@@ -2709,7 +2709,34 @@ function renderSearch() {
   });
 }
 
+const MANUAL_PAGE_COUNT = 45;
+
+// App only: show the manual as fast-loading page images with a Back button,
+// instead of handing off to the slow PDF viewer (which has no way back).
+function renderAppManual() {
+  const pages = Array.from({ length: MANUAL_PAGE_COUNT }, (_, index) => {
+    const number = String(index + 1).padStart(2, "0");
+    return `<img class="app-pdf-page" src="./assets/manual-pages/page-${number}.webp" alt="Manual page ${index + 1}" width="1600" height="899" ${index < 2 ? "" : 'loading="lazy" decoding="async"'} />`;
+  }).join("");
+  app.innerHTML = `
+    <div class="app-pdf-view">
+      <div class="app-pdf-bar">
+        <button class="app-pdf-back" type="button">← Back</button>
+        <span>Original manual</span>
+        <a class="app-pdf-download" href="./assets/office-based-emergency-manual.pdf" target="_blank" rel="noopener">PDF</a>
+      </div>
+      <p class="app-pdf-hint">Pinch to zoom.</p>
+      <div class="app-pdf-pages">${pages}</div>
+    </div>
+  `;
+  app.querySelector(".app-pdf-back").addEventListener("click", () => goBackInApp());
+}
+
 function renderManual() {
+  if (phonePreviewMode) {
+    renderAppManual();
+    return;
+  }
   app.innerHTML = `
     <div class="page-stack">
       <section class="card">
