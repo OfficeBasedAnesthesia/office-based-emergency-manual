@@ -2723,7 +2723,6 @@ function renderAppManual() {
       <div class="app-pdf-bar">
         <button class="app-pdf-back" type="button">← Back</button>
         <span>Original manual</span>
-        <a class="app-pdf-download" href="./assets/office-based-emergency-manual.pdf" download="Office-Based-Emergency-Manual.pdf">Download Manual</a>
       </div>
       <p class="app-pdf-hint">Pinch to zoom.</p>
       <div class="app-pdf-pages">${pages}</div>
