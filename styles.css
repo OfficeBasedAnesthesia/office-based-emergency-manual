@@ -5565,3 +5565,25 @@ html.phone-preview-mode #app .aspiration-sheet :is(.aspiration-step-number, .asp
 /* Home-screen app: keep content clear of the bottom bar and the iPhone home indicator */
 html.phone-preview-mode body { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
 html.phone-preview-mode body .site-shell .site-header { padding-top: max(50px, calc(env(safe-area-inset-top) + 12px)); }
+
+/* On a real phone (or home-screen app): no phone outline, fill the whole screen */
+@media (max-width: 500px), (display-mode: standalone) {
+  html.phone-preview-mode { background: #fff !important; }
+  html.phone-preview-mode body {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100dvh !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html.phone-preview-mode .site-header { border-radius: 0 !important; }
+  html.phone-preview-mode .mobile-app-nav {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    transform: none !important;
+  }
+}
