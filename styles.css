@@ -5587,3 +5587,15 @@ html.phone-preview-mode body .site-shell .site-header { padding-top: max(50px, c
     transform: none !important;
   }
 }
+
+/* App: keep the bottom bar steady while scrolling on iPhone (no bounce, no jumping) */
+html.phone-preview-mode,
+html.phone-preview-mode body { overscroll-behavior-y: none; }
+html.phone-preview-mode .mobile-app-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  -webkit-transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+html.phone-preview-mode body { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important; }
