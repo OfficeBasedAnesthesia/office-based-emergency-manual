@@ -922,7 +922,7 @@ function renderSlideSectionContent(section, protocolId = "") {
         <div class="anaphylaxis-critical-header">${escapeHtml(section.title)}</div>
         <div class="anaphylaxis-critical-body single">
           <div class="anaphylaxis-critical-col">
-            ${section.items.map((item) => `<div>${linkifyChecklistReferences(item)}</div>`).join("")}
+            ${section.items.map((item) => `<div>${protocolId === "acls-bradycardia-unstable" ? linkifyChecklistReferences(item).replace(": go to ", ":<br>Go to ") : linkifyChecklistReferences(item)}</div>`).join("")}
           </div>
         </div>
       </section>
@@ -2913,7 +2913,7 @@ function appShortAsystoleSteps(isPeds) {
 function appShortBradycardiaSteps(isPeds) {
   const primary = (text) => `<div class="anaphylaxis-line primary">${text.replace(/^(\d+)\s/, "$1. ")}</div>`;
   const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
-  const detail = (text) => `<div class="anaphylaxis-line detail">${text}</div>`;
+  const detail = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
   return [
     primary("1 Call for help and a code cart"),
     primary("2 Turn FiO<sub>2</sub> to 100%, turn off volatile anesthetics"),
@@ -2932,7 +2932,7 @@ function appShortBradycardiaSteps(isPeds) {
 function appShortTachycardiaSteps(isPeds) {
   const primary = (text) => `<div class="anaphylaxis-line primary">${text.replace(/^(\d+)\s/, "$1. ")}</div>`;
   const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
-  const detail = (text) => `<div class="anaphylaxis-line detail">${text}</div>`;
+  const detail = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
   return [
     primary("1 Call for help and a code cart"),
     primary("2 Turn FiO<sub>2</sub> to 100%, turn off volatile anesthetics"),

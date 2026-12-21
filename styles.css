@@ -5667,3 +5667,17 @@ html.phone-preview-mode .app-pdf-back { white-space: nowrap; }
 @media (max-width: 359px) { html.phone-preview-mode .app-pdf-bar > span { display: none; } }
 html.phone-preview-mode .app-pdf-bar > span { text-align: center; padding-right: 90px; }
 @media (max-width: 359px) { html.phone-preview-mode .app-pdf-bar > span { display: block !important; } }
+
+/* Keep ACLS and PALS VF/VT Steps chevrons the same size as other tab markers. */
+#app .manual-detail-page:is([data-protocol-category="acls"], [data-protocol-category="pals"]) .vfvt-checklist .vfvt-chevron::before {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* Match Emergency and Administrative chevrons to ACLS and PALS. */
+#app .manual-detail-page[data-protocol-category="emergency"] .emergency-protocol-checklist .anaphylaxis-line.prompt::before,
+#app .manual-detail-page[data-protocol-category="administrative"] .anaphylaxis-line.prompt::before {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: inherit;
+}
