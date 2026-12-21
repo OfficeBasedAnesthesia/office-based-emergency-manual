@@ -5681,3 +5681,13 @@ html.phone-preview-mode .app-pdf-bar > span { text-align: center; padding-right:
   font-size: 14px;
   line-height: inherit;
 }
+
+#app .app-flow-checklist[data-protocol-id="loss-of-power"] .power-backup-sublist {
+  margin: 5px 0 0 16px;
+  padding-left: 18px;
+  list-style: disc;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+#app .power-backup-sublist li { margin: 5px 0; padding-left: 2px; }
+#app .power-backup-sublist li::marker { color: #8b98a8; font-size: .75em; }

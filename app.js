@@ -2997,9 +2997,11 @@ function appFlowChecklist(id) {
       primary("7 Backup generator on?"),
       prompt("YES: decide with surgeon if safe to proceed"),
       prompt("NO: keep ABCs and anesthesia/sedation going"),
-      prompt("Portable pulse ox, manual BP"),
-      prompt("Machine battery 30–60 min; avoid desflurane"),
-      prompt("Paper record; no automated drug dispensing")
+      `<ul class="power-backup-sublist">
+        <li>Portable pulse ox, manual BP</li>
+        <li>Machine battery 30–60 min; avoid desflurane</li>
+        <li>Paper record; no automated drug dispensing</li>
+      </ul>`
     ],
     "loss-of-oxygen": [
       primary("1 Call for help"),
