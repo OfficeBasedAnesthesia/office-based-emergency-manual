@@ -27,3 +27,119 @@ html.app-dark .mobile-app-nav button.active { background:#294d7b; color:#fff; }
 html.app-dark :is(.settings-language-note,.settings-status,.profile-description,.profile-photo-help,.mobile-home-intro p,.mobile-primary-action small,.muted) { color:#b6c6db; }
 html.app-dark .mobile-home-search input::placeholder { color:#b6c6db; }
 
+
+/* Dark mode covers custom protocol surfaces as well as the main app shell. */
+html.app-dark {
+  --bg:#101b2a; --surface:#17263a; --panel:#17263a;
+  --ink:#edf3fc; --muted:#b9c9df; --border:#476080;
+  --blue-soft:#22354e; --blue-lite:#22354e; --red-soft:#34232d;
+  --slate-soft:#22354e; --tan:#22354e; --teal-soft:#183940;
+  --red:#ffaaa4; --accent:#a7ccff; --accent-dark:#c7dcfa;
+}
+html.app-dark body,
+html.app-dark .site-shell,
+html.app-dark #app { background:#101b2a !important; color:#edf3fc !important; }
+html.app-dark #app *,
+html.app-dark .site-header,
+html.app-dark .site-header *,
+html.app-dark :is(.settings-dialog,.profile-dialog) * {
+  background-color:transparent !important;
+  background-image:none !important;
+  color:#edf3fc !important;
+  border-color:#476080 !important;
+  box-shadow:none !important;
+}
+html.app-dark #app :is([class*="card"],[class*="box"],[class*="panel"],table),
+html.app-dark :is(.settings-dialog,.profile-dialog,.mobile-app-nav,.site-header) {
+  background:#17263a !important;
+  color:#edf3fc !important;
+  border-color:#476080 !important;
+}
+html.app-dark #app :is(button,input,select,textarea),
+html.app-dark :is(.settings-dialog,.profile-dialog) :is(button,input,select,textarea),
+html.app-dark :is(.settings-trigger,.profile-trigger) {
+  background:#22354e !important;
+  color:#edf3fc !important;
+  border-color:#607b9e !important;
+}
+html.app-dark #app :is(.section-header,.anaphylaxis-critical-header,.hypotension-bp-head),
+html.app-dark #app :is(section,aside,details) > :is(h3,summary.section-header) {
+  background:#813b38 !important;
+  color:#fff !important;
+}
+html.app-dark #app :is(.section-tab.active,[role="tab"][aria-selected="true"],button[aria-pressed="true"],.mobile-primary-action),
+html.app-dark :is(.settings-done,.profile-save) {
+  background:#23599a !important;
+  color:#fff !important;
+}
+html.app-dark #app :is(a,.manual-case-link),
+html.app-dark #app .manual-case-link * { color:#a7ccff !important; }
+html.app-dark #app .manual-case-link { background:transparent !important; border-color:#a7ccff !important; }
+html.app-dark #app :is(.mh-emphasis,.airway-transfer,.mh-transfer-alert,.danger,.warning,.text-danger),
+html.app-dark #app :is(.embolism-ecg,.embolism-treatment) strong { color:#ffaaa4 !important; }
+html.app-dark :is(.manual-disclaimer,.disclaimer,.settings-language-note,.settings-status,.profile-description,.profile-photo-help),
+html.app-dark #app :is(.muted,small) { color:#b9c9df !important; opacity:1 !important; }
+html.app-dark :is(input,textarea)::placeholder { color:#b9c9df !important; opacity:1; }
+html.app-dark #app :focus-visible,
+html.app-dark :is(.settings-dialog,.profile-dialog) :focus-visible {
+  outline:3px solid #9bc9ff !important;
+  outline-offset:3px;
+}
+html.app-dark #app :is(.anaphylaxis-line,.drug-option,.postop-reference-item,.aspiration-strategy)::before {
+  color:#b9c9df !important;
+}
+
+html.app-dark #app .app-flow-warning,
+html.app-dark #app .app-flow-warning * { color:#ffaaa4 !important; }
+html.app-dark :is(.settings-dialog,.profile-dialog) .settings-done { background:#23599a !important; color:#fff !important; }
+html.app-dark select option { background:#17263a; color:#edf3fc; }
+
+/* Keep ventilation decisions recognizable in the dark theme. */
+html.app-dark #app .app-choice > .app-choice-yes {
+  background:#153c2b !important;
+  border-color:#70d49a !important;
+  color:#c4f3d5 !important;
+}
+html.app-dark #app .app-choice > .app-choice-no {
+  background:#4b2228 !important;
+  border-color:#ff9c98 !important;
+  color:#ffd3d0 !important;
+}
+html.app-dark #app .app-choice > .app-choice-yes.on {
+  background:#246b43 !important;
+  color:#fff !important;
+}
+html.app-dark #app .app-choice > .app-choice-no.on {
+  background:#983b3b !important;
+  color:#fff !important;
+}
+
+/* Preserve the light-mode category heading colors in the dark theme. */
+html.app-dark #app .manual-detail-page[data-protocol-category="acls"] { --dark-heading-band:#235f8f; }
+html.app-dark #app .manual-detail-page[data-protocol-category="pals"] { --dark-heading-band:#2f7a68; }
+html.app-dark #app .manual-detail-page[data-protocol-category="emergency"] { --dark-heading-band:#ce7b2f; }
+html.app-dark #app .manual-detail-page[data-protocol-category="critical-events"] { --dark-heading-band:#c24b44; }
+html.app-dark #app .manual-detail-page[data-protocol-category="administrative"] { --dark-heading-band:#6f5a92; }
+html.app-dark #app .manual-detail-page[data-protocol-category] :is(
+  .section-header,
+  .anaphylaxis-critical-header,
+  .vfvt-panel > h3,
+  .vfvt-antiarrhythmics-heading,
+  .asystole-drug-group > h4,
+  .subsection-title,
+  .hypotension-bp-head,
+  .pals-brady-overdose > h4,
+  section > h3:not(.spinal-treatment h3, .hypoxia-check-chain h3),
+  aside > h3,
+  summary.section-header
+) {
+  background:var(--dark-heading-band,#235f8f) !important;
+  color:#fff !important;
+}
+html.app-dark #app .manual-detail-page[data-protocol-category] :is(.section-header,.anaphylaxis-critical-header,h3,.subsection-title,.hypotension-bp-head) :is(span,b,strong) {
+  color:inherit !important;
+}
+/* Dark lettering maintains contrast on the brighter emergency category band. */
+html.app-dark #app .manual-detail-page[data-protocol-category="emergency"] :is(.section-header,.anaphylaxis-critical-header,section > h3,aside > h3,.subsection-title) {
+  color:#101b2a !important;
+}
