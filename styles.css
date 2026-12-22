@@ -6310,3 +6310,203 @@ html.phone-preview-mode #app .mh-sheet .mh-trigger-box > div {
 /* Extend spinal differential dividers to the table edges. */
 #app .spinal-sheet .spinal-differential { padding-left: 0; padding-right: 0; }
 #app .spinal-sheet .spinal-differential > section { padding-left: 18px; padding-right: 18px; }
+
+/* Embolism guidance opens from clearly labeled decision buttons. */
+#app .embolism-choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+#app .embolism-choice-button {
+  flex: 1 1 120px;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid #8ca7cb;
+  border-radius: 9px;
+  background: #fff;
+  color: #0f47a1;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+#app .embolism-choice-button[aria-pressed="true"] { background: #0f47a1; color: #fff; border-color: #0f47a1; }
+#app .embolism-choice-button:focus-visible { outline: 3px solid #5b95d6; outline-offset: 3px; }
+#app .embolism-types { grid-template-columns: minmax(0, 1fr); }
+#app .embolism-type-card[hidden] { display: none !important; }
+
+/* Let the selected embolism guidance read as part of the page checklist. */
+#app .embolism-case-wrap .embolism-types .embolism-type-card {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 12px 12px;
+  box-shadow: none;
+}
+#app .embolism-types .embolism-type-card .vfvt-cause-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app .embolism-types .embolism-type-card .vfvt-cause-list li {
+  margin: 0 0 12px;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+#app .embolism-types .embolism-type-card .vfvt-cause-list li:last-child { margin-bottom: 0; }
+#app .embolism-types .embolism-type-card .embolism-ecg {
+  margin: 0 0 12px;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+
+/* Hypercapnia follows the same unboxed checklist pattern as other protocols. */
+#app .hypercapnia-sheet .hypercapnia-steps {
+  margin: 0;
+  padding: 0 12px 0 28px;
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .hypercapnia-steps > li { margin: 0 0 16px; padding-left: 0; }
+#app .hypercapnia-steps > li::marker { font-weight: 700; }
+#app .hypercapnia-steps > li > strong { font-weight: 700; }
+#app .hypercapnia-steps ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+#app .hypercapnia-steps ul > li {
+  position: relative;
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-weight: 400;
+}
+#app .hypercapnia-steps ul > li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+#app .hypercapnia-steps > li > ul { margin-left: -12px; }
+
+#app .hypotension-rhythm-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+
+#app .hypotension-main .hypotension-nested-checks {
+  margin: 8px 0 0;
+  padding: 0 0 0 16px;
+  list-style: none;
+}
+#app .hypotension-main .hypotension-nested-checks > li {
+  position: relative;
+  padding-left: 16px;
+  margin: 8px 0 0;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#app .hypotension-nested-checks > li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+/* Full-width Hypotension DDx dividers with inset text. */
+html.phone-preview-mode #app .hypotension-sheet .hypotension-differential-groups { padding-left: 0; padding-right: 0; }
+#app .hypotension-sheet .hypotension-differential-group { padding-left: 16px; padding-right: 16px; }
+
+#app .hypoxia-sheet .hypoxia-consider ul,
+#app .hypoxia-sheet .hypoxia-transfer-box ul {
+  margin: 0;
+  padding: 12px;
+  list-style: none;
+}
+#app .hypoxia-sheet .hypoxia-consider li,
+#app .hypoxia-sheet .hypoxia-transfer-box li {
+  position: relative;
+  padding-left: 16px;
+  margin: 0 0 12px;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#app .hypoxia-sheet .hypoxia-consider li:last-child,
+#app .hypoxia-sheet .hypoxia-transfer-box li:last-child { margin-bottom: 0; }
+#app .hypoxia-consider li::before,
+#app .hypoxia-transfer-box li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+#app .hypoxia-check-list { border: 0; background: transparent; padding: 0 12px; }
+#app .hypoxia-check-list ol {
+  margin: 0;
+  padding-left: 20px;
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .hypoxia-check-list li { margin: 0 0 16px; font-weight: 700; }
+
+/* Hypoxia differential choices reveal spacious, unboxed guidance lists. */
+#app .hypoxia-sheet .hypoxia-ddx-choice { margin-top: 12px; }
+#app .hypoxia-sheet .hypoxia-ddx-choice .hypoxia-branch-box {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 14px 0;
+}
+#app .hypoxia-sheet .hypoxia-ddx-choice h5 {
+  margin: 0 0 12px;
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+  font-weight: 700;
+  text-decoration: none;
+}
+#app .hypoxia-sheet .hypoxia-ddx-choice h5:not(:first-child) { margin-top: 24px; }
+#app .hypoxia-ddx-choice ul { margin: 0; padding: 0; list-style: none; }
+#app .hypoxia-ddx-choice li {
+  position: relative;
+  margin: 0 0 12px;
+  padding-left: 16px;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+#app .hypoxia-ddx-choice li:last-child { margin-bottom: 0; }
+#app .hypoxia-ddx-choice li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+#app .hypoxia-sheet .hypoxia-differential > h3 {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}

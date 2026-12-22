@@ -1521,7 +1521,9 @@ function renderCaseContent(protocol) {
 }
 
 function renderHypotensionCase(protocol) {
-  const checklist = protocol.rawSections.find((section) => section.title === "Checklist")?.items || [];
+  const checklist = (protocol.rawSections.find((section) => section.title === "Checklist")?.items || [])
+    .flatMap(text => text === "Pulse, BP, HR, Equipment" ? ["Pulse, BP, Equipment", "HR"] : [text])
+    .filter(text => !/^If (Bradycardia|VF\/VT|asystole\/PEA),/i.test(text));
   const adult = protocol.rawSections.find((section) => /ADULT/i.test(section.title))?.items || [];
   const pedsSource = protocol.rawSections.find((section) => /PEDS/i.test(section.title))?.items || [];
   const differentialIndex = pedsSource.findIndex((item) => /^8 Differential Diagnosis/i.test(item));
@@ -1558,13 +1560,13 @@ function renderHypotensionCase(protocol) {
       <div class="hypotension-layout">
         <div class="hypotension-main">
           <div class="anaphylaxis-start-badge">START</div>
-          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => linkifyHypotensionChecklist(text).replace(/^(\d+)\s+/, "$1. "))}</div>
+          <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, renderHypotensionStepText)}</div>
 
         </div>
 
         <aside class="hypotension-dose-stack">
-          ${doseBox("DRUG DOSES and treatments ADULT", adult, "adult")}
-          ${doseBox("DRUG DOSES and treatments PEDS", peds, "peds")}
+          ${doseBox("DRUG Doses and Treatments ADULT", adult, "adult")}
+          ${doseBox("DRUG Doses and Treatments PEDS", peds, "peds")}
           <section class="hypotension-bp-box">
             <div class="hypotension-bp-head"><span>Age</span><span>&lt;5<sup>th</sup> % systolic BP</span></div>
             <div class="hypotension-bp-row"><span>Preemie</span><b>&lt;57</b></div>
@@ -1581,7 +1583,7 @@ function renderHypotensionCase(protocol) {
                 ${differentialGroups.map((group) => `
                   <section class="hypotension-differential-group">
                     <h4>${escapeHtml(group.title)}:</h4>
-                    <ul>${group.items.map((item) => `<li>${linkifyHypotensionChecklist(item)}</li>`).join("")}</ul>
+                    <ul>${group.items.map((item) => `<li>${linkifyHypotensionDifferential(item)}</li>`).join("")}</ul>
                   </section>
                 `).join("")}
               </div>
@@ -1590,6 +1592,25 @@ function renderHypotensionCase(protocol) {
       </div>
     </section>
   `;
+}
+
+function linkifyHypotensionDifferential(text) {
+  const names = { "3": "BRADYCARDIA", "7": "BRADYCARDIA", "4": "TACHYCARDIA", "8": "TACHYCARDIA", "23": "MH", "15": "EMBOLISM" };
+  return linkifyHypotensionChecklist(text).replace(/>CHKLST (3|7|4|8|23|15)<\/button>/g, (_, number) => `>CHKLST ${number}-${names[number]}</button>`);
+}
+
+function renderHypotensionStepText(text) {
+  if (text === "HR") return `HR<ul class="hypotension-nested-checks"><li>${renderHypotensionStepText("If Bradycardia,")}</li></ul>`;
+  if (text === "Rhythm") return `Rhythm<ul class="hypotension-nested-checks"><li>${renderHypotensionStepText("If VF/VT,")}</li><li>${renderHypotensionStepText("If asystole/PEA,")}</li></ul>`;
+  const rhythms = [
+    [/^If Bradycardia,/i, "Bradycardia", "acls-bradycardia-unstable", "pals-bradycardia-unstable"],
+    [/^If VF\/VT,/i, "VF/VT", "acls-cardiac-arrest-vf-vt", "pals-cardiac-arrest-vf-vt"],
+    [/^If asystole\/PEA,/i, "Asystole/PEA", "acls-cardiac-arrest-asystole-pea", "pals-cardiac-arrest-asystole-pea"]
+  ];
+  const rhythm = rhythms.find(([pattern]) => pattern.test(text));
+  if (!rhythm) return linkifyHypotensionChecklist(text).replace(/^(\d+)\s+/, "$1. ");
+  const [, label, adultId, pedsId] = rhythm;
+  return `<span class="hypotension-rhythm-links"><span>${label}:</span> <button class="manual-case-link" type="button" data-open-protocol="${adultId}" aria-label="Adult ${label} checklist">Adult</button><span aria-hidden="true"> · </span><button class="manual-case-link" type="button" data-open-protocol="${pedsId}" aria-label="Pediatric ${label} checklist">Peds</button></span>`;
 }
 
 function linkifyHypotensionChecklist(text) {
@@ -1653,7 +1674,6 @@ function renderHypoxiaCase(protocol) {
         </section>
 
         <section class="hypoxia-consider">
-          <h3>Consider…</h3>
           ${list(["Draw blood gas for transfer", "Suction (to clear secretions, mucus plug)", "Disconnect circuit and hand-mask"])}
         </section>
 
@@ -1662,34 +1682,33 @@ function renderHypoxiaCase(protocol) {
           ${list(["Fiberoptic bronchoscopy", "Chest x-ray", "Electrocardiogram", "Transesophageal echocardiogram", "Chest ultrasound"])}
         </section>
 
-        <section class="hypoxia-check-chain">
-          <h3>Check for</h3>
-          ${["Pulse, BP, PIP", "ET tube position", "Pulse oximeter placement", "Circuit integrity: disconnection, bends, holes"].map((item, index) => `
-            ${index ? `<div class="hypoxia-down-arrow">↓</div>` : ""}
-            <div class="hypoxia-check-item">${escapeHtml(item)}</div>
-          `).join("")}
+        <section class="hypoxia-check-list">
+          <ol>
+            ${["Pulse, BP, PIP", "ET tube position", "Pulse oximeter placement", "Circuit integrity: disconnection, bends, holes"].map(item => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ol>
         </section>
 
         <section class="hypoxia-differential">
           <h3>Differential Diagnosis</h3>
-          <div class="hypoxia-branch-grid">
-            <div class="hypoxia-branch">
-              <h4>YES <strong>AIRWAY</strong> issue suspected</h4>
+          <div class="app-choice hypoxia-ddx-choice">
+            <div class="app-choice-q" id="hypoxia-airway-question">Airway issue suspected?</div>
+            <button type="button" class="app-choice-yes" aria-pressed="false" aria-controls="hypoxia-airway-yes">YES</button>
+            <button type="button" class="app-choice-no" aria-pressed="false" aria-controls="hypoxia-airway-no">NO</button>
+            <div class="app-branch app-branch-yes" id="hypoxia-airway-yes" hidden>
               <div class="hypoxia-branch-box">
-                <h5>Airway/Breathing</h5>
+                <h5>Airway/Breathing:</h5>
                 ${list(["Aspiration", "Atelectasis", "Bronchospasm", "Hypoventilation", "Laryngospasm", "Obesity/positioning", "Pneumothorax", "Pulmonary edema", "Right mainstem intubation", "Ventilator settings → autoPEEP"])}
               </div>
             </div>
-            <div class="hypoxia-branch">
-              <h4>NO <strong>AIRWAY</strong> issue suspected</h4>
+            <div class="app-branch app-branch-no" id="hypoxia-airway-no" hidden>
               <div class="hypoxia-branch-box">
-                <h5>Circulation</h5>
+                <h5>Circulation:</h5>
                 <ul>
                   <li>Embolism, go to <button class="manual-case-link" type="button" data-open-protocol="embolism-fat-venous-pulmonary">CHKLST 16-EMBOLISM</button></li>
                   <li>Heart disease</li><li>Severe sepsis</li>
                   <li>If hypoxia is associated with hypotension, go to <button class="manual-case-link" type="button" data-open-protocol="hypotension-adult-ped-dosing">CHKLST 19-HYPOTENSION</button></li>
                 </ul>
-                <h5>Drugs/Allergies</h5>
+                <h5>Drugs/Allergies:</h5>
                 <ul>
                   <li>Recent drugs given, ie NMB</li>
                   <li>Dose error/allergy/anaphylaxis, go to <button class="manual-case-link" type="button" data-open-protocol="allergies-anaphylaxis">CHKLST 14-ANAPHYLAXIS</button></li>
@@ -2191,6 +2210,18 @@ function renderDifficultAirwayCase(protocol) {
   `;
 }
 
+function bindEmbolismChoices(root) {
+  const buttons = root.querySelectorAll("[data-embolism-choice]");
+  const panels = root.querySelectorAll("[data-embolism-panel]");
+  if (!buttons.length) return;
+  panels.forEach(panel => { panel.hidden = true; });
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const selected = button.dataset.embolismChoice;
+    buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    panels.forEach(panel => { panel.hidden = panel.dataset.embolismPanel !== selected; });
+  }));
+}
+
 function renderEmbolismCase(protocol) {
   return `
     <div class="embolism-case-wrap">
@@ -2213,10 +2244,14 @@ function renderEmbolismCase(protocol) {
             <div class="embolism-substep">BP, O<sub>2</sub>, pulse</div>
           </section>
 
-          <div class="embolism-choice-label">Choose the suspected embolism type:</div>
+          <div class="embolism-choice-label" id="embolism-choice-label">Choose the suspected embolism type:</div>
+          <div class="embolism-choice-buttons" role="group" aria-labelledby="embolism-choice-label">
+            <button type="button" class="embolism-choice-button" id="embolism-choice-venous" aria-controls="embolism-panel-venous" aria-pressed="false" data-embolism-choice="venous">Venous/air embolism</button>
+            <button type="button" class="embolism-choice-button" id="embolism-choice-pulmonary" aria-controls="embolism-panel-pulmonary" aria-pressed="false" data-embolism-choice="pulmonary">Pulmonary embolism</button>
+            <button type="button" class="embolism-choice-button" id="embolism-choice-fat" aria-controls="embolism-panel-fat" aria-pressed="false" data-embolism-choice="fat">Fat embolism</button>
+          </div>
           <div class="embolism-types">
-            <section class="embolism-type-card">
-              <h3>Venous/air embolism</h3>
+            <section class="embolism-type-card" id="embolism-panel-venous" role="region" aria-labelledby="embolism-choice-venous" data-embolism-panel="venous">
               <ul class="vfvt-cause-list">
                 <li>Find source and stop entry of air, including open venous lines</li>
                 <li>Ask surgeon to irrigate wound with saline</li>
@@ -2225,8 +2260,7 @@ function renderEmbolismCase(protocol) {
                 <li>Consider labs for transfer: ABG, BMP</li>
               </ul>
             </section>
-            <section class="embolism-type-card">
-              <h3>Pulmonary embolism</h3>
+            <section class="embolism-type-card" id="embolism-panel-pulmonary" role="region" aria-labelledby="embolism-choice-pulmonary" data-embolism-panel="pulmonary">
               <div class="embolism-ecg">ECG <strong>S1Q3T3</strong></div>
               <ul class="vfvt-cause-list">
                 <li>Identify risk factors: neoplasm, immobility, lack of anticoagulation</li>
@@ -2235,8 +2269,7 @@ function renderEmbolismCase(protocol) {
                 <li>Inform EMS of suspected PE and consideration for thrombolysis, STAT cardiovascular surgery, or interventional radiology</li>
               </ul>
             </section>
-            <section class="embolism-type-card">
-              <h3>Fat embolism</h3>
+            <section class="embolism-type-card" id="embolism-panel-fat" role="region" aria-labelledby="embolism-choice-fat" data-embolism-panel="fat">
               <ul class="vfvt-cause-list">
                 <li>Look for petechial rash, fever, tachycardia, and tachypnea</li>
                 <li>Ask surgeon to irrigate wound with saline</li>
@@ -2258,7 +2291,7 @@ function renderEmbolismCase(protocol) {
 
         <aside class="embolism-side">
           <section class="vfvt-panel vfvt-drugs">
-            <h3>Drug doses and treatments ADULT</h3>
+            <h3>Drug Doses and Treatment ADULT</h3>
             <div class="vfvt-panel-body">
               <div class="embolism-treatment">
                 <ul class="embolism-treatment-list">
@@ -2320,7 +2353,7 @@ function renderHemorrhageCase(protocol) {
           <section class="section-card section-operational hemorrhage-hospital-box">
             <div class="section-header">Suggestions for hospital actions…</div>
             <div class="section-body">
-              <div class="anaphylaxis-line prompt">Electrolyte disturbances</div>
+              <div class="anaphylaxis-line prompt">Assess electrolyte disturbances</div>
               <div class="anaphylaxis-line prompt">Contact blood bank</div>
               <div class="anaphylaxis-line prompt"><strong>Suggest expert consultation, transfusion medicine, vascular surgery, during transfer-signout</strong></div>
             </div>
@@ -2349,49 +2382,28 @@ function renderHypercapniaCase(protocol) {
       </header>
       <div class="hypercapnia-layout">
         <div class="hypercapnia-algorithm">
-          <div class="hypercapnia-flowchart-native" aria-label="Hypercapnia response flowchart">
-            <section class="hyper-flow-start hyper-flow-card">
-              <div class="vfvt-start">START</div>
-              <div class="hyper-flow-step">1. Call for help</div>
-              <div class="hyper-flow-step">2. Secure airway and ventilate</div>
-              <div class="hyper-flow-detail">Ensure mechanical ventilation has adequate tidal volumes</div>
-            </section>
-
-            <div class="hyper-flow-split-arrow" aria-hidden="true">↓</div>
-
-            <div class="hyper-flow-branches">
-              <div class="hyper-flow-branch">
-                <section class="hyper-flow-card hyper-flow-heading hyper-flow-normal">Assess minute ventilation<br>Ensure adequate tidal volumes</section>
-                <div class="hyper-flow-arrow" aria-hidden="true">↓</div>
-                <section class="hyper-flow-card hyper-flow-heading hyper-flow-normal">Reverse known drug-induced depression of respiratory rate</section>
-                <div class="hyper-flow-arrow" aria-hidden="true">↓</div>
-                <section class="hyper-flow-card hyper-flow-detail-card">Opioids, benzodiazepines; turn off inhaled halogenated agents</section>
-              </div>
-
-              <div class="hyper-flow-arrow hyper-machine-connector" aria-hidden="true">↓</div>
-              <div class="hyper-flow-branch machine-branch">
-                <section class="hyper-flow-card hyper-flow-heading">Check anesthesia machine</section>
-                <div class="hyper-machine-fan" aria-hidden="true">
-                  <svg viewBox="0 0 300 60" preserveAspectRatio="none">
-                    <path d="M150 0 V16 M50 16 H250 M50 16 V50 M150 16 V50 M250 16 V50" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M43 41 L50 52 L57 41 M143 41 L150 52 L157 41 M243 41 L250 52 L257 41" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
-                <div class="hyper-machine-options">
-                  <section class="hyper-flow-card">Check fresh gas circuit</section>
-                  <section class="hyper-flow-card absorbent-option">Check absorbent <span>CO<sub>2</sub> agent</span></section>
-                  <section class="hyper-flow-card">Check expiratory valve</section>
-                </div>
-                <div class="hyper-flow-arrow" aria-hidden="true">↓</div>
-                <section class="hyper-flow-card hyper-flow-temperature">
-                  <div class="hyper-flow-heading">Check temperature</div>
-                  <div>If suspect <strong class="mh-emphasis">MH</strong>, go to
-                    <button class="manual-case-link" type="button" data-open-protocol="mh-adult-ped-dosing">CHKLST 23-MH</button>
-                  </div>
-                </section>
-              </div>
-            </div>
-          </div>
+          <ol class="hypercapnia-steps">
+            <li><strong>Call for help</strong></li>
+            <li><strong>Secure airway and ventilate</strong>
+              <ul><li>Ensure mechanical ventilation has adequate tidal volumes</li></ul>
+            </li>
+            <li><strong>Assess minute ventilation</strong>
+              <ul><li>Ensure adequate tidal volumes</li></ul>
+            </li>
+            <li><strong>Reverse known drug-induced depression of respiratory rate</strong>
+              <ul><li>Opioids, benzodiazepines; turn off inhaled halogenated agents</li></ul>
+            </li>
+            <li><strong>Check anesthesia machine</strong>
+              <ul>
+                <li>Check fresh gas circuit</li>
+                <li>Check absorbent CO<sub>2</sub> agent</li>
+                <li>Check expiratory valve</li>
+              </ul>
+            </li>
+            <li><strong>Check temperature</strong>
+              <ul><li>If suspect <strong class="mh-emphasis">MH</strong>, go to <button class="manual-case-link" type="button" data-open-protocol="mh-adult-ped-dosing">CHKLST 23-MH</button></li></ul>
+            </li>
+          </ol>
         </div>
         <aside class="section-card section-reference hypercapnia-differential">
           <div class="section-header">Differential Diagnosis</div>
@@ -2789,6 +2801,7 @@ function render() {
     }
     removeAppScriptLines(app);
   }
+  bindEmbolismChoices(app);
   bindProtocolCards(app);
   if (phonePreviewMode) {
     addSectionTabs(app);
@@ -3136,11 +3149,12 @@ function bindAppChoiceTrees(root) {
     };
     const pick = (button, branch) => {
       const turningOn = !button.classList.contains("on");
-      [yes, no].forEach((other) => other.classList.remove("on"));
+      [yes, no].forEach((other) => { other.classList.remove("on"); other.setAttribute("aria-pressed", "false"); });
       closeBelow(yesBranch);
       closeBelow(noBranch);
       if (turningOn) {
         button.classList.add("on");
+        button.setAttribute("aria-pressed", "true");
         branch.hidden = false;
       }
     };
