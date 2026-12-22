@@ -839,7 +839,7 @@ function renderSlideSectionContent(section, protocolId = "") {
             : drugRowsForSlide([item]);
         }).join("");
     return `
-      <section class="section-card section-${tone} ${extraClass}">
+      <section class="section-card section-${tone} ${extraClass} ${protocolId === "allergies-anaphylaxis" && /ADULT|PEDS/i.test(section.title) ? "anaphylaxis-aligned-drugs" : ""}>
         <div class="section-header">${escapeHtml(heading)}</div>
         <div class="section-body">
           <div class="drug-table">
@@ -1539,7 +1539,7 @@ function renderHypotensionCase(protocol) {
   });
 
   const doseBox = (title, items, tone) => `
-    <section class="hypotension-dose-box ${tone}">
+    <section class="hypotension-dose-box anaphylaxis-aligned-drugs ${tone}">
       <h3>${escapeHtml(title)}</h3>
       <div class="hypotension-dose-body">${drugRowsForSlide(items)}</div>
     </section>
@@ -1580,7 +1580,7 @@ function renderHypotensionCase(protocol) {
               <div class="hypotension-differential-groups">
                 ${differentialGroups.map((group) => `
                   <section class="hypotension-differential-group">
-                    <h4>${escapeHtml(group.title)}</h4>
+                    <h4>${escapeHtml(group.title)}:</h4>
                     <ul>${group.items.map((item) => `<li>${linkifyHypotensionChecklist(item)}</li>`).join("")}</ul>
                   </section>
                 `).join("")}
@@ -1708,12 +1708,12 @@ function renderLastCase(protocol) {
   const checklist = (protocol.rawSections.find((section) => section.title === "Checklist")?.items || [])
     .filter((item) => !/^Altered mental status, neurological symptoms/i.test(item));
   const dosePanel = (population, midazolam, tone) => `
-    <section class="last-dose-box ${tone}">
-      <h3>DRUG DOSES <span>and treatment ${population}</span></h3>
+    <section class="last-dose-box anaphylaxis-aligned-drugs ${tone}">
+      <h3>Drug Doses and Treatment ${population}</h3>
       <div class="last-dose-body">
-        <div class="last-dose-row"><b>Lipid emulsion</b><span>bolus 1.5 <em>ml</em>/kg IV over 1 min<br>continue infusion 0.25 <em>ml</em>/kg/min<br>increase infusion to 0.5 <em>ml</em>/kg/min if BP remains low</span></div>
-        <div class="last-dose-row"><b>Midazolam</b><span>${escapeHtml(midazolam)}</span></div>
-        <div class="last-dose-row"><b>Epinephrine</b><span>&lt;1 MICROgram/kg</span></div>
+        <div class="drug-row"><div class="drug-label">Lipid emulsion:</div><div class="drug-value"><div class="drug-option">Bolus 1.5 ml/kg IV over 1 min</div><div class="drug-option">Continue infusion 0.25 ml/kg/min</div><div class="drug-option">Increase infusion to 0.5 ml/kg/min if BP remains low</div></div></div>
+        <div class="drug-row"><div class="drug-label">Midazolam:</div><div class="drug-value"><div class="drug-option">${escapeHtml(midazolam)}</div></div></div>
+        <div class="drug-row"><div class="drug-label">Epinephrine:</div><div class="drug-value"><div class="drug-option">&lt;1 MICROgram/kg</div></div></div>
       </div>
     </section>
   `;
@@ -2349,9 +2349,9 @@ function renderHypercapniaCase(protocol) {
 
             <div class="hyper-flow-branches">
               <div class="hyper-flow-branch">
-                <section class="hyper-flow-card hyper-flow-heading">Assess minute ventilation<br>Ensure adequate tidal volumes</section>
+                <section class="hyper-flow-card hyper-flow-heading hyper-flow-normal">Assess minute ventilation<br>Ensure adequate tidal volumes</section>
                 <div class="hyper-flow-arrow" aria-hidden="true">↓</div>
-                <section class="hyper-flow-card hyper-flow-heading">Reverse known drug-induced depression of respiratory rate</section>
+                <section class="hyper-flow-card hyper-flow-heading hyper-flow-normal">Reverse known drug-induced depression of respiratory rate</section>
                 <div class="hyper-flow-arrow" aria-hidden="true">↓</div>
                 <section class="hyper-flow-card hyper-flow-detail-card">Opioids, benzodiazepines; turn off inhaled halogenated agents</section>
               </div>

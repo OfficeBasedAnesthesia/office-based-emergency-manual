@@ -92,7 +92,7 @@
           button.tabIndex = i === index ? 0 : -1;
         });
         description.textContent = labels[index][1];
-        description.hidden = index === 1 && (isHyper || (!isLast && !isMental && !isMh));
+        description.hidden = (isLast && index > 0) || (index === 1 && (isHyper || (!isLast && !isMental && !isMh)));
       }
       flow.before(nav, description);
       select(0);

@@ -5691,3 +5691,227 @@ html.phone-preview-mode .app-pdf-bar > span { text-align: center; padding-right:
 }
 #app .power-backup-sublist li { margin: 5px 0; padding-left: 2px; }
 #app .power-backup-sublist li::marker { color: #8b98a8; font-size: .75em; }
+
+/* Adult and pediatric anaphylaxis doses: aligned labels and chevron instructions. */
+#app .anaphylaxis-aligned-drugs .drug-row {
+  display: grid;
+  grid-template-columns: minmax(0, 132px) minmax(0, 1fr) !important;
+  gap: 12px;
+  align-items: start;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+}
+#app .anaphylaxis-aligned-drugs .drug-label {
+  font-weight: 700;
+}
+#app .anaphylaxis-aligned-drugs .drug-value {
+  font-weight: 400;
+  min-width: 0;
+}
+#app .anaphylaxis-aligned-drugs .drug-option {
+  border: 0;
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#app .anaphylaxis-aligned-drugs .drug-option + .drug-option { margin-top: 10px; }
+#app .anaphylaxis-aligned-drugs .drug-option::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Clear, aligned markers in the anaphylaxis Common Causes tab. */
+#app .anaphylaxis-consistent-type .anaphylaxis-causes-card .list-block {
+  display: grid;
+  gap: 8px;
+}
+#app .anaphylaxis-consistent-type .anaphylaxis-causes-card .anaphylaxis-cause-item {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  line-height: 1.4;
+}
+#app .anaphylaxis-consistent-type .anaphylaxis-causes-card .anaphylaxis-cause-item::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+/* Distinguish rhythm labels from their checklist directions. */
+#app .anaphylaxis-consistent-type .arrest-row > span {
+  font-weight: 400;
+}
+#app .anaphylaxis-consistent-type .arrest-row > b {
+  position: relative;
+  padding-left: 16px;
+  font-weight: 400;
+}
+#app .anaphylaxis-consistent-type .arrest-row > b::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+/* Match Difficult Airway markers to ACLS and PALS. */
+#app .app-flow-checklist[data-protocol-id="difficult-airway"] .anaphylaxis-line.prompt::before {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+/* Use the Difficult Airway marker size and font throughout Embolism. */
+#app .embolism-case-wrap .vfvt-cause-list li::before,
+#app .embolism-case-wrap .embolism-substep::before,
+#app .embolism-case-wrap .embolism-treatment-list li::before {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+#app .hemorrhage-sheet .anaphylaxis-checklist > .anaphylaxis-line.detail:last-child::before {
+  content: "›";
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+#app .hypercapnia-flowchart-native .hyper-flow-detail::before {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+#app .hypercapnia-flowchart-native .hyper-flow-normal,
+#app .hypercapnia-flowchart-native .hyper-machine-options .hyper-flow-card {
+  font-weight: 400;
+}
+
+#app .hypercapnia-differential .anaphylaxis-line.prompt::before {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+/* Consistent chevrons for every Hypotension Steps supporting item. */
+#app .hypotension-main .anaphylaxis-line.prompt::before,
+#app .hypotension-main .anaphylaxis-line.detail::before {
+  content: "›";
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+#app .hypotension-bp-row:not(:last-child) {
+  border-bottom: 1px solid #d5d5d5;
+}
+
+#app .hypotension-bp-row b { font-weight: 400; }
+
+/* Hypotension DDx: labels and chevron lists with continuous group dividers. */
+#app .hypotension-sheet .hypotension-differential-groups {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+}
+#app .hypotension-sheet .hypotension-differential-group {
+  display: grid;
+  grid-template-columns: minmax(0, 118px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding: 16px 0;
+  margin: 0;
+  border: 0;
+}
+#app .hypotension-sheet .hypotension-differential-group:first-child { padding-top: 0; }
+#app .hypotension-sheet .hypotension-differential-group:last-child { padding-bottom: 0; }
+#app .hypotension-sheet .hypotension-differential-group + .hypotension-differential-group {
+  border-top: 1px solid #c8c8c8;
+}
+#app .hypotension-sheet .hypotension-differential .hypotension-differential-group > h4 {
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+#app .hypotension-sheet .hypotension-differential-group ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app .hypotension-sheet .hypotension-differential-group li {
+  position: relative;
+  padding-left: 16px;
+  margin: 0;
+  line-height: 1.4;
+}
+#app .hypotension-sheet .hypotension-differential-group li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+#app .hypotension-differential .manual-case-link[data-open-protocol="allergies-anaphylaxis"] {
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Match every LAST Steps supporting marker to Difficult Airway. */
+#app .last-primary .anaphylaxis-line.prompt::before,
+#app .last-primary .anaphylaxis-line.detail::before,
+#app .last-sheet .last-step > span::before {
+  content: "›";
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+}
+
+html.phone-preview-mode #app .last-sheet .protocol-section-description {
+  font-size: .9rem;
+}
+
+#app .last-sheet .last-dose-box.anaphylaxis-aligned-drugs .drug-label,
+#app .last-sheet .last-dose-box.anaphylaxis-aligned-drugs .drug-value {
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+/* Match Loss of Access supporting markers to Difficult Airway. */
+#app .loss-access-sheet .anaphylaxis-line.prompt::before,
+#app .loss-access-sheet .anaphylaxis-line.detail::before {
+  content: "›";
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: inherit;
+}
