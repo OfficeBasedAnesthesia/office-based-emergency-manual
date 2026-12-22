@@ -903,7 +903,7 @@ function renderSlideSectionContent(section, protocolId = "") {
           <div class="anaphylaxis-critical-header">${escapeHtml(section.title)}</div>
           <div class="arrest-critical-grid">
             <div>
-              <h4>If cardiac arrest <strong>ADULT</strong></h4>
+              <h4>If cardiac arrest <strong>ADULT</strong>${protocolId === "failure-or-malfunction-of-cied" ? ":" : ""}</h4>
               <div class="arrest-row"><span>VF/VT</span><b>Go to <button class="manual-case-link" type="button" data-open-protocol="acls-cardiac-arrest-vf-vt">CHKLST 1-VF/VT</button></b></div>
               <div class="arrest-row"><span>Asystole/PEA</span><b>Go to <button class="manual-case-link" type="button" data-open-protocol="acls-cardiac-arrest-asystole-pea">CHKLST 2-Asystole/PEA</button></b></div>
             </div>
@@ -1771,7 +1771,7 @@ function linkifyLastChecklist(text) {
 function renderMentalStatusCase(protocol) {
   const checklist = protocol.rawSections.find((section) => section.title === "Checklist")?.items.slice(0, -1) || [];
   const critical = [
-    "If bleeding", "Go to CHKLST 16- HEMORRHAGE", "If hemodynamically unstable", "Start CPR",
+    "If bleeding:", "Go to CHKLST 16- HEMORRHAGE", "If hemodynamically unstable:", "Start CPR",
     "If VF/VT, adult CHKLST 1-VF/VT; peds CHKLST 5-VF/VT",
     "If asystole/PEA, adult CHKLST 2- Asystole/PEA; peds CHKLST 6- Asystole/PEA",
     "If Bradycardia, adult CHKLST 3- BRADYCARDIA; peds CHKLST 8- BRADYCARDIA"
@@ -1803,23 +1803,25 @@ function renderMentalStatusCase(protocol) {
           </section>
           <section class="mental-panel stroke">
             <h3>STROKE assessment</h3>
-            <div class="mental-stroke-row"><b>Facial droop</b><span>Smile, show teeth</span></div>
-            <div class="mental-stroke-row"><b>Arm drift</b><span>Close eyes, extend arms forward, palms up for 10 sec</span></div>
-            <div class="mental-stroke-row"><b>Speech</b><span>Say “It is a sunny day in Boston”</span></div>
-            <div class="mental-stroke-row"><b>Time</b><span>Recognize symptoms fast</span></div>
+            <div class="mental-stroke-row"><b>Facial droop:</b><span>Smile, show teeth</span></div>
+            <div class="mental-stroke-row"><b>Arm drift:</b><span>Close eyes, extend arms forward, palms up for 10 sec</span></div>
+            <div class="mental-stroke-row"><b>Speech:</b><span>Say “It is a sunny day in Boston”</span></div>
+            <div class="mental-stroke-row"><b>Time:</b><span>Recognize symptoms fast</span></div>
           </section>
         </div>
 
         <div class="mental-right-stack">
-          <section class="mental-panel mental-drugs">
-            <h3>DRUG DOSES <span>and treatment ADULT</span></h3>
-            <div class="mental-drug-row"><b>Naloxone</b><span>0.4-2mg IV/IM/SC, repeat every 3 min as necessary</span></div>
-            <div class="mental-drug-row"><b>Flumazenil</b><span>0.2mg IV, repeat as necessary</span></div>
-            <div class="mental-drug-row"><b>Dextrose</b><span>50 cc D50W IV</span></div>
+          <section class="mental-panel mental-drugs anaphylaxis-aligned-drugs">
+            <h3>Drug Doses and Treatment Adult</h3>
+            <div class="mental-dose-body">
+              <div class="drug-row"><div class="drug-label">Naloxone:</div><div class="drug-value"><div class="drug-option">0.4-2mg IV/IM/SC, repeat every 3 min as necessary</div></div></div>
+              <div class="drug-row"><div class="drug-label">Flumazenil:</div><div class="drug-value"><div class="drug-option">0.2mg IV, repeat as necessary</div></div></div>
+              <div class="drug-row"><div class="drug-label">Dextrose:</div><div class="drug-value"><div class="drug-option">50 cc D50W IV</div></div></div>
+            </div>
           </section>
           <section class="mental-panel mental-critical">
             <h3>Critical CHANGES</h3>
-            <div class="mental-critical-body">${critical.map((item) => `<div>${item === "Start CPR" ? `<strong>${escapeHtml(item)}</strong>` : linkifyMentalText(item)}</div>`).join("")}</div>
+            <div class="mental-critical-body">${critical.map((item) => `<div class="${item.endsWith(":") ? "mental-critical-condition" : "mental-critical-direction"}">${item === "Start CPR" ? `<strong>${escapeHtml(item)}</strong>` : linkifyMentalText(item)}</div>`).join("")}</div>
           </section>
         </div>
 
@@ -1993,10 +1995,12 @@ function renderAspirationCase(protocol) {
         <section class="aspiration-airway-box">
           <div>
             <h3>Airway management strategies:</h3>
-            <ul>
-              <li>If gastric volume should be reduced, consider nasogastric aspiration</li>
-              <li>If gastric acidity should be reduced, consider antacids, H2 histamine antagonist, or proton pump inhibitors</li>
-            </ul>
+            <table class="aspiration-strategies-table" aria-label="Airway management strategies">
+              <tbody>
+                <tr><td><span class="aspiration-strategy">If gastric volume should be reduced, consider nasogastric aspiration</span></td></tr>
+                <tr><td><span class="aspiration-strategy">If gastric acidity should be reduced, consider antacids, H2 histamine antagonist, or proton pump inhibitors</span></td></tr>
+              </tbody>
+            </table>
           </div>
         </section>
       </div>
@@ -2005,13 +2009,16 @@ function renderAspirationCase(protocol) {
 }
 
 function renderPostoperativeAirwayCase(protocol) {
-  const panel = (title, groups, extraClass = "") => `
-    <section class="postop-panel ${extraClass}">
+  const alignedRows = groups => `<div class="postop-reference-rows">${groups.map(([label, items]) => `
+    <div class="postop-reference-row">
+      <b class="postop-reference-label">${label}:</b>
+      <div class="postop-reference-items">${items.map(item => `<div class="postop-reference-item">${item}</div>`).join("")}</div>
+    </div>`).join("")}</div>`;
+  const panel = (title, groups) => `
+    <section class="postop-panel ${title === "ABC Assessment" ? "postop-abc-reference" : "postop-cab-reference"}">
       <h3>${escapeHtml(title)}</h3>
-      <div class="postop-panel-body">${groups.map(([heading, items]) => `
-        ${heading ? `<h4>${heading}</h4>` : ""}
-        ${items.map((item) => `<div>${item}</div>`).join("")}
-      `).join("")}</div>
+      ${groups.filter(([label]) => !label).map(([, items]) => `<div class="postop-reference-intro">${items.join("<br>")}</div>`).join("")}
+      ${alignedRows(groups.filter(([label]) => label))}
     </section>`;
   const cardiacLink = '<button class="manual-case-link" type="button" data-open-protocol="acls-cardiac-arrest-vf-vt">CHKLST 1-CARDIAC ARREST</button>';
 
@@ -2036,18 +2043,12 @@ function renderPostoperativeAirwayCase(protocol) {
         </div>
         <section class="postop-diff-box">
           <h3>Differential Diagnosis</h3>
-          <div class="postop-diff-grid">
-            <div class="postop-differential">
-              <h4>Airway obstruction</h4>
-              <p>Administer FIO2 100%, suction secretions, jaw-thrust, insert oral or nasal airway</p>
-              <h4>Anatomical management</h4>
-              <p>Laryngospasm treatment includes removing irritating stimulus, hyperextend neck, elevating head, oxygenation, suction, or positive pressure ventilation</p>
-            </div>
-            <div class="postop-center">
-              <section><h4>Obstruction sleep apnea</h4><p>Monitoring apnea and oxygen saturation</p></section>
-              <section><h4>Postoperative hypoxemia</h4><p>Address underlying cause (i.e., opioids, general anesthesia, insufficient reversal of neuromuscular blocking agents, decreased chest wall compliance, abdominal distension, constrictive dressings, or postoperative pain)</p></section>
-            </div>
-          </div>
+          ${alignedRows([
+            ["Airway obstruction", ["Administer FIO2 100%, suction secretions, jaw-thrust, insert oral or nasal airway"]],
+            ["Anatomical management", ["Laryngospasm treatment includes removing irritating stimulus, hyperextend neck, elevating head, oxygenation, suction, or positive pressure ventilation"]],
+            ["Obstruction sleep apnea", ["Monitoring apnea and oxygen saturation"]],
+            ["Postoperative hypoxemia", ["Address underlying cause (i.e., opioids, general anesthesia, insufficient reversal of neuromuscular blocking agents, decreased chest wall compliance, abdominal distension, constrictive dressings, or postoperative pain)"]]
+          ])}
         </section>
         <aside class="postop-side">
           ${panel("ABC Assessment", [
@@ -3352,7 +3353,7 @@ function bindSectionLinks(root) {
 // App only: split the cardiac arrest, bradycardia and tachycardia checklists into
 // tabs (STEPS, DRUGS, ...) so each box gets its own screen instead of one long page.
 const sectionTabLabels = [
-  ["postop-diff-box", "DDX"],
+  ["postop-diff-box", "DDx"],
   ["cied-support-table", "SUPPORT"],
   ["vfvt-drugs", "DRUGS"],
   ["section-drug", "DRUGS"],
@@ -3483,7 +3484,7 @@ const SIMPLE_SECTION_TAB_PAGES = {
       [".hypotension-dose-box.adult", "ADULT"],
       [".hypotension-dose-box.peds", "PEDS"],
       [".hypotension-bp-box", "BP"],
-      [".hypotension-differential", "DDX"]
+      [".hypotension-differential", "DDx"]
     ]
   }
 };
@@ -3592,6 +3593,11 @@ function addSectionTabs(root) {
   if (state.selectedProtocolId === "failure-or-malfunction-of-cied") {
     const ciedSheet = root.querySelector(".anaphylaxis-sheet");
     ciedSheet?.classList.add("cied-compact-sheet");
+    ciedSheet?.querySelectorAll(".section-card").forEach(panel => {
+      if (panel.querySelector(".section-header")?.textContent.trim() === "Essential information for surgical team") {
+        panel.classList.add("cied-information-table");
+      }
+    });
     ciedSheet?.querySelectorAll(".anaphylaxis-causes-card").forEach(panel => panel.remove());
     ciedSheet?.querySelectorAll(".anaphylaxis-checklist .anaphylaxis-line.primary").forEach((row) => {
       const first = row.firstChild;
