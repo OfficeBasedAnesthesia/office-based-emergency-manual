@@ -839,7 +839,7 @@ function renderSlideSectionContent(section, protocolId = "") {
             : drugRowsForSlide([item]);
         }).join("");
     return `
-      <section class="section-card section-${tone} ${extraClass} ${protocolId === "allergies-anaphylaxis" && /ADULT|PEDS/i.test(section.title) ? "anaphylaxis-aligned-drugs" : ""}>
+      <section class="section-card section-${tone} ${extraClass} ${protocolId === "allergies-anaphylaxis" && /ADULT|PEDS/i.test(section.title) ? "anaphylaxis-aligned-drugs" : ""}">
         <div class="section-header">${escapeHtml(heading)}</div>
         <div class="section-body">
           <div class="drug-table">
@@ -1861,7 +1861,11 @@ function renderMhCase(protocol) {
     ["Neurologic", ["Meningitis", "Intracranial bleed", "Hypoxic encephalopathy", "Traumatic brain injury"]],
     ["Toxins", ["Radiologic contrast", "Anticholinergic syndrome", "Cocaine, amphetamine, salicylate, alcohol withdrawal"]]
   ];
-  const diffColumn = (groups) => `<div>${groups.map((group, index) => index % 2 === 0 ? `<h4>${escapeHtml(group)}</h4>` : groups[index - 1] === "Iatrogenic" ? `<ul style="margin: 0; padding-left: 1.15em">${group.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>` : group.map((item) => `<div>${escapeHtml(item)}</div>`).join("")).join("")}</div>`;
+  const diffColumn = groups => groups.map((group, index) => index % 2 === 0 ? `
+    <div class="drug-row">
+      <div class="drug-label">${escapeHtml(group)}:</div>
+      <div class="drug-value">${groups[index + 1].map(item => `<div class="drug-option">${escapeHtml(item)}</div>`).join("")}</div>
+    </div>` : "").join("");
 
   return `
     <section class="anaphylaxis-sheet mh-sheet">
@@ -1887,23 +1891,30 @@ function renderMhCase(protocol) {
           <section class="mh-trigger-box"><h3>TRIGGERING AGENTS</h3><div>Inhalational (volatile) anesthetics</div><div>Succinylcholine</div></section>
         </div>
 
-        <aside class="mh-dose-box">
-          <h3>DRUG DOSES <span>and treatments ADULT</span></h3>
-          <div class="mh-dose-row"><b>Dantrolene:</b><span>Reconstitute 20mg vial in 60cc sterile water (shake until dilute)</span></div>
-          <div class="mh-dose-wide" style="text-align: center"><b>--- or ---</b></div>
-          <div class="mh-dose-row"><b>Ryanodex:</b><span>Reconstitute 250mg vial with 5 cc sterile water (shake until orange and opaque)</span></div>
-          <div class="mh-dose-wide"><b>Give 2.5mg/kg, repeat up to 10mg/kg until symptoms subside</b><br>Rarely may require up to 30mg/kg</div>
-          <div class="mh-dose-row mh-bicarbonate"><b>Bicarbonate</b><span>1-2mEq/kg, slow IV push max 50mEq</span></div>
+        <aside class="mh-dose-box anaphylaxis-aligned-drugs">
+          <h3>Drug Doses and Treatment ADULT</h3>
+          <div class="mh-aligned-dose-body">
+            <div class="drug-row"><div class="drug-label">Dantrolene:</div><div class="drug-value"><div class="drug-option">Reconstitute 20mg vial in 60cc sterile water (shake until dilute)</div></div></div>
+            <div class="mh-dose-alternative">--- or ---</div>
+            <div class="drug-row"><div class="drug-label">Ryanodex:</div><div class="drug-value"><div class="drug-option">Reconstitute 250mg vial with 5 cc sterile water (shake until orange and opaque)</div></div></div>
+            <div class="mh-shared-dose">
+              <div class="drug-option">Give 2.5mg/kg, repeat up to 10mg/kg until symptoms subside</div>
+              <div class="drug-option">Rarely may require up to 30mg/kg</div>
+            </div>
+            <div class="drug-row"><div class="drug-label">Bicarbonate:</div><div class="drug-value"><div class="drug-option">1-2mEq/kg, slow IV push max 50mEq</div></div></div>
+          </div>
           <h4>HYPERKALEMIA <span>treatment</span></h4>
-          <div class="mh-dose-row"><b>1. Ca gluconate</b><span>30mg/kg IV, max 3000mg</span></div>
-          <div class="mh-dose-wide" style="text-align: center"><b>--- or ---</b></div>
-          <div class="mh-dose-row"><b>Ca chloride</b><span>10mg/kg IV, max 2000mg</span></div>
-          <div class="mh-dose-row"><b>2. Insulin</b><span>10 units regular IV<br>1-2 amps D50W</span></div>
+          <div class="mh-aligned-dose-body mh-hyperkalemia-body">
+            <div class="drug-row"><div class="drug-label">Ca gluconate:</div><div class="drug-value"><div class="drug-option">30mg/kg IV, max 3000mg</div></div></div>
+            <div class="mh-dose-alternative">--- or ---</div>
+            <div class="drug-row"><div class="drug-label">Ca chloride:</div><div class="drug-value"><div class="drug-option">10mg/kg IV, max 2000mg</div></div></div>
+            <div class="drug-row"><div class="drug-label">Insulin:</div><div class="drug-value"><div class="drug-option">10 units regular IV</div><div class="drug-option">1-2 amps D50W</div></div></div>
+          </div>
         </aside>
 
-        <section class="mh-differential">
+        <section class="mh-differential anaphylaxis-aligned-drugs">
           <h3>DIFFERENTIAL <span>diagnosis (consider if refractory to high doses of dantrolene)</span></h3>
-          <div class="mh-differential-grid">${diff.map(diffColumn).join("")}</div>
+          <div class="mh-differential-rows">${diff.map(diffColumn).join("")}</div>
         </section>
       </div>
     </section>
@@ -1946,13 +1957,13 @@ function renderSpinalCase(protocol) {
           <section class="spinal-diff-box">
             <h3 class="spinal-diff-title">Differential Diagnosis</h3>
             <div class="spinal-differential">
-            <section><h4>Drugs/Allergy</h4>${bulletList([
+            <section><h4>Drugs/Allergy:</h4>${bulletList([
               `Anaphylaxis, go to ${link("CHKLST 13-ANAPHYLAXIS", "allergies-anaphylaxis")}`,
               "Recent drugs given, ie vasodilators", "Dose error, wrong drug",
               `Drugs used on field, ie systemic injection of local anesthetic, go to ${link("CHKLST 21-LAST", "last-adult-ped-dosing")}`
             ])}</section>
-            <section><h4>Breathing</h4>${bulletList(["High Spinal", "Hypoventilation", `Hypoxia, go to ${link("CHKLST 20-HYPOXIA", "hypoxia")}`, "Increased PEEP", "Increased valsalva", "Persistent hyperventilation", "Pneumothorax", "Pulmonary edema"])}</section>
-            <section><h4>Circulation</h4>${bulletList([
+            <section><h4>Breathing:</h4>${bulletList(["High Spinal", "Hypoventilation", `Hypoxia, go to ${link("CHKLST 20-HYPOXIA", "hypoxia")}`, "Increased PEEP", "Increased valsalva", "Persistent hyperventilation", "Pneumothorax", "Pulmonary edema"])}</section>
+            <section><h4>Circulation:</h4>${bulletList([
               `Bradycardia, adult ${link("CHKLST 3-BRADYCARDIA", "acls-bradycardia-unstable")} peds ${link("CHKLST 7-BRADYCARDIA", "pals-bradycardia-unstable")}`,
               `Malignant hyperthermia, go to ${link("CHKLST 23-MH", "mh-adult-ped-dosing")}`,
               `Tachycardia, adult ${link("CHKLST 4-TACHYCARDIA", "acls-tachycardia-unstable")} peds ${link("CHKLST 8-TACHYCARDIA", "pals-tachycardia-unstable")}`,
@@ -1962,13 +1973,13 @@ function renderSpinalCase(protocol) {
           </section>
         </div>
 
-        <aside class="spinal-dose-box">
-          <h3>DRUG Doses <span>and Treatments ADULT</span></h3>
-          ${[
+        <aside class="spinal-dose-box anaphylaxis-aligned-drugs">
+          <h3>DRUG Doses <span>and Treatment ADULT</span></h3>
+          <div class="spinal-aligned-dose-body">${[
             ["Atropine", "0.5mg IV; max 3mg total"], ["Naloxone", "0.4-2mg IV/IM/SC, repeat every 3 min as necessary"],
             ["Flumazenil", "0.2mg IV, repeat as necessary"], ["Ephedrine", "5-25mg IV, repeat as necessary"],
             ["Phenylephrine", "40-200 MICROgrams IV, repeat as necessary"], ["Epinephrine", "2-10 MICROgram/min IV"]
-          ].map(([name, dose]) => `<div class="spinal-dose-row"><b>${name}</b><span>${dose}</span></div>`).join("")}
+          ].map(([name, dose]) => `<div class="drug-row"><div class="drug-label">${name}:</div><div class="drug-value"><div class="drug-option">${dose}</div></div></div>`).join("")}</div>
         </aside>
       </div>
     </section>
@@ -3383,7 +3394,7 @@ function getSectionTabLabel(panel) {
     if (panel.classList.contains("anaphylaxis-causes-card")) return "CAUSES";
     if (panel.querySelector(".section-header")?.textContent.trim() === "Essential information for surgical team") return "INFO";
   }
-  const additionalLabels = [["mh-followup", "CARE"], ["mh-trigger-box", "TRIG"], ["mh-dose-box", "DRUGS"], ["mh-differential", "DDX"], ["spinal-treatment", "TREAT"], ["spinal-diff-box", "DDX"], ["spinal-dose-box", "DRUGS"]];
+  const additionalLabels = [["mh-followup", "CARE"], ["mh-trigger-box", "TRIG"], ["mh-dose-box", "DRUGS"], ["mh-differential", "DDX"], ["spinal-treatment", "TREAT"], ["spinal-diff-box", "DDx"], ["spinal-dose-box", "DRUGS"]];
   const additionalLabel = additionalLabels.find(([className]) => panel.classList.contains(className));
   if (additionalLabel) return additionalLabel[1];
   const mentalLabels = [["labs", "LABS"], ["stroke", "STROKE"], ["mental-drugs", "DRUGS"], ["mental-critical", "CRITICAL"], ["mental-reversible", "DDX"]];

@@ -60,7 +60,7 @@
         const button = document.createElement('button');
         button.type = 'button';
         button.id = `${prefix}-tab-${i}`;
-        button.textContent = isMental ? short.toUpperCase() : short;
+        button.textContent = isMh && short === "DDx" ? "DDx" : (isMental || isMh || isLast || prefix === "hypoxia") ? short.toUpperCase() : short;
         button.title = full;
         button.setAttribute('aria-label', full);
         button.setAttribute('role', 'tab');
@@ -92,7 +92,7 @@
           button.tabIndex = i === index ? 0 : -1;
         });
         description.textContent = labels[index][1];
-        description.hidden = (isMental && index === 2) || (isLast && index > 0) || (index === 1 && (isHyper || (!isLast && !isMental && !isMh)));
+        description.hidden = (isMh && index > 0) || (isMental && index === 2) || (isLast && index > 0) || (index === 1 && (isHyper || (!isLast && !isMental && !isMh)));
       }
       flow.before(nav, description);
       select(0);

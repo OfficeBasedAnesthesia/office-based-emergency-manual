@@ -6167,3 +6167,146 @@ html.phone-preview-mode #app .last-sheet .protocol-section-description {
   padding: 16px 14px;
 }
 #app .postop-sheet .postop-cab-reference .postop-reference-item { line-height: 1.5; }
+
+#app .mh-primary .anaphylaxis-line.detail::before {
+  content: "›";
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+html.phone-preview-mode #app .mh-sheet .mh-trigger-box > div {
+  position: relative;
+  padding-left: 28px;
+}
+#app .mh-sheet .mh-trigger-box > div::before {
+  content: "›";
+  position: absolute;
+  left: 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+/* Use the anaphylaxis dose layout throughout the MH Rx panel. */
+#app .mh-sheet .mh-dose-box.anaphylaxis-aligned-drugs .mh-aligned-dose-body { padding: 4px 14px; }
+#app .mh-sheet .mh-dose-box.anaphylaxis-aligned-drugs :is(.drug-label, .drug-value, .drug-option) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .mh-sheet .mh-dose-box .mh-dose-alternative {
+  text-align: center;
+  padding: 0 0 2px;
+  font-weight: 700;
+}
+#app .mh-sheet .mh-dose-box .mh-shared-dose { padding: 4px 0 14px; }
+
+#app .mh-sheet .mh-dose-box.anaphylaxis-aligned-drugs h4,
+#app .mh-sheet .mh-dose-box.anaphylaxis-aligned-drugs h4 span {
+  color: #000;
+  font-weight: 800;
+}
+#app .mh-sheet .mh-dose-box.anaphylaxis-aligned-drugs h4 { padding: 12px 14px 4px; }
+#app .mh-sheet .mh-dose-box .mh-hyperkalemia-body { padding-top: 0; padding-bottom: 8px; }
+#app .mh-sheet .mh-hyperkalemia-body .drug-row { padding: 12px 0; }
+#app .mh-sheet .mh-hyperkalemia-body .mh-dose-alternative {
+  margin-left: 144px;
+  padding: 0 0 0 16px;
+  text-align: left;
+}
+
+/* Differential categories follow the same aligned reference layout as doses. */
+#app .mh-sheet .mh-differential-rows { padding: 4px 14px; }
+#app .mh-sheet .mh-differential.anaphylaxis-aligned-drugs :is(.drug-label, .drug-value, .drug-option) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .mh-sheet .mh-differential .drug-row { padding: 16px 0; }
+#app .mh-sheet .mh-differential .drug-option + .drug-option { margin-top: 12px; }
+
+/* Give each differential category a distinct, comfortable reading area. */
+#app .mh-sheet .mh-differential-rows { padding: 6px 18px; }
+#app .mh-sheet .mh-differential.anaphylaxis-aligned-drugs .drug-row {
+  column-gap: 24px;
+  padding: 20px 0;
+}
+#app .mh-sheet .mh-differential.anaphylaxis-aligned-drugs :is(.drug-label, .drug-value, .drug-option) {
+  line-height: 1.5;
+}
+#app .mh-sheet .mh-differential .drug-option + .drug-option { margin-top: 14px; }
+
+#app .spinal-sheet .spinal-aligned-dose-body { padding: 4px 14px; }
+#app .spinal-sheet .spinal-dose-box.anaphylaxis-aligned-drugs :is(.drug-label, .drug-value, .drug-option) {
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+/* Aligned spinal DDx categories with dividers for the longer lists. */
+#app .spinal-sheet .spinal-differential {
+  display: block;
+  padding: 6px 18px;
+}
+#app .spinal-sheet .spinal-differential > section {
+  display: grid;
+  grid-template-columns: minmax(0, 132px) minmax(0, 1fr);
+  column-gap: 24px;
+  align-items: start;
+  padding: 20px 0;
+  margin: 0;
+}
+#app .spinal-sheet .spinal-differential > section + section { border-top: 1px solid #cbd2da; }
+#app .spinal-sheet .spinal-differential h4 {
+  margin: 0;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+}
+#app .spinal-sheet .spinal-differential ul {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#app .spinal-sheet .spinal-differential li {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+#app .spinal-sheet .spinal-differential li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8b98a8;
+}
+
+#app .mh-sheet .mh-differential.anaphylaxis-aligned-drugs .drug-row + .drug-row {
+  border-top: 1px solid #cbd2da;
+}
+
+#app .postop-sheet .postop-abc-reference .postop-reference-row + .postop-reference-row {
+  border-top: 1px solid #cbd2da;
+}
+
+/* Extend MH differential dividers to the table edges. */
+#app .mh-sheet .mh-differential-rows { padding-left: 0; padding-right: 0; }
+#app .mh-sheet .mh-differential.anaphylaxis-aligned-drugs .drug-row { padding-left: 18px; padding-right: 18px; }
+
+/* Extend spinal differential dividers to the table edges. */
+#app .spinal-sheet .spinal-differential { padding-left: 0; padding-right: 0; }
+#app .spinal-sheet .spinal-differential > section { padding-left: 18px; padding-right: 18px; }
