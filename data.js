@@ -52,7 +52,7 @@ window.protocols = [
       "If VF/VT continues: Resume CPR – defibrillation – assessment cycle (restart step 4)",
       "If asystole/PEA: Resume CPR",
       "Go to CHKLST 2-Asystole/PEA",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Epinephrine: 1mg IV, repeat every 3-5 min",
       "ANTIARRHYTHMICS",
       "Amiodarone: 1st dose: 300mg/IV/IO",
@@ -112,7 +112,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Epinephrine: 1mg IV, repeat every 3-5 min"
         ],
@@ -210,7 +210,7 @@ window.protocols = [
       "Read aloud Hs and Ts",
       "If VF/VT: Resume CPR",
       "Go to CHKLST 1-VF/VT",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Epinephrine: 1mg IV, repeat every 3-5 min",
       "TOXIN Treatments",
       "Local Anesthetic Intralipid 1.5ml/kg bolus, repeat for persistent asystole",
@@ -269,7 +269,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Epinephrine: 1mg IV, repeat every 3-5 min"
         ],
@@ -360,7 +360,7 @@ window.protocols = [
       "6 Additional Considerations",
       "Assess for drug-induced causes (beta-blockers, Ca chan blockers, digoxin)",
       "Suggest expert consultation, cardiology, during transfer sign-out",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Atropine 0.5mg IV; max 3mg total",
       "Epinephrine 2-10 MICROgram/min IV",
       "Dopamine 2-20 MICROgram/kg/min IV",
@@ -406,7 +406,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Atropine 0.5mg IV; max 3mg total",
           "Epinephrine 2-10 MICROgram/min IV",
@@ -625,7 +625,7 @@ window.protocols = [
       "If VF/VT continues: Resume CPR – defibrillation – assessment cycle (repeat step 4), Shock 4 J/kg",
       "If VF/VT continues 2 min after prev attempt: Restart step 4, Shock 4-10 J/kg",
       "If asystole/PEA: Go to CHKLST 6-Asystole/PEA",
-      "DRUG DOSES and treatments PEDS",
+      "Drug Doses and Treatments PEDS",
       "Epinephrine: 10 MICROgrams IV, repeat every 3-5 min",
       "ANTIARRHYTHMICS",
       "Amiodarone: 1st and 2nd dose: 5mg/kg bolus",
@@ -686,7 +686,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments PEDS",
+        "title": "Drug Doses and Treatments PEDS",
         "items": [
           "Epinephrine: 10 MICROgrams IV, repeat every 3-5 min"
         ],
@@ -786,7 +786,7 @@ window.protocols = [
       "Read aloud Hs and Ts",
       "If VF/VT: Resume CPR",
       "Go to CHKLST 5-VF/VT",
-      "DRUG DOSES and treatments PEDS",
+      "Drug Doses and Treatments PEDS",
       "Epinephrine: 10 MICROgrams IV, repeat every 3-5 min",
       "TOXIN Treatments",
       "Local Anesthetic Intralipid 1.5ml/kg bolus, repeat for persistent asystole",
@@ -845,7 +845,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments PEDS",
+        "title": "Drug Doses and Treatments PEDS",
         "items": [
           "Epinephrine: 10 MICROgrams IV, repeat every 3-5 min"
         ],
@@ -935,7 +935,7 @@ window.protocols = [
       "6 Additional Considerations",
       "Assess for drug-induced causes (beta-blockers, Ca chan blockers)",
       "Suggest expert consultation, cardiology, during transfer sign-out",
-      "DRUG DOSES and treatments PEDS",
+      "Drug Doses and Treatments PEDS",
       "Atropine 0.01-0.2mg/kg IV; max 3mg total",
       "Epinephrine 10 MICROgram/kg IV",
       "OVERDOSE Treatments",
@@ -988,7 +988,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments PEDS",
+        "title": "Drug Doses and Treatments PEDS",
         "items": [
           "Atropine 0.01-0.2mg/kg IV; max 3mg total",
           "Epinephrine 10 MICROgram/kg IV",
@@ -1780,7 +1780,7 @@ window.protocols = [
       "Tryptase level: Draw for transfer",
       "Other labs: Draw BMP, lactate if tubes available for transfer",
       "Stop the procedure",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Epinephrine: Bolus – 10-100 MICROgrams, repeat as necessary",
       "Infusion – 1-10 MICROgrams/min",
       "Diphenhydramine25-50 mg IV",
@@ -1796,7 +1796,7 @@ window.protocols = [
       "If cardiac arrest ADULT VF/VT Go to CHKLST 1-VF/VT Asystole/PEA Go to CHKLST 2- Asystole/PEA",
       "If cardiac arrest PEDS: VF/VT Go to CHKLST 5-VF/VT Asystole/PEA Go to CHKLST 6- Asystole/PEA",
       "Hypotension, high peak airways pressure, bronchospasm, tachycardia, urticaria, lack of or decreased breath sounds",
-      "DRUG DOSES and treatments PEDS",
+      "Drug Doses and Treatments PEDS",
       "Epinephrine: Bolus – 1-10 MICROgrams/kg, repeat as necessary",
       "Infusion – 0.02-0.2 MICROgrams/kg/min",
       "Albuterol: 4-10 puffs",
@@ -1827,7 +1827,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Epinephrine: Bolus – 10-100 MICROgrams, repeat as necessary",
           "Infusion – 1-10 MICROgrams/min",
@@ -1854,7 +1854,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments PEDS",
+        "title": "Drug Doses and Treatments PEDS",
         "items": [
           "Epinephrine: Bolus – 1-10 MICROgrams/kg, repeat as necessary",
           "Infusion – 0.02-0.2 MICROgrams/kg/min",
@@ -2077,7 +2077,7 @@ window.protocols = [
       "Go to CHKLST 19-HYPOTENSION",
       "7 Consider: Left lateral decubitus for patient",
       "Suggesting TEE, CT, anticoagulation during transfer sign-out",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Anticoagulant treatment for acute PE",
       "IV UFH, TPA alteplase: Suggest to 911/ambulance as treatment.",
       "Venous/air embolism: Find source and stop entry of air, including open venous lines",
@@ -2123,7 +2123,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Anticoagulant treatment for acute PE",
           "IV UFH, TPA alteplase: Suggest to 911/ambulance as treatment.",
@@ -2347,12 +2347,12 @@ window.protocols = [
       "Additional IV access",
       "Arterial line",
       "Unexplained drop in blood pressure refractory to initial treatment",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Phenylephrine: 40-200 MICROgrams IV, repeat as necessary",
       "Ephedrine: 5-25mg IV, repeat as necessary",
       "Epinephrine: Bolus – 5-10 MICROgrams",
       "Infusion – 0.1-1 MICROgrams/kg/min",
-      "DRUG DOSES and treatments PEDS",
+      "Drug Doses and Treatments PEDS",
       "Phenylephrine: 40-200 MICROgrams IV, repeat as necessary",
       "Ephedrine: 5-25mg IV, repeat as necessary",
       "Epinephrine: Bolus – 0.1mg/kg (1:1,000 solution), every 3-5 min",
@@ -2423,7 +2423,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Phenylephrine: 40-200 MICROgrams IV, repeat as necessary",
           "Ephedrine: 5-25mg IV, repeat as necessary",
@@ -2432,7 +2432,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments PEDS",
+        "title": "Drug Doses and Treatments PEDS",
         "items": [
           "Phenylephrine: 40-200 MICROgrams IV, repeat as necessary",
           "Ephedrine: 5-25mg IV, repeat as necessary",
@@ -2757,7 +2757,7 @@ window.protocols = [
       "Avoid vasopressin, calcium channel blockers, beta blockers, and local anesthetics",
       "Reduce epinephrine to <1 MICROgram/kg for hypotension",
       "Altered mental status, neurological symptoms, cardiovascular instability following regional anesthetic",
-      "DRUG DOSES and Treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
       "Midazolam 2mg",
       "Epinephrine <1 MICROgram/kg",
@@ -2768,7 +2768,7 @@ window.protocols = [
       "Continue infusion for at least 10 min after stable vitals Max 10ml/kg over first 30 min",
       "9 Post LAST events at www.lipidrescue.org",
       "10 Report use of LIPID at www.lipidregistry.org",
-      "DRUG DOSES and Treatments PEDS",
+      "Drug Doses and Treatments PEDS",
       "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
       "Midazolam 0.05-1 mg/kg IV",
       "Epinephrine <1 MICROgram/kg"
@@ -2801,7 +2801,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and Treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
           "Midazolam 2mg",
@@ -2816,7 +2816,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and Treatments PEDS",
+        "title": "Drug Doses and Treatments PEDS",
         "items": [
           "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
           "Midazolam 0.05-1 mg/kg IV",
@@ -2941,7 +2941,7 @@ window.protocols = [
       "Consider expert consultation, neurology, during transfer sign-out",
       "7 Review medications and antagonists",
       "Delirium, obtundation, coma, confusion, speech deficit",
-      "DRUG DOSES and Treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Naloxone 0.4-2mg IV/IM/SC, repeat every 3 min as necessary",
       "Flumazenil 0.2mg IV, repeat as necessary",
       "Dextrose 50 cc D50W IV",
@@ -2998,7 +2998,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and Treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Naloxone 0.4-2mg IV/IM/SC, repeat every 3 min as necessary",
           "Flumazenil 0.2mg IV, repeat as necessary",
@@ -3158,7 +3158,7 @@ window.protocols = [
       "12 Treat hyperkalemia, if suspected",
       "13 Treat dysrhythmias, if present",
       "Standard antiarrhythmics; DO NOT use calcium channel blockers",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Dantrolene: Reconstitute 20mg vial in 60cc sterile water (shake until dilute)",
       "--- or --- Ryanodex: Reconstitute 250mg vial with 5 cc sterile water (shake until orange and opaque)",
       "Give 2.5mg/kg, repeat up to 10mg/kg until symptoms subside",
@@ -3227,7 +3227,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Dantrolene: Reconstitute 20mg vial in 60cc sterile water (shake until dilute)",
           "--- or --- Ryanodex: Reconstitute 250mg vial with 5 cc sterile water (shake until orange and opaque)",
@@ -3325,7 +3325,7 @@ window.protocols = [
       "2 Secure airway and ventilation",
       "Turn on FiO2 100%",
       "3 Consider additional IV access",
-      "DRUG DOSES and treatments ADULT",
+      "Drug Doses and Treatments ADULT",
       "Atropine 0.5mg IV; max 3mg total",
       "Naloxone 0.4-2mg IV/IM/SC, repeat every 3 min as necessary",
       "Flumazenil 0.2mg IV, repeat as necessary",
@@ -3380,7 +3380,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatments ADULT",
+        "title": "Drug Doses and Treatments ADULT",
         "items": [
           "Atropine 0.5mg IV; max 3mg total",
           "Naloxone 0.4-2mg IV/IM/SC, repeat every 3 min as necessary",

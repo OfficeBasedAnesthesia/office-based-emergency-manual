@@ -686,9 +686,9 @@ function renderSlideSection(section, protocolId = "") {
   const html = renderSlideSectionContent(section, protocolId);
   const collapsibleTitles = [
     "Critical CHANGES",
-    "DRUG DOSES and treatments ADULT",
+    "Drug Doses and Treatments ADULT",
     "Common causes",
-    "DRUG DOSES and treatments PEDS"
+    "Drug Doses and Treatments PEDS"
   ];
   if (!appDirectoryMode || protocolId !== "allergies-anaphylaxis" || !collapsibleTitles.includes(section.title)) return html;
 
@@ -1055,7 +1055,7 @@ function renderSlideCase(protocol) {
   let rightSections = supportingSections.filter((section) => !inlineSections.includes(section));
   if (usesReferenceLayout) {
     const panelOrder = isBradycardia
-      ? ["Critical CHANGES", `DRUG DOSES and treatments ${isPeds ? "PEDS" : "ADULT"}`, "During resuscitation"]
+      ? ["Critical CHANGES", `Drug Doses and Treatments ${isPeds ? "PEDS" : "ADULT"}`, "During resuscitation"]
       : ["BIPHASIC CARDIOVERSION energy levels", "Critical CHANGES", "During resuscitation"];
     rightSections = rightSections.sort((a, b) => panelOrder.indexOf(a.title) - panelOrder.indexOf(b.title));
   }
@@ -1565,8 +1565,8 @@ function renderHypotensionCase(protocol) {
         </div>
 
         <aside class="hypotension-dose-stack">
-          ${doseBox("DRUG Doses and Treatments ADULT", adult, "adult")}
-          ${doseBox("DRUG Doses and Treatments PEDS", peds, "peds")}
+          ${doseBox("Drug Doses and Treatments ADULT", adult, "adult")}
+          ${doseBox("Drug Doses and Treatments PEDS", peds, "peds")}
           <section class="hypotension-bp-box">
             <div class="hypotension-bp-head"><span>Age</span><span>&lt;5<sup>th</sup> % systolic BP</span></div>
             <div class="hypotension-bp-row"><span>Preemie</span><b>&lt;57</b></div>
@@ -1831,7 +1831,7 @@ function renderMentalStatusCase(protocol) {
 
         <div class="mental-right-stack">
           <section class="mental-panel mental-drugs anaphylaxis-aligned-drugs">
-            <h3>Drug Doses and Treatments Adult</h3>
+            <h3>Drug Doses and Treatments ADULT</h3>
             <div class="mental-dose-body">
               <div class="drug-row"><div class="drug-label">Naloxone:</div><div class="drug-value"><div class="drug-option">0.4-2mg IV/IM/SC, repeat every 3 min as necessary</div></div></div>
               <div class="drug-row"><div class="drug-label">Flumazenil:</div><div class="drug-value"><div class="drug-option">0.2mg IV, repeat as necessary</div></div></div>
@@ -2478,7 +2478,7 @@ function renderVfVtCase(protocol) {
 
       <div class="vfvt-right">
         <section class="vfvt-panel vfvt-drugs">
-          <h3>Drug doses <span>and treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
+          <h3>Drug Doses <span>and Treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
           <div class="vfvt-panel-body">
             <div class="vfvt-dose-row"><b>Epinephrine:</b><span>${isPeds ? `<ul class="vfvt-dose-list"><li>10 MICROgrams IV, repeat every 3-5 min</li></ul>` : `<ul class="vfvt-dose-list"><li>1mg IV, repeat every 3-5 min</li></ul>`}</span></div>
             <div class="vfvt-subtitle vfvt-antiarrhythmics-heading">ANTIARRHYTHMICS</div>

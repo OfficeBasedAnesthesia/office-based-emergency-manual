@@ -6550,3 +6550,23 @@ html.phone-preview-mode #app .spinal-primary { gap: 14px; }
 #app .spinal-primary > .anaphylaxis-main-box { padding-bottom: 0; }
 #app .spinal-primary .anaphylaxis-checklist > .anaphylaxis-line:last-child { margin-bottom: 0; }
 #app .spinal-treatment-steps > ol > li { margin-bottom: 14px; }
+
+/* Table dividers run edge to edge; text retains its inset padding. */
+#app .manual-detail-page[data-protocol-category] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) {
+  padding-left: 0;
+  padding-right: 0;
+}
+#app .manual-detail-page[data-protocol-category] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) > b {
+  padding-left: 14px;
+}
+#app .manual-detail-page[data-protocol-category] :is(.vfvt-during-body, .asystole-during-body, .brady-during-body, .tachy-during-body) > :nth-child(2n) {
+  padding-right: 14px;
+}
+#app .manual-detail-page .section-body:has(> .manual-label-row) {
+  padding-left: 0;
+  padding-right: 0;
+}
+#app .manual-detail-page .section-body > .manual-label-row {
+  padding-left: 14px;
+  padding-right: 14px;
+}
