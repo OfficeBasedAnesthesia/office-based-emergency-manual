@@ -1728,7 +1728,7 @@ function renderLastCase(protocol) {
     .filter((item) => !/^Altered mental status, neurological symptoms/i.test(item));
   const dosePanel = (population, midazolam, tone) => `
     <section class="last-dose-box anaphylaxis-aligned-drugs ${tone}">
-      <h3>Drug Doses and Treatment ${population}</h3>
+      <h3>Drug Doses and Treatments ${population}</h3>
       <div class="last-dose-body">
         <div class="drug-row"><div class="drug-label">Lipid emulsion:</div><div class="drug-value"><div class="drug-option">Bolus 1.5 ml/kg IV over 1 min</div><div class="drug-option">Continue infusion 0.25 ml/kg/min</div><div class="drug-option">Increase infusion to 0.5 ml/kg/min if BP remains low</div></div></div>
         <div class="drug-row"><div class="drug-label">Midazolam:</div><div class="drug-value"><div class="drug-option">${escapeHtml(midazolam)}</div></div></div>
@@ -1831,7 +1831,7 @@ function renderMentalStatusCase(protocol) {
 
         <div class="mental-right-stack">
           <section class="mental-panel mental-drugs anaphylaxis-aligned-drugs">
-            <h3>Drug Doses and Treatment Adult</h3>
+            <h3>Drug Doses and Treatments Adult</h3>
             <div class="mental-dose-body">
               <div class="drug-row"><div class="drug-label">Naloxone:</div><div class="drug-value"><div class="drug-option">0.4-2mg IV/IM/SC, repeat every 3 min as necessary</div></div></div>
               <div class="drug-row"><div class="drug-label">Flumazenil:</div><div class="drug-value"><div class="drug-option">0.2mg IV, repeat as necessary</div></div></div>
@@ -1911,7 +1911,7 @@ function renderMhCase(protocol) {
         </div>
 
         <aside class="mh-dose-box anaphylaxis-aligned-drugs">
-          <h3>Drug Doses and Treatment ADULT</h3>
+          <h3>Drug Doses and Treatments ADULT</h3>
           <div class="mh-aligned-dose-body">
             <div class="drug-row"><div class="drug-label">Dantrolene:</div><div class="drug-value"><div class="drug-option">Reconstitute 20mg vial in 60cc sterile water (shake until dilute)</div></div></div>
             <div class="mh-dose-alternative">--- or ---</div>
@@ -1932,7 +1932,7 @@ function renderMhCase(protocol) {
         </aside>
 
         <section class="mh-differential anaphylaxis-aligned-drugs">
-          <h3>DIFFERENTIAL <span>diagnosis (consider if refractory to high doses of dantrolene)</span></h3>
+          <h3>Differential Diagnosis <span>(consider if refractory to high doses of dantrolene)</span></h3>
           <div class="mh-differential-rows">${diff.map(diffColumn).join("")}</div>
         </section>
       </div>
@@ -1959,16 +1959,25 @@ function renderSpinalCase(protocol) {
         <div class="spinal-primary">
           <div class="anaphylaxis-start-badge">START</div>
           <div class="anaphylaxis-main-box">${renderSlideChecklist(checklist, (text) => escapeHtml(text).replace(/^(\d+)\s+/, "$1. "))}</div>
-          <section class="spinal-treatment">
-            <h3>Treat hypotension</h3><div class="spinal-arrow">↓</div><p>Phenylephrine first line</p>
-            <div class="spinal-arrow">↓</div><h3>Treat bradycardia</h3><div class="spinal-arrow">↓</div>
-            <p>Reverse with atropine and ephedrine</p><p>Epinephrine second line</p>
-            <p>${link("Go to CHKLST 3-BRADYCARDIA", "acls-bradycardia-unstable")}</p>
-            <div class="spinal-arrow">↓</div><h3>Treat respiratory insufficiency</h3>
-            <div class="spinal-arrow">↓</div>
-            <p>Reverse with naloxone, flumazenil if necessary</p>
-            <div class="spinal-arrow">↓</div>
-            <section class="spinal-labs"><h3>Consider drawing labs for transfer</h3><div class="spinal-arrow">↓</div><p>CBC, electrolytes, ABG</p></section>
+          <section class="spinal-treatment spinal-treatment-steps">
+            <ol start="4">
+              <li><strong>Treat hypotension</strong>
+                <ul><li>Phenylephrine first line</li></ul>
+              </li>
+              <li><strong>Treat bradycardia</strong>
+                <ul>
+                  <li>Reverse with atropine and ephedrine</li>
+                  <li>Epinephrine second line</li>
+                  <li>${link("Go to CHKLST 3-BRADYCARDIA", "acls-bradycardia-unstable")}</li>
+                </ul>
+              </li>
+              <li><strong>Treat respiratory insufficiency</strong>
+                <ul><li>Reverse with naloxone, flumazenil if necessary</li></ul>
+              </li>
+              <li><strong>Consider drawing labs for transfer</strong>
+                <ul><li>CBC, electrolytes, ABG</li></ul>
+              </li>
+            </ol>
           </section>
         </div>
 
@@ -1983,9 +1992,9 @@ function renderSpinalCase(protocol) {
             ])}</section>
             <section><h4>Breathing:</h4>${bulletList(["High Spinal", "Hypoventilation", `Hypoxia, go to ${link("CHKLST 20-HYPOXIA", "hypoxia")}`, "Increased PEEP", "Increased valsalva", "Persistent hyperventilation", "Pneumothorax", "Pulmonary edema"])}</section>
             <section><h4>Circulation:</h4>${bulletList([
-              `Bradycardia, adult ${link("CHKLST 3-BRADYCARDIA", "acls-bradycardia-unstable")} peds ${link("CHKLST 7-BRADYCARDIA", "pals-bradycardia-unstable")}`,
+              `Bradycardia, adult ${link("CHKLST 3-BRADYCARDIA", "acls-bradycardia-unstable")}; peds ${link("CHKLST 7-BRADYCARDIA", "pals-bradycardia-unstable")}`,
               `Malignant hyperthermia, go to ${link("CHKLST 23-MH", "mh-adult-ped-dosing")}`,
-              `Tachycardia, adult ${link("CHKLST 4-TACHYCARDIA", "acls-tachycardia-unstable")} peds ${link("CHKLST 8-TACHYCARDIA", "pals-tachycardia-unstable")}`,
+              `Tachycardia, adult ${link("CHKLST 4-TACHYCARDIA", "acls-tachycardia-unstable")}; peds ${link("CHKLST 8-TACHYCARDIA", "pals-tachycardia-unstable")}`,
               "Bone cementing", "Myocardial infarction", `Emboli, go to ${link("CHKLST 16-EMBOLI", "embolism-fat-venous-pulmonary")}`, "Tamponade"
             ])}</section>
             </div>
@@ -1993,7 +2002,7 @@ function renderSpinalCase(protocol) {
         </div>
 
         <aside class="spinal-dose-box anaphylaxis-aligned-drugs">
-          <h3>DRUG Doses <span>and Treatment ADULT</span></h3>
+          <h3>Drug Doses <span>and Treatments ADULT</span></h3>
           <div class="spinal-aligned-dose-body">${[
             ["Atropine", "0.5mg IV; max 3mg total"], ["Naloxone", "0.4-2mg IV/IM/SC, repeat every 3 min as necessary"],
             ["Flumazenil", "0.2mg IV, repeat as necessary"], ["Ephedrine", "5-25mg IV, repeat as necessary"],
@@ -2074,10 +2083,10 @@ function renderPostoperativeAirwayCase(protocol) {
         <section class="postop-diff-box">
           <h3>Differential Diagnosis</h3>
           ${alignedRows([
-            ["Airway obstruction", ["Administer FIO2 100%, suction secretions, jaw-thrust, insert oral or nasal airway"]],
-            ["Anatomical management", ["Laryngospasm treatment includes removing irritating stimulus, hyperextend neck, elevating head, oxygenation, suction, or positive pressure ventilation"]],
-            ["Obstruction sleep apnea", ["Monitoring apnea and oxygen saturation"]],
-            ["Postoperative hypoxemia", ["Address underlying cause (i.e., opioids, general anesthesia, insufficient reversal of neuromuscular blocking agents, decreased chest wall compliance, abdominal distension, constrictive dressings, or postoperative pain)"]]
+            ["Airway obstruction", ["100% oxygen, suction, jaw thrust; insert oral or nasal airway."]],
+            ["Anatomical management", ["Laryngospasm: remove stimulus; hyperextend neck, elevate head; oxygen, suction or positive-pressure ventilation."]],
+            ["Obstruction sleep apnea", ["Monitor apnea and oxygen saturation."]],
+            ["Postoperative hypoxemia", ["Address causes: opioids/anesthesia, incomplete neuromuscular reversal, reduced chest compliance, abdominal distension, tight dressings or pain."]]
           ])}
         </section>
         <aside class="postop-side">
@@ -2291,7 +2300,7 @@ function renderEmbolismCase(protocol) {
 
         <aside class="embolism-side">
           <section class="vfvt-panel vfvt-drugs">
-            <h3>Drug Doses and Treatment ADULT</h3>
+            <h3>Drug Doses and Treatments ADULT</h3>
             <div class="vfvt-panel-body">
               <div class="embolism-treatment">
                 <ul class="embolism-treatment-list">

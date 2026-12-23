@@ -2757,7 +2757,7 @@ window.protocols = [
       "Avoid vasopressin, calcium channel blockers, beta blockers, and local anesthetics",
       "Reduce epinephrine to <1 MICROgram/kg for hypotension",
       "Altered mental status, neurological symptoms, cardiovascular instability following regional anesthetic",
-      "DRUG DOSES and treatment ADULT",
+      "DRUG DOSES and Treatments ADULT",
       "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
       "Midazolam 2mg",
       "Epinephrine <1 MICROgram/kg",
@@ -2768,7 +2768,7 @@ window.protocols = [
       "Continue infusion for at least 10 min after stable vitals Max 10ml/kg over first 30 min",
       "9 Post LAST events at www.lipidrescue.org",
       "10 Report use of LIPID at www.lipidregistry.org",
-      "DRUG DOSES and treatment PEDS",
+      "DRUG DOSES and Treatments PEDS",
       "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
       "Midazolam 0.05-1 mg/kg IV",
       "Epinephrine <1 MICROgram/kg"
@@ -2801,7 +2801,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatment ADULT",
+        "title": "DRUG DOSES and Treatments ADULT",
         "items": [
           "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
           "Midazolam 2mg",
@@ -2816,7 +2816,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatment PEDS",
+        "title": "DRUG DOSES and Treatments PEDS",
         "items": [
           "Lipid emulsion bolus 1.5 ml/kg IV over 1 min continue infusion 0.25 ml/kg/min increase infusion to 0.5 ml/kg/min if BP remains low",
           "Midazolam 0.05-1 mg/kg IV",
@@ -2941,7 +2941,7 @@ window.protocols = [
       "Consider expert consultation, neurology, during transfer sign-out",
       "7 Review medications and antagonists",
       "Delirium, obtundation, coma, confusion, speech deficit",
-      "DRUG DOSES and treatment ADULT",
+      "DRUG DOSES and Treatments ADULT",
       "Naloxone 0.4-2mg IV/IM/SC, repeat every 3 min as necessary",
       "Flumazenil 0.2mg IV, repeat as necessary",
       "Dextrose 50 cc D50W IV",
@@ -2998,7 +2998,7 @@ window.protocols = [
         ]
       },
       {
-        "title": "DRUG DOSES and treatment ADULT",
+        "title": "DRUG DOSES and Treatments ADULT",
         "items": [
           "Naloxone 0.4-2mg IV/IM/SC, repeat every 3 min as necessary",
           "Flumazenil 0.2mg IV, repeat as necessary",

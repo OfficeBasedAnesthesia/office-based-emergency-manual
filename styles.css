@@ -6510,3 +6510,43 @@ html.phone-preview-mode #app .hypotension-sheet .hypotension-differential-groups
   font-weight: 800;
   line-height: 1.2;
 }
+
+/* Continue spinal response actions as numbered steps with supporting chevrons. */
+#app .spinal-sheet .spinal-treatment.spinal-treatment-steps {
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 12px;
+}
+#app .spinal-treatment-steps > ol {
+  margin: 0;
+  padding-left: 16px;
+  font-family: inherit;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+#app .spinal-treatment-steps > ol > li { margin: 0 0 16px; }
+#app .spinal-treatment-steps > ol > li::marker { font-weight: 700; }
+#app .spinal-treatment-steps ul { margin: 8px 0 0 -16px; padding: 0; list-style: none; }
+#app .spinal-treatment-steps ul > li {
+  position: relative;
+  margin: 8px 0 0;
+  padding-left: 16px;
+  font-weight: 400;
+}
+#app .spinal-treatment-steps ul > li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: #8b98a8;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Keep the transition from spinal step 3 to step 4 at the same list rhythm. */
+html.phone-preview-mode #app .spinal-primary { gap: 14px; }
+#app .spinal-primary > .anaphylaxis-main-box { padding-bottom: 0; }
+#app .spinal-primary .anaphylaxis-checklist > .anaphylaxis-line:last-child { margin-bottom: 0; }
+#app .spinal-treatment-steps > ol > li { margin-bottom: 14px; }

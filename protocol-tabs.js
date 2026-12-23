@@ -92,7 +92,7 @@
           button.tabIndex = i === index ? 0 : -1;
         });
         description.textContent = labels[index][1];
-        description.hidden = (prefix === "hypoxia" && (index === 2 || index === 3 || index === 4)) || (isMh && index > 0) || (isMental && (index === 2 || index === 3 || index === 4 || index === 5)) || (isLast && index > 0) || (index === 1 && (isHyper || (!isLast && !isMental && !isMh)));
+        description.hidden = (prefix === "hypoxia" && (index === 2 || index === 3 || index === 4)) || (isMh && index > 0) || (isMental && index > 0) || (isLast && index > 0) || (index === 1 && (isHyper || (!isLast && !isMental && !isMh)));
       }
       flow.before(nav, description);
       select(0);
