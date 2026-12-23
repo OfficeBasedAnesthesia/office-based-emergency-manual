@@ -683,7 +683,9 @@ function renderSlideChecklist(items, formatText = escapeHtml) {
 }
 
 function renderSlideSection(section, protocolId = "") {
-  const html = renderSlideSectionContent(section, protocolId);
+  let html = renderSlideSectionContent(section, protocolId);
+  if (["acls-bradycardia-unstable", "acls-tachycardia-unstable"].includes(protocolId)) html = html.replaceAll("Critical CHANGES", "Critical Changes").replaceAll(">During resuscitation<", ">During Resuscitation<");
+  if (protocolId === "acls-tachycardia-unstable") html = html.replaceAll("BIPHASIC CARDIOVERSION energy levels", "Biphasic Conversion Energy Levels");
   const collapsibleTitles = [
     "Critical CHANGES",
     "Drug Doses and Treatments ADULT",
@@ -830,14 +832,18 @@ function renderSlideSectionContent(section, protocolId = "") {
     const heading = protocolId === "acls-bradycardia-unstable"
       ? section.title.replace("DOSES", "doses")
       : section.title;
-    const renderDrugRows = (items) => protocolId !== "acls-bradycardia-unstable"
-      ? drugRowsForSlide(items)
-      : items.map((item) => {
-          const match = normalizeDrugItem(item).match(/^(Atropine|Epinephrine|Dopamine|Beta-blocker|Ca chan blocker):?\s+(.+)$/i);
-          return match
-            ? `<div class="drug-row"><div class="drug-value" style="grid-column:1 / -1"><b>${escapeHtml(match[1])}:</b> <span class="brady-dose-marker" aria-hidden="true">›</span> <span class="brady-dose-text">${escapeHtml(match[2])}</span></div></div>`
-            : drugRowsForSlide([item]);
-        }).join("");
+    const renderDrugRows = (items) => {
+      if (protocolId !== "acls-bradycardia-unstable") return drugRowsForSlide(items);
+      const renderRows = (entries) => entries.map((item) => {
+        const match = normalizeDrugItem(item).match(/^(Atropine|Epinephrine|Dopamine|Beta-blocker|Ca chan blocker):?\s+(.+)$/i);
+        return match
+          ? `<div class="drug-row"><div class="drug-value" style="grid-column:1 / -1"><b>${escapeHtml(match[1])}:</b> <span class="brady-dose-marker" aria-hidden="true">›</span> <span class="brady-dose-text">${escapeHtml(match[2])}</span></div></div>`
+          : drugRowsForSlide([item]);
+      }).join("");
+      const overdoseIndex = items.findIndex(item => /^Overdose Treatments$/i.test(item));
+      if (overdoseIndex < 0) return renderRows(items);
+      return `${renderRows(items.slice(0, overdoseIndex))}<section class="brady-overdose-group" aria-label="Overdose Treatments"><h4>Overdose Treatments</h4>${renderRows(items.slice(overdoseIndex + 1))}</section>`;
+    };
     return `
       <section class="section-card section-${tone} ${extraClass} ${protocolId === "allergies-anaphylaxis" && /ADULT|PEDS/i.test(section.title) ? "anaphylaxis-aligned-drugs" : ""}">
         <div class="section-header">${escapeHtml(heading)}</div>
@@ -1775,11 +1781,14 @@ function renderLastCase(protocol) {
 }
 
 function linkifyLastChecklist(text) {
-  if (/^If VF\/VT/i.test(text)) {
-    return 'If VF/VT, <span class="last-link-pair">adult <button class="manual-case-link" type="button" data-open-protocol="acls-cardiac-arrest-vf-vt">CHKLST 1-VF/VT</button></span>; <span class="last-link-pair">peds <button class="manual-case-link" type="button" data-open-protocol="pals-cardiac-arrest-vf-vt">CHKLST 5-VF/VT</button></span>';
-  }
-  if (/^If asystole\/PEA/i.test(text)) {
-    return 'If asystole/PEA, <span class="last-link-pair">adult <button class="manual-case-link" type="button" data-open-protocol="acls-cardiac-arrest-asystole-pea">CHKLST 2-Asystole/PEA</button></span>; <span class="last-link-pair">peds <button class="manual-case-link" type="button" data-open-protocol="pals-cardiac-arrest-asystole-pea">CHKLST 6-Asystole/PEA</button></span>';
+  const rhythms = [
+    [/^If VF\/VT/i, "VF/VT", "acls-cardiac-arrest-vf-vt", "pals-cardiac-arrest-vf-vt"],
+    [/^If asystole\/PEA/i, "Asystole/PEA", "acls-cardiac-arrest-asystole-pea", "pals-cardiac-arrest-asystole-pea"]
+  ];
+  const rhythm = rhythms.find(([pattern]) => pattern.test(text));
+  if (rhythm) {
+    const [, label, adultId, pedsId] = rhythm;
+    return `<span class="last-rhythm-links"><span>${label}:</span><button class="manual-case-link" type="button" data-open-protocol="${adultId}" aria-label="Adult ${label} checklist">Adult</button><span aria-hidden="true">·</span><button class="manual-case-link" type="button" data-open-protocol="${pedsId}" aria-label="Pediatric ${label} checklist">Peds</button></span>`;
   }
   return linkifyHypotensionChecklist(text).replace(
     "CHKLST 26-Transfer of non-MH patient",
@@ -1816,12 +1825,12 @@ function renderMentalStatusCase(protocol) {
 
         <div class="mental-center-stack">
           <section class="mental-panel labs">
-            <h3>Consider LABs during transfer sign-out</h3>
+            <h3>Consider LABs during Transfer Sign-Out</h3>
             <div>Complete blood count, metabolic panel, electrolytes, liver function tests</div>
             <div>Urinalysis, urine toxicology</div>
           </section>
           <section class="mental-panel stroke">
-            <h3>STROKE assessment</h3>
+            <h3>Stroke Assessment</h3>
             <div class="mental-stroke-row"><b>Facial droop:</b><span>Smile, show teeth</span></div>
             <div class="mental-stroke-row"><b>Arm drift:</b><span>Close eyes, extend arms forward, palms up for 10 sec</span></div>
             <div class="mental-stroke-row"><b>Speech:</b><span>Say “It is a sunny day in Boston”</span></div>
@@ -1847,8 +1856,7 @@ function renderMentalStatusCase(protocol) {
         <section class="mental-panel mental-reversible">
           <h3>Reversible Causes</h3>
           <div class="mental-reversible-grid">
-            <div>${reversibleLeft.map((item) => `<div>${linkifyMentalText(item)}</div>`).join("")}</div>
-            <div>${reversibleRight.map((item) => `<div>${linkifyMentalText(item)}</div>`).join("")}</div>
+            <div>${[...reversibleLeft, ...reversibleRight].map((item) => `<div>${linkifyMentalText(item)}</div>`).join("")}</div>
           </div>
         </section>
       </div>
@@ -1916,9 +1924,12 @@ function renderMhCase(protocol) {
             <div class="drug-row"><div class="drug-label">Dantrolene:</div><div class="drug-value"><div class="drug-option">Reconstitute 20mg vial in 60cc sterile water (shake until dilute)</div></div></div>
             <div class="mh-dose-alternative">--- or ---</div>
             <div class="drug-row"><div class="drug-label">Ryanodex:</div><div class="drug-value"><div class="drug-option">Reconstitute 250mg vial with 5 cc sterile water (shake until orange and opaque)</div></div></div>
-            <div class="mh-shared-dose">
-              <div class="drug-option">Give 2.5mg/kg, repeat up to 10mg/kg until symptoms subside</div>
-              <div class="drug-option">Rarely may require up to 30mg/kg</div>
+            <div class="drug-row mh-dosing-row">
+              <div class="drug-label">Dantrolene / Ryanodex dosing:</div>
+              <div class="drug-value">
+                <div class="drug-option">Give 2.5mg/kg, repeat up to 10mg/kg until symptoms subside</div>
+                <div class="drug-option">Rarely may require up to 30mg/kg</div>
+              </div>
             </div>
             <div class="drug-row"><div class="drug-label">Bicarbonate:</div><div class="drug-value"><div class="drug-option">1-2mEq/kg, slow IV push max 50mEq</div></div></div>
           </div>
@@ -2936,10 +2947,10 @@ function appShortAsystoleSteps(isPeds) {
     primary("4 Start CPR and assessment cycle"),
     action(`Perform CPR: 100-120/min, ${isPeds ? "8" : "10"} breaths/min`),
     isPeds ? bullet("Do not stop compressions for pulse check, use ETCO<sub>2</sub> for ROSC") : "",
-    action(`Give epinephrine every 3-5 min (${appShortStepsTabLink("DRUGS", "doses")})`),
+    action(`Give epinephrine every 3-5 min (${appShortStepsTabLink("DRUGS", "DRUGS")})`),
     action("Assess every 2 minutes"),
     bullet("Check rhythm; if organized, check pulse"),
-    deep(`If asystole/PEA continues: restart step 4, read aloud ${appShortStepsTabLink("H&Ts", "Hs and Ts")}`),
+    deep(`If asystole/PEA continues: restart step 4, read ${appShortStepsTabLink("H&Ts", "H&Ts")}`),
     deep(`If VF/VT: resume CPR, go to ${vfvt}`)
   ].join("");
 }
@@ -2952,12 +2963,12 @@ function appShortBradycardiaSteps(isPeds) {
     primary("1 Call for help and a code cart"),
     primary("2 Turn FiO<sub>2</sub> to 100%, turn off volatile anesthetics"),
     prompt("Assess adequate ventilation/oxygenation"),
-    primary(`3 Give atropine <span class="brady-inline-reference">(${appShortStepsTabLink("DRUGS", "doses")})</span>`),
+    primary(`3 Give atropine <span class="brady-inline-reference">(${appShortStepsTabLink("DRUGS", "DRUGS")})</span>`),
     primary("4 Stop surgical stimulation (if laparoscopy, desufflate)"),
     primary("5 If refractory to atropine"),
-    detail(`${isPeds ? "Start epinephrine" : "Start epinephrine or dopamine infusion"} <span class="brady-inline-reference">(${appShortStepsTabLink("DRUGS", "doses")})</span>`),
+    detail(`${isPeds ? "Start epinephrine" : "Start epinephrine or dopamine infusion"} <span class="brady-inline-reference">(${appShortStepsTabLink("DRUGS", "DRUGS")})</span>`),
     `<div class="alternative-divider">-- or --</div>`,
-    detail(`Start transcutaneous pacing <span class="brady-inline-reference">(${appShortStepsTabLink("PACING", "pacing steps")})</span>`),
+    detail(`Start transcutaneous pacing <span class="brady-inline-reference">(${appShortStepsTabLink("PACING", "PACING")})</span>`),
     `<div class="anaphylaxis-subhead">Consider</div>`,
     prompt(`Drug-induced causes (beta-blockers, Ca chan blockers${isPeds ? "" : ", digoxin"})`)
   ].join("");

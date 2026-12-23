@@ -6570,3 +6570,50 @@ html.phone-preview-mode #app .spinal-primary { gap: 14px; }
   padding-left: 14px;
   padding-right: 14px;
 }
+
+/* Compact rhythm links and an even transition into LAST lipid therapy. */
+#app .last-rhythm-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  row-gap: 4px;
+}
+#app .last-primary .anaphylaxis-line:has(> .last-rhythm-links)::before { content: "›"; }
+html.phone-preview-mode #app .last-primary { gap: 0; }
+#app .last-primary > .anaphylaxis-main-box { padding-bottom: 0; }
+#app .last-primary .anaphylaxis-checklist > .anaphylaxis-line:last-child { margin-bottom: 0; }
+
+/* Reversible causes read as one continuous, evenly spaced list. */
+#app .mental-sheet .mental-reversible-grid { grid-template-columns: minmax(0, 1fr); }
+
+/* Keep the PEA/asystole Hs and Ts list free of a horizontal divider. */
+#app .asystole-sheet .two-column-reference > div + div { border-top: 0; }
+
+/* Nest overdose-specific guidance within the main drug panel. */
+#app .bradycardia-sheet .brady-overdose-group {
+  margin: 14px 4px 4px;
+  padding: 12px 10px 4px;
+  border-left: 3px solid #235f8f;
+  background: #f1f6fa !important;
+  color: inherit !important;
+}
+#app .bradycardia-sheet .brady-overdose-group > h4 {
+  margin: 0 0 8px;
+  padding: 0;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit;
+  font-weight: 700;
+}
+html.app-dark #app .bradycardia-sheet .brady-overdose-group { background: #17283d !important; border-left-color: #83b7eb; }
+
+/* Pacing aligns with the other bradycardia tab panels. */
+#app .bradycardia-sheet .brady-pacing-box { margin-top: 0; }
+
+/* Keep VF/VT reversible causes continuous beneath Hypoxia. */
+#app .vfvt-sheet .vfvt-cause-grid > div + div { border-top: 0; }
+
+/* Match the Hs-to-Ts transition to the spacing between individual causes. */
+html.phone-preview-mode #app .asystole-sheet .two-column-reference > div:first-child { padding-bottom: 3px; }
+html.phone-preview-mode #app .asystole-sheet .two-column-reference > div + div { padding-top: 3px; }

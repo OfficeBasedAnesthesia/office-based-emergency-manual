@@ -364,7 +364,7 @@ window.protocols = [
       "Atropine 0.5mg IV; max 3mg total",
       "Epinephrine 2-10 MICROgram/min IV",
       "Dopamine 2-20 MICROgram/kg/min IV",
-      "OVERDOSE Treatments",
+      "Overdose Treatments",
       "Beta-blocker Glucagon 2-4mg IV push",
       "Ca chan blocker Ca chloride 1g IV push",
       "During resuscitation",
@@ -411,7 +411,7 @@ window.protocols = [
           "Atropine 0.5mg IV; max 3mg total",
           "Epinephrine 2-10 MICROgram/min IV",
           "Dopamine 2-20 MICROgram/kg/min IV",
-          "OVERDOSE Treatments",
+          "Overdose Treatments",
           "Beta-blocker Glucagon 2-4mg IV push",
           "Ca chan blocker Ca chloride 1g IV push"
         ]
@@ -938,7 +938,7 @@ window.protocols = [
       "Drug Doses and Treatments PEDS",
       "Atropine 0.01-0.2mg/kg IV; max 3mg total",
       "Epinephrine 10 MICROgram/kg IV",
-      "OVERDOSE Treatments",
+      "Overdose Treatments",
       "Ca chan blocker Ca chloride 10-20mg IV push",
       "--- or --- Ca gluconate 50mg/kg IV",
       "If ineffective, then Glucagon at above doses",
@@ -992,7 +992,7 @@ window.protocols = [
         "items": [
           "Atropine 0.01-0.2mg/kg IV; max 3mg total",
           "Epinephrine 10 MICROgram/kg IV",
-          "OVERDOSE Treatments",
+          "Overdose Treatments",
           "Ca chan blocker Ca chloride 10-20mg IV push",
           "--- or --- Ca gluconate 50mg/kg IV",
           "If ineffective, then Glucagon at above doses"
