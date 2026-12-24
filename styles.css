@@ -6590,23 +6590,25 @@ html.phone-preview-mode #app .last-primary { gap: 0; }
 /* Keep the PEA/asystole Hs and Ts list free of a horizontal divider. */
 #app .asystole-sheet .two-column-reference > div + div { border-top: 0; }
 
-/* Nest overdose-specific guidance within the main drug panel. */
-#app .bradycardia-sheet .brady-overdose-group {
-  margin: 14px 4px 4px;
+/* Overdose treatment matches the other drug-table subsections. */
+#app .manual-detail-page[data-protocol-category] .bradycardia-sheet .brady-overdose-group {
+  margin: 12px -10px 0;
   padding: 12px 10px 4px;
-  border-left: 3px solid #235f8f;
-  background: #f1f6fa !important;
+  border: 0;
+  border-top: 2px solid #aaa;
+  background: transparent !important;
   color: inherit !important;
 }
 #app .bradycardia-sheet .brady-overdose-group > h4 {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   padding: 0;
   background: transparent !important;
   color: inherit !important;
-  font: inherit;
-  font-weight: 700;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 800;
 }
-html.app-dark #app .bradycardia-sheet .brady-overdose-group { background: #17283d !important; border-left-color: #83b7eb; }
 
 /* Pacing aligns with the other bradycardia tab panels. */
 #app .bradycardia-sheet .brady-pacing-box { margin-top: 0; }
@@ -6617,3 +6619,69 @@ html.app-dark #app .bradycardia-sheet .brady-overdose-group { background: #17283
 /* Match the Hs-to-Ts transition to the spacing between individual causes. */
 html.phone-preview-mode #app .asystole-sheet .two-column-reference > div:first-child { padding-bottom: 3px; }
 html.phone-preview-mode #app .asystole-sheet .two-column-reference > div + div { padding-top: 3px; }
+
+/* Antiarrhythmics is a subsection within the VF/VT drug table. */
+#app .vfvt-drugs .vfvt-antiarrhythmics-subheading {
+  margin: 12px -10px 4px;
+  padding: 12px 10px 4px;
+  border-top: 2px solid #aaa;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 800;
+}
+html.phone-preview-mode #app .vfvt-sheet .vfvt-cause-grid > div:first-child { padding-bottom: 3px; }
+html.phone-preview-mode #app .vfvt-sheet .vfvt-cause-grid > div + div { padding-top: 3px; }
+#app .vfvt-defib .vfvt-instructions { padding: 14px 16px; line-height: 1.5; }
+#app .vfvt-defib-steps { margin: 0; padding-left: 20px; }
+#app .vfvt-defib-steps > li { margin: 0 0 14px; padding-left: 3px; }
+#app .vfvt-defib-steps > li:last-child { margin-bottom: 0; }
+
+/* Toxin and hyperkalemia labels are subsections within the PEA/asystole drug table. */
+#app .manual-detail-page[data-protocol-category] .asystole-drug-table .asystole-drug-group {
+  border-top: 2px solid #aaa;
+  padding-top: 0;
+}
+#app .manual-detail-page[data-protocol-category] .asystole-drug-table .asystole-drug-group > h4 {
+  margin: 0 0 4px;
+  padding: 12px 14px 4px;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Give each pacing instruction room while preserving the numbered alignment. */
+#app .bradycardia-sheet .brady-pacing-body {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+}
+#app .bradycardia-sheet .brady-pacing-row {
+  margin: 0;
+  grid-template-columns: 22px minmax(0, 1fr);
+  column-gap: 10px;
+  line-height: 1.5;
+}
+#app .manual-detail-page[data-protocol-category] .brady-pacing-body > .brady-capture-details {
+  margin: -6px 0 0 32px;
+  gap: 10px;
+}
+#app .manual-detail-page[data-protocol-category] .brady-pacing-body > .brady-capture-details > div { line-height: 1.5; }
+
+/* Match the PALS overdose subsection to the ACLS drug-table hierarchy. */
+#app .pals-brady-drug-card .pals-brady-overdose { border-top: 2px solid #aaa; }
+#app .manual-detail-page[data-protocol-category] .pals-brady-drug-card .pals-brady-overdose > h4 {
+  margin: 0 0 4px;
+  padding: 12px 14px 4px;
+  background: transparent !important;
+  color: inherit !important;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.3;
+  font-weight: 800;
+}

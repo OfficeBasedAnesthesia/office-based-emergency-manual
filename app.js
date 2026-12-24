@@ -686,6 +686,8 @@ function renderSlideSection(section, protocolId = "") {
   let html = renderSlideSectionContent(section, protocolId);
   if (["acls-bradycardia-unstable", "acls-tachycardia-unstable"].includes(protocolId)) html = html.replaceAll("Critical CHANGES", "Critical Changes").replaceAll(">During resuscitation<", ">During Resuscitation<");
   if (protocolId === "acls-tachycardia-unstable") html = html.replaceAll("BIPHASIC CARDIOVERSION energy levels", "Biphasic Conversion Energy Levels");
+  if (protocolId === "pals-tachycardia-unstable") html = html.replaceAll("BIPHASIC CARDIOVERSION energy levels", "Biphasic Cardioversion Energy Levels");
+  if (protocolId === "pals-tachycardia-unstable") html = html.replaceAll(">During resuscitation<", ">During Resuscitation<");
   const collapsibleTitles = [
     "Critical CHANGES",
     "Drug Doses and Treatments ADULT",
@@ -715,7 +717,7 @@ function renderSlideSectionContent(section, protocolId = "") {
     const peds = protocolId === "pals-tachycardia-unstable";
     return `
       ${peds ? `<section class="section-card pals-treatment-card">
-        <div class="section-header">CONDITION with pulse PEDS TREATMENT</div>
+        <div class="section-header">Condition with Pulse PEDS TREATMENT</div>
         <div class="pals-treatment-grid">
           ${[
             ["Narrow Complex, regular:", ["Adenosine: 0.1-0.3mg/kg IV push (1st dose 6mg max, 2nd dose 12mg max)"]],
@@ -996,7 +998,7 @@ function renderSlideInlineSection(section) {
     const captureDetails = section.items.slice(7);
     return `
       <section class="section-card brady-pacing-box">
-        <div class="section-header">${escapeHtml(section.title)}</div>
+        <div class="section-header">${escapeHtml(section.title.replace(/pacing instructions/i, "Pacing Instructions"))}</div>
         <div class="brady-pacing-body">
           ${numberedItems.map((item, index) => `
             <div class="brady-pacing-row"><b>${index + 1}.</b><span>${escapeHtml(item.replace(/^Confirm effective capture$/, "Confirm effective capture:"))}</span></div>
@@ -2492,7 +2494,7 @@ function renderVfVtCase(protocol) {
           <h3>Drug Doses <span>and Treatments ${isPeds ? "PEDS" : "ADULT"}</span></h3>
           <div class="vfvt-panel-body">
             <div class="vfvt-dose-row"><b>Epinephrine:</b><span>${isPeds ? `<ul class="vfvt-dose-list"><li>10 MICROgrams IV, repeat every 3-5 min</li></ul>` : `<ul class="vfvt-dose-list"><li>1mg IV, repeat every 3-5 min</li></ul>`}</span></div>
-            <div class="vfvt-subtitle vfvt-antiarrhythmics-heading">ANTIARRHYTHMICS</div>
+            <h4 class="vfvt-antiarrhythmics-subheading">Antiarrhythmics</h4>
             <div class="vfvt-dose-row"><b>Amiodarone:</b><span>${isPeds ? `<ul class="vfvt-dose-list"><li>1st and 2nd dose: 5mg/kg bolus</li></ul>` : `<ul class="vfvt-dose-list"><li>1<sup>st</sup> dose: 300mg/IV/IO</li><li>2<sup>nd</sup> dose: 150mg/IV/IO</li></ul>`}</span></div>
             ${isPeds ? `<div class="vfvt-dose-row"><b>Lidocaine:</b><span><ul class="vfvt-dose-list"><li>1mg/kg bolus</li></ul></span></div>` : `<div class="vfvt-dose-row"><b>Magnesium:</b><span><ul class="vfvt-dose-list"><li>1 to 2 g IV/IO for TdP</li></ul></span></div>`}
           </div>
@@ -2501,9 +2503,11 @@ function renderVfVtCase(protocol) {
         <section class="vfvt-panel vfvt-defib">
           <h3>DEFIBRILLATOR <span>instructions</span></h3>
           <div class="vfvt-panel-body vfvt-instructions">
-            <div>1. Place electrodes on chest</div>
-            <div>2. Turn defibrillator ON, set to DEFIB mode, and increase ENERGY LEVEL to ${isPeds ? "2-4 J/kg" : "highest setting"}</div>
-            <div>3. Deliver shock: press CHARGE, then SHOCK</div>
+            <ol class="vfvt-defib-steps">
+              <li>Place electrodes on chest</li>
+              <li>Turn defibrillator ON, set to DEFIB mode, and increase ENERGY LEVEL to ${isPeds ? "2-4 J/kg" : "highest setting"}</li>
+              <li>Deliver shock: press CHARGE, then SHOCK</li>
+            </ol>
           </div>
         </section>
 
