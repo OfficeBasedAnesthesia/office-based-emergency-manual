@@ -687,7 +687,7 @@ function renderSlideSection(section, protocolId = "") {
   if (["acls-bradycardia-unstable", "acls-tachycardia-unstable"].includes(protocolId)) html = html.replaceAll("Critical CHANGES", "Critical Changes").replaceAll(">During resuscitation<", ">During Resuscitation<");
   if (protocolId === "acls-tachycardia-unstable") html = html.replaceAll("BIPHASIC CARDIOVERSION energy levels", "Biphasic Conversion Energy Levels");
   if (protocolId === "pals-tachycardia-unstable") html = html.replaceAll("BIPHASIC CARDIOVERSION energy levels", "Biphasic Cardioversion Energy Levels");
-  if (protocolId === "pals-tachycardia-unstable") html = html.replaceAll(">During resuscitation<", ">During Resuscitation<");
+  if (["pals-tachycardia-unstable", "pals-bradycardia-unstable"].includes(protocolId)) html = html.replaceAll(">During resuscitation<", ">During Resuscitation<");
   const collapsibleTitles = [
     "Critical CHANGES",
     "Drug Doses and Treatments ADULT",
@@ -2501,7 +2501,7 @@ function renderVfVtCase(protocol) {
         </section>
 
         <section class="vfvt-panel vfvt-defib">
-          <h3>DEFIBRILLATOR <span>instructions</span></h3>
+          <h3>DEFIBRILLATOR <span>Instructions</span></h3>
           <div class="vfvt-panel-body vfvt-instructions">
             <ol class="vfvt-defib-steps">
               <li>Place electrodes on chest</li>
