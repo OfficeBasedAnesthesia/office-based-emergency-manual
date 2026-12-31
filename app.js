@@ -2837,6 +2837,7 @@ function render() {
   linkPhoneNumbers(app);
   if (phonePreviewMode && state.route === "categories") {
     applyAppShortTitle(app);
+    standardizeAppSectionHeadings(app);
     moveAppDrugsTabSecond(app);
     alignAppTabRow(app);
     // Some tab rows are added a moment later (protocol-tabs.js), so fix them up again then.
@@ -3839,3 +3840,31 @@ if (phonePreviewMode) {
 }
 loadHash();
 render();
+
+// Normalize display headings after tab labels have been resolved from source titles.
+function standardizeAppSectionHeadings(root) {
+  const sheet = root.querySelector(".manual-detail-page > :last-child");
+  if (!sheet) return;
+  const replacements = new Map([
+    ["DEFIBRILLATOR Instructions", "Defibrillator Instructions"],
+    ["TRANSCUTANEOUS Pacing Instructions", "Transcutaneous Pacing Instructions"],
+    ["Critical CHANGES", "Critical Changes"],
+    ["TRIGGERING AGENTS", "Triggering Agents"],
+    ["TOXIN Treatments", "Toxin Treatments"],
+    ["HYPERKALEMIA Treatments", "Hyperkalemia Treatments"],
+    ["Condition with Pulse PEDS TREATMENT", "Condition with Pulse PEDS Treatment"]
+  ]);
+  sheet.querySelectorAll("h3, h4, .section-header, .anaphylaxis-critical-header").forEach(heading => {
+    const text = heading.textContent.trim().replace(/\s+/g, " ");
+    const replacement = replacements.get(text);
+    if (!replacement) return;
+    // Preserve spans, links, and accessibility structure within the heading.
+    const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+    let node;
+    const words = replacement.split(/\s+/);
+    let index = 0;
+    while ((node = walker.nextNode())) {
+      node.textContent = node.textContent.replace(/\S+/g, () => words[index++] || "");
+    }
+  });
+}
