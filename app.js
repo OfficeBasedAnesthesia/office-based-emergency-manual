@@ -688,6 +688,9 @@ function renderSlideSection(section, protocolId = "") {
   if (protocolId === "acls-tachycardia-unstable") html = html.replaceAll("BIPHASIC CARDIOVERSION energy levels", "Biphasic Conversion Energy Levels");
   if (protocolId === "pals-tachycardia-unstable") html = html.replaceAll("BIPHASIC CARDIOVERSION energy levels", "Biphasic Cardioversion Energy Levels");
   if (["pals-tachycardia-unstable", "pals-bradycardia-unstable"].includes(protocolId)) html = html.replaceAll(">During resuscitation<", ">During Resuscitation<");
+  if (["allergies-anaphylaxis", "embolism-fat-venous-pulmonary", "failure-or-malfunction-of-cied"].includes(protocolId)) html = html.replaceAll("Critical CHANGES", "Critical Changes");
+  if (protocolId === "allergies-anaphylaxis") html = html.replaceAll("Common causes", "Common Causes");
+  if (protocolId === "failure-or-malfunction-of-cied") html = html.replaceAll("Essential information for surgical team", "Essential Information for Surgical Team").replaceAll("CIED technical support numbers", "CIED Technical Support Numbers");
   const collapsibleTitles = [
     "Critical CHANGES",
     "Drug Doses and Treatments ADULT",
@@ -771,7 +774,7 @@ function renderSlideSectionContent(section, protocolId = "") {
           </div>
           <div class="asystole-drug-row separated"><b>Bicarbonate:</b><span>${doseInstructions(["1-2mEq/kg, slow IV push; max 50mEq"])}</span></div>
           <div class="asystole-drug-group">
-            <h4>${escapeHtml(hyperkalemia?.title || "HYPERKALEMIA treatment")}</h4>
+            <h4>${escapeHtml((hyperkalemia?.title || "HYPERKALEMIA treatment").replace(/treatment$/i, "Treatments"))}</h4>
             <div class="asystole-drug-row"><b>Ca gluconate:</b><span>${doseInstructions([`${peds ? "60" : "30"}mg/kg IV, max 3000mg`])}</span></div>
             <div class="asystole-dose-alternative">--- or ---</div><div class="asystole-drug-row"><b>Ca chloride:</b><span>${doseInstructions([`${peds ? "20" : "10"}mg/kg IV, max 2000mg`])}</span></div>
           </div>
@@ -1686,7 +1689,7 @@ function renderHypoxiaCase(protocol) {
         </section>
 
         <section class="hypoxia-transfer-box">
-          <h3>Additional tests to suggest during transfer</h3>
+          <h3>Additional Tests to Suggest during Transfer</h3>
           ${list(["Fiberoptic bronchoscopy", "Chest x-ray", "Electrocardiogram", "Transesophageal echocardiogram", "Chest ultrasound"])}
         </section>
 
@@ -1827,7 +1830,7 @@ function renderMentalStatusCase(protocol) {
 
         <div class="mental-center-stack">
           <section class="mental-panel labs">
-            <h3>Consider LABs during Transfer Sign-Out</h3>
+            <h3>Consider Labs during Transfer Sign-Out</h3>
             <div>Complete blood count, metabolic panel, electrolytes, liver function tests</div>
             <div>Urinalysis, urine toxicology</div>
           </section>
@@ -1850,7 +1853,7 @@ function renderMentalStatusCase(protocol) {
             </div>
           </section>
           <section class="mental-panel mental-critical">
-            <h3>Critical CHANGES</h3>
+            <h3>Critical Changes</h3>
             <div class="mental-critical-body">${critical.map((item) => `<div class="${item.endsWith(":") ? "mental-critical-condition" : "mental-critical-direction"}">${item === "Start CPR" ? `<strong>${escapeHtml(item)}</strong>` : linkifyMentalText(item)}</div>`).join("")}</div>
           </section>
         </div>
@@ -1935,7 +1938,7 @@ function renderMhCase(protocol) {
             </div>
             <div class="drug-row"><div class="drug-label">Bicarbonate:</div><div class="drug-value"><div class="drug-option">1-2mEq/kg, slow IV push max 50mEq</div></div></div>
           </div>
-          <h4>HYPERKALEMIA <span>treatment</span></h4>
+          <h4>HYPERKALEMIA <span>Treatments</span></h4>
           <div class="mh-aligned-dose-body mh-hyperkalemia-body">
             <div class="drug-row"><div class="drug-label">Ca gluconate:</div><div class="drug-value"><div class="drug-option">30mg/kg IV, max 3000mg</div></div></div>
             <div class="mh-dose-alternative">--- or ---</div>
@@ -2046,8 +2049,8 @@ function renderAspirationCase(protocol) {
         })}</div>
         <section class="aspiration-airway-box">
           <div>
-            <h3>Airway management strategies:</h3>
-            <table class="aspiration-strategies-table" aria-label="Airway management strategies">
+            <h3>Airway Management Strategies</h3>
+            <table class="aspiration-strategies-table" aria-label="Airway Management Strategies">
               <tbody>
                 <tr><td><span class="aspiration-strategy">If gastric volume should be reduced, consider nasogastric aspiration</span></td></tr>
                 <tr><td><span class="aspiration-strategy">If gastric acidity should be reduced, consider antacids, H2 histamine antagonist, or proton pump inhibitors</span></td></tr>
@@ -2324,7 +2327,7 @@ function renderEmbolismCase(protocol) {
             </div>
           </section>
           <section class="vfvt-panel embolism-critical-panel">
-            <h3>Critical CHANGES</h3>
+            <h3>Critical Changes</h3>
             <div class="vfvt-panel-body">
               <p>If PEA develops (no pulse):</p>
               <ul class="vfvt-cause-list">
@@ -2373,7 +2376,7 @@ function renderHemorrhageCase(protocol) {
         </div>
         <aside class="anaphylaxis-side">
           <section class="section-card section-operational hemorrhage-hospital-box">
-            <div class="section-header">Suggestions for hospital actions…</div>
+            <div class="section-header">Suggestions for Hospital Actions…</div>
             <div class="section-body">
               <div class="anaphylaxis-line prompt">Assess electrolyte disturbances</div>
               <div class="anaphylaxis-line prompt">Contact blood bank</div>
@@ -2939,7 +2942,7 @@ function appShortAsystoleSteps(isPeds) {
   const prompt = (text) => `<div class="anaphylaxis-line prompt">${text}</div>`;
   const action = (text) => `<div class="asystole-action">${text}</div>`;
   const bullet = (text) => `<div class="asystole-bullet">${text}</div>`;
-  const deep = (text) => `<div class="asystole-deep">${text}</div>`;
+  const deep = (text) => `<div class="asystole-deep asystole-followup">${text}</div>`;
   const vfvt = isPeds
     ? appShortStepsLink("pals-cardiac-arrest-vf-vt", "CHKLST 5-VF/VT")
     : appShortStepsLink("acls-cardiac-arrest-vf-vt", "CHKLST 1-VF/VT");
@@ -3303,10 +3306,12 @@ function removeAppAnaphylaxisConsiderations(root) {
 // App only: shorter titles for the 4 protocols whose titles wrap to 2-3 lines,
 // so every tab row can sit at the same spot.
 const APP_SHORT_TITLES = {
-  "mental-status-change-postoperative-cognitive-dysfunction": "Mental status change",
+  "postoperative-airway-problem": "Postoperative Airway Problem",
+  "failure-or-malfunction-of-cied": "Failure or Malfunction of CIED",
+  "mental-status-change-postoperative-cognitive-dysfunction": "Mental Status Change",
   "embolism-fat-venous-pulmonary": "Embolism",
   "hypotension-adult-ped-dosing": "Hypotension",
-  "spinal-anesthesia-adverse-events": "Spinal anesthesia events"
+  "spinal-anesthesia-adverse-events": "Spinal Anesthesia Events"
 };
 
 function applyAppShortTitle(root) {
@@ -3430,7 +3435,7 @@ function getSectionTabLabel(panel) {
   }
   if (state.selectedProtocolId === "failure-or-malfunction-of-cied") {
     if (panel.classList.contains("anaphylaxis-causes-card")) return "CAUSES";
-    if (panel.querySelector(".section-header")?.textContent.trim() === "Essential information for surgical team") return "INFO";
+    if (panel.querySelector(".section-header")?.textContent.trim().toLowerCase() === "essential information for surgical team") return "INFO";
   }
   const additionalLabels = [["mh-followup", "CARE"], ["mh-trigger-box", "TRIG"], ["mh-dose-box", "DRUGS"], ["mh-differential", "DDX"], ["spinal-treatment", "TREAT"], ["spinal-diff-box", "DDx"], ["spinal-dose-box", "DRUGS"]];
   const additionalLabel = additionalLabels.find(([className]) => panel.classList.contains(className));
@@ -3643,7 +3648,7 @@ function addSectionTabs(root) {
     const ciedSheet = root.querySelector(".anaphylaxis-sheet");
     ciedSheet?.classList.add("cied-compact-sheet");
     ciedSheet?.querySelectorAll(".section-card").forEach(panel => {
-      if (panel.querySelector(".section-header")?.textContent.trim() === "Essential information for surgical team") {
+      if (panel.querySelector(".section-header")?.textContent.trim().toLowerCase() === "essential information for surgical team") {
         panel.classList.add("cied-information-table");
       }
     });
