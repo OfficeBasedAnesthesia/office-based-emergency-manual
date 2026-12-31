@@ -1,17 +1,17 @@
-const CACHE_NAME = "oba-emergency-manual-v99";
+const CACHE_NAME = "oba-emergency-manual-v100";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./pdf-viewer.html",
-  "./styles.css?v=clinical-polish-379",
-  "./data.js?v=clinical-polish-379",
-  "./app.js?v=clinical-polish-379",
+  "./styles.css?v=typography-consistency-381",
+  "./data.js?v=typography-consistency-381",
+  "./app.js?v=typography-consistency-381",
   "./profile.css?v=16",
   "./profile-sync.js?v=3",
   "./profile.js?v=10",
   "./protocol-tabs.css?v=20261204-reviewed",
-  "./protocol-tabs.js?v=clinical-polish-379",
-  "./settings.css?v=clinical-polish-379",
+  "./protocol-tabs.js?v=typography-consistency-381",
+  "./settings.css?v=typography-consistency-381",
   "./settings.js?v=4",
   "./manifest.webmanifest",
   "./app/manifest.webmanifest",
