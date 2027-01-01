@@ -2090,10 +2090,10 @@ function renderPostoperativeAirwayCase(protocol) {
         <div class="postop-left">
           <div class="anaphylaxis-start-badge">START</div>
           <div class="postop-actions">
-            <b>1. Call for help and a code cart</b>
-            <b>2. Check ABCs and consider CAB protocols</b>
-            <b>3. Call 911, consider sending the patient to the operating room</b>
-            <b>4. Determine patient disposition</b>
+            <b><span class="postop-step-number">1.</span><span class="postop-step-text">Call for help and a code cart</span></b>
+            <b><span class="postop-step-number">2.</span><span class="postop-step-text">Check ABCs and consider CAB protocols</span></b>
+            <b><span class="postop-step-number">3.</span><span class="postop-step-text">Call 911, consider sending the patient to the operating room</span></b>
+            <b><span class="postop-step-number">4.</span><span class="postop-step-text">Determine patient disposition</span></b>
           </div>
         </div>
         <section class="postop-diff-box">
@@ -2722,16 +2722,18 @@ function renderNonMhTransferCase(protocol) {
 
 function renderSearch() {
   app.innerHTML = `
-    <div class="page-stack">
-      <section class="card">
+    <div class="page-stack search-page">
+      <section class="card search-controls">
         <form class="search-form" id="site-search-form">
-          <input class="search-bar" id="site-search" placeholder="Search case name, symptom, medication, or concern..." value="${escapeHtml(state.searchQuery)}" />
+          <input class="search-bar" id="site-search" type="search" enterkeyhint="search" aria-label="Search emergency protocols" placeholder="Search case name, symptom, medication, or concern..." value="${escapeHtml(state.searchQuery)}" />
           <button class="button-link search-submit" type="submit">Search</button>
         </form>
+        ${isPhoneLayout() ? `<details class="search-help"><summary>Search tips</summary>` : ""}
         <p class="muted">Use symptoms, abbreviations, medication names, diagnoses, or a natural-language description.</p>
         <div class="search-example-chips" aria-label="Search examples">
           ${["oxygen dropping", "slow heart rate", "rash after medication", "can't intubate", "local anesthetic toxicity", "power outage"].map((example) => `<button type="button" data-search-example="${escapeHtml(example)}">${escapeHtml(example)}</button>`).join("")}
         </div>
+        ${isPhoneLayout() ? "</details>" : ""}
       </section>
       <section class="card" id="search-results">
       </section>
@@ -2743,6 +2745,10 @@ function renderSearch() {
     state.searchQuery = document.querySelector("#site-search")?.value ?? "";
     syncHash();
     renderSearchResults();
+    if (isPhoneLayout()) {
+      document.querySelector("#site-search")?.blur();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   });
   document.querySelector("#site-search")?.addEventListener("input", (event) => {
     state.searchQuery = event.target.value;
@@ -2811,6 +2817,8 @@ function render() {
   if (state.route === "search") renderSearch();
   if (state.route === "favorites") renderFavorites();
   if (state.route === "manual") renderManual();
+
+  document.documentElement.classList.toggle("app-search-page", appDirectoryMode && state.route === "search");
 
   // App only: slim header on protocol pages so the checklist starts higher up.
   document.documentElement.classList.toggle(
@@ -3732,6 +3740,17 @@ function addSectionTabs(root) {
     : [...columns[0].children, ...columns[1].children].filter((child) => !stepParts.includes(child));
 
   const tabs = [{ label: "STEPS", parts: stepParts }, ...panels.map((panel) => ({ label: getSectionTabLabel(panel), parts: [panel] }))];
+  if (isPostop) {
+    const order = ["STEPS", "ABC", "CAB", "DDx"];
+    tabs.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
+  }
+  if (state.selectedProtocolId === "failure-or-malfunction-of-cied") {
+    const order = ["STEPS", "INFO", "CRITICAL", "SUPPORT"];
+    tabs.sort((a, b) => order.indexOf(a.label) - order.indexOf(b.label));
+    const support = tabs.find(tab => tab.label === "SUPPORT");
+    if (support) support.label = "SUPPORT NUMBER";
+  }
+
   if (tabs.length < 2) return;
   if (isAspiration) panels[0].style.display = "block";
 
