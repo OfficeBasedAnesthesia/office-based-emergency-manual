@@ -123,7 +123,7 @@ function enablePhonePreviewMode() {
     html.phone-preview-mode .mobile-home-intro { text-align: center; }
     html.phone-preview-mode .mobile-home-search { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
     html.phone-preview-mode .mobile-home-search button { min-width: 0; min-height: 56px; padding: 0 14px; font-size: 0.9rem; }
-    html.phone-preview-mode .mobile-home-search input { padding-left: 8px; padding-right: 4px; font-size: clamp(0.7rem, 3.85vw, 0.95rem); }
+    html.phone-preview-mode .mobile-home-search input { padding-left: 8px; padding-right: 4px; font-size: 16px; }
     html.phone-preview-mode .mobile-home-search input::placeholder { letter-spacing: -0.025em; }
     html.phone-preview-mode .mobile-home-actions { gap: 22px; }
     html.phone-preview-mode .mobile-primary-action { padding-top: 20px; padding-bottom: 20px; }

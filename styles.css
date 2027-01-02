@@ -6815,3 +6815,22 @@ html.phone-preview-mode #app .postop-actions :is(.postop-step-number, .postop-st
   font: inherit;
   min-width: 0;
 }
+
+/* A natural phone search scale, including the home field that opens results.
+   Inputs stay at 16px so iOS does not auto-zoom when they receive focus. */
+@media (max-width: 700px) {
+  html.phone-preview-mode #app :is(#mobile-home-search, #site-search) { font-size: 16px; }
+  #app .search-page { gap: 12px; }
+  #app .search-page .search-controls,
+  #app .search-page #search-results { border-radius: 14px; }
+  #app .search-page .protocol-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #app .search-page .protocol-card { padding: 16px; gap: 12px; min-width: 0; }
+  #app .search-page .protocol-card h3 { font-size: 18px; line-height: 1.3; }
+  #app .search-page .protocol-card p { margin: 4px 0; font-size: 16px; line-height: 1.45; }
+  #app .search-page .protocol-card .flag { font-size: 16px; line-height: 1.4; }
+  #app .search-page .search-results-heading h2 { font-size: 24px; line-height: 1.2; }
+  #app .search-help summary { display: flex; align-items: center; gap: 6px; list-style: none; }
+  #app .search-help summary::-webkit-details-marker { display: none; }
+  #app .search-help summary::before { content: "›"; font-size: 18px; line-height: 1; }
+  #app .search-help[open] summary::before { transform: rotate(90deg); }
+}
